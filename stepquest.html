@@ -3254,6 +3254,256 @@ const CONTEUDO = {
         ],
         "atividade": "ativ-mt-grafico-texto",
         "conversa": "Agora vamos fazer o que a apostila pede: ler um gráfico e contar o que ele mostra num texto. Este é o consumo de chocolate por pessoa em dezenove países. Cada coluna já mostra o valor no topo, em quilogramas por ano.<br>Quem come mais chocolate? Toque na coluna mais alta.<br>💡 É a primeira, a da Suíça.<br>✅ A Suíça: nove quilos por pessoa em um ano. Depois vêm a Alemanha e a Áustria.<br>E o que come menos? Toque na coluna mais baixa.<br>💡 É a última, a do Brasil.<br>✅ O Brasil, com um quilo e seiscentos gramas por pessoa. E o penúltimo, logo antes do último, é a França.<br>A apostila também pede dois países com consumo igual. Toque em comparar e escolha a Eslováquia e a Suécia.<br>💡 Toque em comparar, depois em Eslováq. e em Suécia.<br>✅ Diferença zero: as duas têm cinco quilos e quatrocentos gramas. Consumo igual!<br>Agora o gráfico do conselheiro, sobre os meios de comunicação que as pessoas usam para se informar. Eu troquei lá em cima. Quantas pessoas participaram da pesquisa? Toque em somar.<br>💡 É o último botão, embaixo das colunas.<br>✅ Três mil, duzentas e vinte e quatro pessoas no total.<br>Por último, a diferença entre o mais votado e o menos votado. Toque em comparar e escolha a internet e o BBS.<br>💡 Toque em comparar, na primeira coluna e na última.<br>✅ Quinhentos e oitenta e cinco menos setenta e dois: quinhentos e treze. Agora você já tem tudo para escrever o texto: título, valores, maior, menor e total."
+      },
+      {
+        "id": "mt-probabilidade",
+        "emoji": "🎲",
+        "titulo": "Probabilidade: certo, impossível, mais ou menos provável",
+        "cronos": "Lembra do bilhete dourado do Charlie? Eram só cinco no mundo inteiro, escondidos em barras de chocolate. Qual seria a chance de achar um? Vamos aprender a medir chances com uma urna cheia de bolas.",
+        "resumo": "🎫 A <b>PROBABILIDADE</b> é o ramo da matemática que estuda a <b>chance</b> de um evento acontecer: se é possível, se tem pouca ou muita chance, ou se é impossível.<br><br>🏺 Numa urna com <b>10 bolas brancas e 20 vermelhas</b>, a chance de tirar uma vermelha é <b>muito maior</b>, porque há mais bolas vermelhas. Mas isso não quer dizer que a primeira bola será vermelha: também há bolas brancas.<br><br>🔵 Nessa mesma urna, sortear uma bola <b>azul</b> é <b>impossível</b>: não há nenhuma bola azul lá dentro.<br><br>✅ Se todas as bolas da urna são vermelhas, tirar uma vermelha é um <b>evento certo</b>: vai acontecer com certeza.<br><br>⬆️ A cor com <b>mais</b> bolas é a <b>mais provável</b>; a cor com <b>menos</b> bolas é a <b>menos provável</b>. Com 4 vermelhas, 3 brancas e 2 pretas, a vermelha é a mais provável e a preta, a menos provável.<br><br>🪙 <b>Experimento aleatório</b> é aquele que, repetido várias vezes do mesmo jeito, tem resultados <b>improváveis</b> de adivinhar. Ao lançar uma moeda dez vezes seguidas, em cada lançamento pode aparecer cara ou coroa.<br><br>📋 <b>Espaço amostral</b> é o conjunto de todos os resultados possíveis. Moeda: {cara, coroa}. Dado: {1, 2, 3, 4, 5, 6}.<br><br>🎯 <b>Evento</b> é uma parte do espaço amostral. No dado, «faces maiores que 3» é o evento {4, 5, 6}; «faces pares» é o evento {2, 4, 6}.",
+        "passos": [
+          {
+            "fala": "Probabilidade é o ramo da matemática que estuda a chance de alguma coisa acontecer: se é possível, se tem pouca ou muita chance, ou se é impossível. Esta é a nossa urna: um pote onde as bolas ficam misturadas e de onde a gente sorteia uma bola ao acaso, sem escolher. Ela tem 10 bolas brancas e 20 vermelhas.",
+            "cena": {
+              "urna": "u1",
+              "evento": null,
+              "zerar": true
+            }
+          },
+          {
+            "fala": "Qual cor tem mais chance de sair? Toque na cor vermelha e veja quantas bolas ela tem.",
+            "alvo": {
+              "evento": "vermelha"
+            },
+            "pede": "toque em 🔴 vermelhas",
+            "dica": "É o botão com a bolinha vermelha, embaixo da urna.",
+            "retorno": "São 20 bolas vermelhas em 30. A vermelha é a mais provável, porque tem mais bolas na urna."
+          },
+          {
+            "fala": "Mas mais provável não quer dizer que vai sair com certeza. Toque em sortear dez e acompanhe o placar.",
+            "alvo": {
+              "muitos": true
+            },
+            "pede": "toque em ⚡ sortear 10",
+            "dica": "É o botão laranja, sortear dez.",
+            "retorno": "Olhe o placar. Como há mais bolas vermelhas, elas costumam sair mais, mas as brancas também aparecem. Ter mais chance não é ter certeza: a primeira bola pode ser branca."
+          },
+          {
+            "fala": "Será possível, nesta urna, sortear uma bola azul? Toque em azul e descubra.",
+            "alvo": {
+              "evento": "azul"
+            },
+            "pede": "toque em 🔵 azuis",
+            "dica": "É o último botão de cor.",
+            "retorno": "Não há nenhuma bola azul na urna. Sortear uma bola azul é impossível."
+          },
+          {
+            "fala": "Agora uma urna só com bolas vermelhas. Toque em vermelha.",
+            "cena": {
+              "urna": "so-verm",
+              "evento": null
+            },
+            "alvo": {
+              "urna": "so-verm",
+              "evento": "vermelha"
+            },
+            "pede": "toque em 🔴 vermelhas",
+            "dica": "É o primeiro botão de cor.",
+            "retorno": "Todas as bolas são vermelhas: tirar uma vermelha é um evento certo, acontece com certeza. E tirar uma branca, aqui, é impossível."
+          },
+          {
+            "fala": "Agora, uma urna com 4 bolas vermelhas, 3 brancas e 2 pretas. O espaço amostral, que é o conjunto de todos os resultados possíveis, é vermelha, branca e preta. Qual cor tem a maior probabilidade de sair? Toque nela.",
+            "cena": {
+              "urna": "u2",
+              "evento": null
+            },
+            "alvo": {
+              "urna": "u2",
+              "evento": "vermelha"
+            },
+            "pede": "toque na cor com mais bolas",
+            "dica": "Conte as bolas de cada cor: qual tem mais?",
+            "retorno": "Vermelha: são 4 bolas de 9, a cor com mais bolas. A preta, com 2, é a menos provável."
+          },
+          {
+            "fala": "Último desafio, o jogo de Gabriel e Vinicius. Eles vão sortear um dos 9 números da cartela. Gabriel escolheu os números maiores que 11, e Vinicius ficou com os menores que 11. Toque em Gabriel e conte os números dele.",
+            "cena": {
+              "urna": "jogo",
+              "evento": null
+            },
+            "alvo": {
+              "urna": "jogo",
+              "evento": "gabriel"
+            },
+            "pede": "toque em Gabriel",
+            "dica": "É o botão Gabriel, embaixo da urna.",
+            "retorno": "Gabriel tem 5 números: 13, 14, 16, 17 e 22. Vinicius tem 4: 2, 6, 7 e 10. Gabriel tem a maior probabilidade de vencer."
+          }
+        ],
+        "cena": {
+          "motor": "urna",
+          "params": {
+            "inicial": "u1",
+            "semAcao": "Toque numa cor para ver a chance, ou em 🎲 sortear.",
+            "urnas": [
+              {
+                "id": "u1",
+                "rotulo": "10 brancas e 20 vermelhas",
+                "bolas": [
+                  {
+                    "cor": "branca",
+                    "n": 10
+                  },
+                  {
+                    "cor": "vermelha",
+                    "n": 20
+                  }
+                ],
+                "extras": [
+                  "azul"
+                ]
+              },
+              {
+                "id": "so-verm",
+                "rotulo": "só vermelhas",
+                "bolas": [
+                  {
+                    "cor": "vermelha",
+                    "n": 8
+                  }
+                ],
+                "extras": [
+                  "branca"
+                ]
+              },
+              {
+                "id": "u2",
+                "rotulo": "4 vermelhas, 3 brancas e 2 pretas",
+                "bolas": [
+                  {
+                    "cor": "vermelha",
+                    "n": 4
+                  },
+                  {
+                    "cor": "branca",
+                    "n": 3
+                  },
+                  {
+                    "cor": "preta",
+                    "n": 2
+                  }
+                ]
+              },
+              {
+                "id": "u3",
+                "rotulo": "20 brancas e 15 vermelhas",
+                "bolas": [
+                  {
+                    "cor": "branca",
+                    "n": 20
+                  },
+                  {
+                    "cor": "vermelha",
+                    "n": 15
+                  }
+                ]
+              },
+              {
+                "id": "jogo",
+                "rotulo": "Gabriel × Vinicius",
+                "numeros": [
+                  10,
+                  22,
+                  17,
+                  16,
+                  6,
+                  13,
+                  7,
+                  14,
+                  2
+                ],
+                "grupos": [
+                  {
+                    "id": "gabriel",
+                    "rotulo": "Gabriel: maiores que 11",
+                    "maior": 11,
+                    "cor": "#3FA0E8"
+                  },
+                  {
+                    "id": "vinicius",
+                    "rotulo": "Vinicius: menores que 11",
+                    "menor": 11,
+                    "cor": "#F2933C"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "p": "Numa urna há 10 bolas brancas e 20 bolas vermelhas. Qual cor tem MAIS chance de ser sorteada?",
+            "op": [
+              "Vermelha",
+              "Branca",
+              "As duas têm a mesma chance",
+              "Azul"
+            ],
+            "correta": 0,
+            "explica": "Há mais bolas vermelhas (20) do que brancas (10): a vermelha é a mais provável. Mas a primeira bola ainda pode ser branca!",
+            "ver": {
+              "urna": "u1",
+              "evento": "vermelha"
+            }
+          },
+          {
+            "p": "Nessa mesma urna, com bolas brancas e vermelhas, sortear uma bola AZUL é…",
+            "op": [
+              "impossível",
+              "certo",
+              "mais provável",
+              "possível"
+            ],
+            "correta": 0,
+            "explica": "Não há nenhuma bola azul na urna. Por isso, sortear uma bola azul é impossível.",
+            "ver": {
+              "urna": "u1",
+              "evento": "azul"
+            }
+          },
+          {
+            "p": "Em um recipiente há 20 bolas brancas e 15 vermelhas. Duas pessoas vão apostar qual bola sairá primeiro. O que podemos afirmar?",
+            "op": [
+              "Quem escolher as bolas brancas tem a maior probabilidade de ganhar",
+              "Os dois jogadores têm a mesma probabilidade de ganhar",
+              "Quem escolher as bolas vermelhas tem a maior probabilidade de ganhar",
+              "Quem escolher as bolas brancas tem a menor probabilidade de ganhar"
+            ],
+            "correta": 0,
+            "explica": "Há mais bolas brancas (20) do que vermelhas (15): quem escolhe a branca tem mais chance de ganhar.",
+            "ver": {
+              "urna": "u3",
+              "evento": "branca"
+            }
+          },
+          {
+            "p": "Num jogo, Gabriel e Vinicius vão sortear um número desta cartela: 10, 22, 17, 16, 6, 13, 7, 14 e 2. Gabriel vence se sair um número maior que 11; Vinicius vence se sair um número menor que 11. Quem tem a MAIOR probabilidade de vencer?",
+            "op": [
+              "Gabriel, com 5 números",
+              "Vinicius, com 4 números",
+              "Os dois têm a mesma chance",
+              "Nenhum dos dois pode vencer"
+            ],
+            "correta": 0,
+            "explica": "Maiores que 11: 13, 14, 16, 17 e 22 (5 números). Menores que 11: 2, 6, 7 e 10 (4 números). Gabriel tem mais números, então tem mais chance.",
+            "ver": {
+              "urna": "jogo",
+              "evento": "gabriel"
+            }
+          }
+        ],
+        "atividade": "ativ-mt-probabilidade",
+        "conversa": "Probabilidade é o ramo da matemática que estuda a chance de alguma coisa acontecer: se é possível, se tem pouca ou muita chance, ou se é impossível. Esta é a nossa urna: um pote onde as bolas ficam misturadas e de onde a gente sorteia uma bola ao acaso, sem escolher. Ela tem 10 bolas brancas e 20 vermelhas.<br>Qual cor tem mais chance de sair? Toque na cor vermelha e veja quantas bolas ela tem.<br>💡 É o botão com a bolinha vermelha, embaixo da urna.<br>✅ São 20 bolas vermelhas em 30. A vermelha é a mais provável, porque tem mais bolas na urna.<br>Mas mais provável não quer dizer que vai sair com certeza. Toque em sortear dez e acompanhe o placar.<br>💡 É o botão laranja, sortear dez.<br>✅ Olhe o placar. Como há mais bolas vermelhas, elas costumam sair mais, mas as brancas também aparecem. Ter mais chance não é ter certeza: a primeira bola pode ser branca.<br>Será possível, nesta urna, sortear uma bola azul? Toque em azul e descubra.<br>💡 É o último botão de cor.<br>✅ Não há nenhuma bola azul na urna. Sortear uma bola azul é impossível.<br>Agora uma urna só com bolas vermelhas. Toque em vermelha.<br>💡 É o primeiro botão de cor.<br>✅ Todas as bolas são vermelhas: tirar uma vermelha é um evento certo, acontece com certeza. E tirar uma branca, aqui, é impossível.<br>Agora, uma urna com 4 bolas vermelhas, 3 brancas e 2 pretas. O espaço amostral, que é o conjunto de todos os resultados possíveis, é vermelha, branca e preta. Qual cor tem a maior probabilidade de sair? Toque nela.<br>💡 Conte as bolas de cada cor: qual tem mais?<br>✅ Vermelha: são 4 bolas de 9, a cor com mais bolas. A preta, com 2, é a menos provável.<br>Último desafio, o jogo de Gabriel e Vinicius. Eles vão sortear um dos 9 números da cartela. Gabriel escolheu os números maiores que 11, e Vinicius ficou com os menores que 11. Toque em Gabriel e conte os números dele.<br>💡 É o botão Gabriel, embaixo da urna.<br>✅ Gabriel tem 5 números: 13, 14, 16, 17 e 22. Vinicius tem 4: 2, 6, 7 e 10. Gabriel tem a maior probabilidade de vencer."
       }
     ]
   },
@@ -4024,6 +4274,327 @@ const CONTEUDO = {
           }
         ],
         "atividade": "ativ-hi-velocidade"
+      },
+      {
+        "id": "hi-inclusao-digital",
+        "emoji": "📶",
+        "titulo": "Inclusão e exclusão digital",
+        "cronos": "Bzzzt! Dá para imaginar a vida sem internet? Para muita gente, é assim todo dia. Vem descobrir o que é exclusão digital e o que está sendo feito para mudar isso.",
+        "conversa": "Bzzzt! Pensa comigo, {nome}.<br><br>Junte todas as pessoas que vivem no Brasil, no México, na Colômbia, na Argentina e no Peru: são cerca de 479 milhões. Agora multiplique isso por mais de quatro vezes. Essa é a dimensão dos cerca de 2 bilhões de pessoas que ainda vivem sem acesso à internet no mundo!<br><br>A internet permite estudar, buscar informações, trabalhar, cuidar da saúde e conhecer nossos direitos. Mas nem todas as pessoas têm acesso à internet ou aos equipamentos, como computadores, tablets e celulares. Essa falta de acesso se chama <b>exclusão digital</b>, e ela impede as pessoas de aproveitar muitas oportunidades.<br><br>A <b>inclusão digital</b> é garantir que todos possam acessar a internet e aprender a usar a tecnologia, de maneira segura e responsável. E não basta só ter internet: é preciso uma boa conexão e equipamentos adequados.<br><br>No Brasil, segundo o <span data-fala='í bê gê é'>IBGE</span>, em 2025, <span data-fala='noventa vírgula cinco por cento'>90,5%</span> dos brasileiros com 10 anos ou mais usaram a internet. Isso significa que milhões de pessoas ainda não tiveram acesso à rede. E há outros desafios: famílias que dependem só da internet do celular, que pode ter limite de uso; casas sem computador nem tablet; internet de má qualidade; e pessoas que não usam a internet pelo custo ou pela dificuldade de aprender.<br><br>Para mudar essa realidade, o governo tem ações para levar a internet a mais lugares, principalmente às escolas e às comunidades com dificuldade de conexão. Uma delas é a Estratégia Nacional de Escolas Conectadas, que busca ampliar a internet nas escolas públicas.<br><br>A tecnologia deve ser uma oportunidade para todos! Ter acesso ao mundo digital pode ampliar nossos conhecimentos, facilitar a comunicação e abrir caminhos para novas descobertas e oportunidades. Assim, o cidadão pode exercer a sua <b>cidadania plena</b>: participar de verdade da vida da sociedade, estudando, se informando e usando os seus direitos.",
+        "resumo": "🌍 Cerca de <b>2 bilhões</b> de pessoas no mundo ainda vivem <b>sem acesso à internet</b>.<br><br>🚫 <b>EXCLUSÃO DIGITAL</b> é a falta de acesso à internet ou aos equipamentos, como computador, tablet e celular. Ela dificulta a vida das pessoas e impede que aproveitem muitas oportunidades.<br><br>✅ <b>INCLUSÃO DIGITAL</b> é garantir que todos possam acessar a internet e aprender a usar a tecnologia, de maneira segura e responsável. Não basta ter internet: é preciso <b>boa conexão</b> e <b>equipamentos adequados</b>.<br><br>🇧🇷 Segundo o IBGE, em 2025, <b>90,5%</b> dos brasileiros com 10 anos ou mais usaram a internet: milhões de pessoas ainda não tiveram acesso à rede.<br><br>📱 Desafios no Brasil: famílias que dependem só da <b>internet do celular</b>, casas <b>sem computador</b>, <b>desigualdade</b> na qualidade do acesso e pessoas que não usam a internet pelo <b>custo</b> ou pela dificuldade de aprender.<br><br>🏫 O governo tem ações para levar a internet a escolas e comunidades com dificuldade de conexão, como a <b>Estratégia Nacional de Escolas Conectadas</b>, nas escolas públicas.<br><br>🤝 Com a inclusão digital, o cidadão pode exercer a <b>cidadania plena</b>.",
+        "quiz": [
+          {
+            "p": "O que é EXCLUSÃO DIGITAL?",
+            "op": [
+              "A falta de acesso à internet ou aos equipamentos, como computador, tablet e celular",
+              "Apagar as mensagens antigas do celular",
+              "Proibir as crianças de usar a internet",
+              "Usar a internet só para estudar"
+            ],
+            "correta": 0,
+            "explica": "Exclusão digital é a falta de acesso à internet ou aos equipamentos necessários. Ela impede as pessoas de aproveitar muitas oportunidades."
+          },
+          {
+            "p": "O que significa INCLUSÃO DIGITAL?",
+            "op": [
+              "Garantir que todos possam acessar a internet e aprender a usar a tecnologia",
+              "Dar um celular novo para cada pessoa todo ano",
+              "Ficar conectado o dia inteiro",
+              "Ter internet só nas cidades grandes"
+            ],
+            "correta": 0,
+            "explica": "Inclusão digital é garantir que todos possam acessar a internet e aprender a usar a tecnologia, de maneira segura e responsável."
+          },
+          {
+            "p": "Segundo o IBGE, quantos brasileiros com 10 anos ou mais usaram a internet em 2025?",
+            "op": [
+              "90,5%",
+              "100%: todos os brasileiros",
+              "50%: a metade",
+              "10%"
+            ],
+            "correta": 0,
+            "explica": "Foram 90,5%. Parece muito, mas isso quer dizer que milhões de pessoas ainda não tiveram acesso à rede."
+          },
+          {
+            "p": "Qual destes é um DESAFIO da inclusão digital no Brasil?",
+            "op": [
+              "Famílias que dependem só da internet do celular, que pode ter limite de uso",
+              "Computadores demais nas casas",
+              "Internet boa e barata em todos os lugares",
+              "Escolas com internet demais"
+            ],
+            "correta": 0,
+            "explica": "Algumas famílias dependem só da internet do celular, que pode ter limite e dificultar assistir a aulas e fazer pesquisas. Também faltam computadores em muitas casas."
+          }
+        ],
+        "atividade": "ativ-hi-inclusao"
+      },
+      {
+        "id": "hi-transportes",
+        "emoji": "🚂",
+        "titulo": "Transportes no Brasil em diferentes tempos",
+        "cronos": "Bzzzt! Como o chocolate do supermercado chega até a sua casa? Pegue a linha do tempo: vamos do lombo do burro até a ferrovia de Carajás!",
+        "resumo": "🚚 Os <b>meios de transporte</b> levam pessoas e mercadorias de um lugar para outro, conectando cidades, estados e regiões. Eles mudaram com a tecnologia, o crescimento das cidades, a economia e as decisões dos governos.<br><br>🐴 <b>No período colonial</b> e nos primeiros anos do Brasil independente, as estradas eram poucas e <b>precárias</b>. Viajava-se a pé, no <b>lombo de animais</b> (burros e cavalos) ou em carroças. Os <b>rios</b> e o <b>mar</b> eram caminhos muito importantes.<br><br>🚂 <b>1854</b>: no governo de D. Pedro II, a primeira ferrovia brasileira, a <b>Estrada de Ferro Mauá</b>, no Rio de Janeiro, do <b>Barão de Mauá</b>. Locomotivas a <b>vapor</b>, pela queima de carvão.<br><br>☕ No final do século XIX e início do XX, as ferrovias se expandem nas regiões produtoras de <b>café</b> e de outros produtos, levando mercadorias até os <b>portos</b>. Nem todas as regiões receberam a mesma quantidade de trilhos.<br><br>🛣️ <b>1928</b>: a <b>Rio-Petrópolis</b>, considerada a primeira rodovia asfaltada do Brasil. <b>1934</b>: no governo de <b>Getúlio Vargas</b>, o primeiro <b>Plano Geral Nacional de Viação</b>.<br><br>🚗 A partir da década de <b>1950</b>, com <b>JK</b> (1956–1961), o Brasil investe na indústria de automóveis e nas rodovias; <b>Brasília</b> é inaugurada em <b>1960</b>. Nasce o <b>paradigma do automóvel</b>: a prioridade aos carros e aos veículos rodoviários.<br><br>🚆 <b>1985</b>: a <b>Estrada de Ferro Carajás</b>, do Pará ao Maranhão, leva minério de ferro, outras cargas e passageiros.<br><br>⚡ As locomotivas a vapor deram lugar a trens movidos principalmente a <b>diesel</b> ou <b>eletricidade</b>. Hoje caminhões e trens são importantes para a economia, e às vezes <b>trabalham juntos</b>.",
+        "passos": [
+          {
+            "fala": "Como o chocolate do supermercado chega até a nossa casa? Pelos meios de transporte, que levam pessoas e mercadorias de um lugar para outro. Antigamente era muito mais difícil: as estradas eram poucas e precárias. Muitas viagens eram feitas a pé, no lombo de burros e cavalos ou em carroças puxadas por animais, e os rios e o mar eram caminhos muito importantes.",
+            "cena": {
+              "ano": 1840
+            }
+          },
+          {
+            "fala": "No <span data-fala='século dezenove'>século XIX</span>, o Brasil começou a construir ferrovias, caminhos de trilhos para os trens. Arraste o botão laranja até 1854.",
+            "alvo": {
+              "ano": 1854,
+              "tol": 3
+            },
+            "pede": "arraste até 1854",
+            "dica": "Fica no começo da linha do tempo, onde aparece o trem 🚂.",
+            "retorno": "Em 1854, no governo de <span data-fala='Dom Pedro Segundo'>D. Pedro II</span>, foi inaugurada a primeira ferrovia brasileira, a Estrada de Ferro Mauá, no Rio de Janeiro. O responsável foi o Barão de Mauá, e as locomotivas eram movidas a vapor, pela queima de carvão."
+          },
+          {
+            "fala": "As ferrovias cresceram no final do <span data-fala='século dezenove'>século XIX</span> e no começo do <span data-fala='século vinte'>século XX</span>, principalmente nas regiões produtoras de café e de outros produtos agrícolas e minerais. Os trens levavam as mercadorias até os portos. Mas nem todas as regiões receberam a mesma quantidade de trilhos.",
+            "cena": {
+              "ano": 1895
+            }
+          },
+          {
+            "fala": "Enquanto isso, os automóveis começaram a circular em maior quantidade. Leve o botão até 1928.",
+            "alvo": {
+              "ano": 1928,
+              "tol": 3
+            },
+            "pede": "arraste até 1928",
+            "dica": "Procure a estrada 🛣️ na linha do tempo.",
+            "retorno": "Em 1928 foi inaugurada a rodovia Rio-Petrópolis, considerada a primeira rodovia asfaltada do Brasil. E em 1934, no governo de Getúlio Vargas, veio o primeiro Plano Geral Nacional de Viação, para organizar rodovias e ferrovias."
+          },
+          {
+            "fala": "A partir da década de 1950, o Brasil deu grande importância às rodovias e à indústria de automóveis. Arraste até 1960, o ano em que Brasília foi inaugurada.",
+            "alvo": {
+              "ano": 1960,
+              "tol": 3
+            },
+            "pede": "arraste até 1960",
+            "dica": "Procure o prédio 🏛️ de Brasília.",
+            "retorno": "No governo de Juscelino Kubitschek, o JK, de 1956 a 1961, o país incentivou as fábricas de automóveis e caminhões e construiu Brasília. As rodovias ligavam a nova capital às outras regiões. Ganhou força o paradigma do automóvel: cidades e estradas planejadas pensando principalmente nos carros."
+          },
+          {
+            "fala": "E aqui no Pará? Leve o botão até 1985.",
+            "alvo": {
+              "ano": 1985,
+              "tol": 3
+            },
+            "pede": "arraste até 1985",
+            "dica": "É o último trem 🚆, quase no fim da linha.",
+            "retorno": "Em 1985 foi inaugurada a Estrada de Ferro Carajás, que liga a região de Carajás, no Pará, ao Maranhão. Ela transporta minério de ferro e outras cargas, e também passageiros."
+          },
+          {
+            "fala": "Com o tempo, as locomotivas a vapor deram lugar a trens movidos principalmente a diesel ou eletricidade. Hoje, os caminhões levam mercadorias por muitas estradas, e os trens levam grandes cargas pelos trilhos. Às vezes os dois trabalham juntos: o trem leva muita carga até um lugar, e os caminhões fazem as entregas nos supermercados e nas lojas.",
+            "cena": {
+              "ano": 1990
+            }
+          }
+        ],
+        "cena": {
+          "motor": "linha-tempo",
+          "params": {
+            "ini": 1840,
+            "fim": 1990,
+            "inicial": 1840,
+            "passo": 20,
+            "semEvento": "Arraste o botão laranja pela linha do tempo e veja os transportes mudarem no Brasil.",
+            "eventos": [
+              {
+                "id": "maua",
+                "ano": 1854,
+                "emoji": "🚂",
+                "rotulo": "Estrada de Ferro Mauá",
+                "navio": false,
+                "onde": [
+                  "RJ"
+                ],
+                "txt": "<b>1854</b>: no governo de <b>D. Pedro II</b>, é inaugurada a primeira ferrovia brasileira, a <b>Estrada de Ferro Mauá</b>, no Rio de Janeiro. O responsável foi Irineu Evangelista de Sousa, o <b>Barão de Mauá</b>. As locomotivas eram movidas a <b>vapor</b>, produzido pela queima de carvão."
+              },
+              {
+                "id": "cafe",
+                "ano": 1895,
+                "emoji": "☕",
+                "rotulo": "ferrovias do café",
+                "navio": false,
+                "onde": [],
+                "txt": "<b>Final do século XIX e início do século XX</b>: as ferrovias se expandem, principalmente nas regiões produtoras de <b>café</b> e de outros produtos agrícolas e minerais. Os trens levam as mercadorias até os <b>portos</b>. Mas nem todas as regiões recebem a mesma quantidade de linhas."
+              },
+              {
+                "id": "riopetropolis",
+                "ano": 1928,
+                "emoji": "🛣️",
+                "rotulo": "Rio-Petrópolis",
+                "navio": false,
+                "onde": [
+                  "RJ"
+                ],
+                "txt": "<b>1928</b>: é inaugurada a rodovia <b>Rio-Petrópolis</b>, considerada a <b>primeira rodovia asfaltada do Brasil</b>. Desde o início do século XX, os automóveis circulavam em maior quantidade."
+              },
+              {
+                "id": "plano",
+                "ano": 1934,
+                "emoji": "📜",
+                "rotulo": "Plano de Viação",
+                "navio": false,
+                "onde": [],
+                "txt": "<b>1934</b>: no governo de <b>Getúlio Vargas</b>, é aprovado o primeiro <b>Plano Geral Nacional de Viação</b>, com diretrizes para construir e organizar as vias de transporte, rodovias e ferrovias."
+              },
+              {
+                "id": "jk",
+                "ano": 1956,
+                "emoji": "🚗",
+                "rotulo": "JK e os automóveis",
+                "navio": false,
+                "onde": [],
+                "txt": "<b>1956 a 1961</b>: o governo de <b>Juscelino Kubitschek (JK)</b> incentiva as fábricas de automóveis e caminhões e a construção de rodovias. Ganha força o <b>paradigma do automóvel</b>: estradas, ruas e cidades planejadas pensando principalmente nos carros."
+              },
+              {
+                "id": "brasilia",
+                "ano": 1960,
+                "emoji": "🏛️",
+                "rotulo": "Brasília",
+                "navio": false,
+                "onde": [
+                  "DF"
+                ],
+                "txt": "<b>1960</b>: é inaugurada <b>Brasília</b>, a nova capital. As rodovias ajudam a ligar a nova capital a outras regiões e facilitam o transporte de pessoas e mercadorias."
+              },
+              {
+                "id": "carajas",
+                "ano": 1985,
+                "emoji": "🚆",
+                "rotulo": "Estrada de Ferro Carajás",
+                "navio": false,
+                "onde": [
+                  "PA",
+                  "MA"
+                ],
+                "txt": "<b>1985</b>: é inaugurada a <b>Estrada de Ferro Carajás</b>, que liga a região de Carajás, no <b>Pará</b>, ao <b>Maranhão</b>. Ela é muito importante para o transporte de <b>minério de ferro</b> e outras cargas, e também leva passageiros."
+              }
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "p": "Quando e onde foi inaugurada a primeira ferrovia brasileira?",
+            "op": [
+              "Em 1854, no Rio de Janeiro: a Estrada de Ferro Mauá",
+              "Em 1928, em Petrópolis: a Estrada de Ferro Carajás",
+              "Em 1960, em Brasília",
+              "Em 1985, no Pará"
+            ],
+            "correta": 0,
+            "explica": "Em 1854, no governo de D. Pedro II, foi inaugurada a Estrada de Ferro Mauá, no Rio de Janeiro. O responsável foi o Barão de Mauá.",
+            "ver": {
+              "ano": 1854
+            }
+          },
+          {
+            "p": "Qual é considerada a primeira rodovia asfaltada do Brasil?",
+            "op": [
+              "A Rio-Petrópolis, inaugurada em 1928",
+              "A Transamazônica",
+              "A Estrada de Ferro Mauá",
+              "A Estrada de Ferro Carajás"
+            ],
+            "correta": 0,
+            "explica": "Em 1928 foi inaugurada a rodovia Rio-Petrópolis, considerada a primeira rodovia asfaltada do Brasil.",
+            "ver": {
+              "ano": 1928
+            }
+          },
+          {
+            "p": "O que significa «paradigma do automóvel»?",
+            "op": [
+              "Um modelo de organização dos transportes que dá prioridade aos carros e aos veículos rodoviários",
+              "Uma lei que proibiu os trens no Brasil",
+              "O nome da primeira fábrica de carros do Brasil",
+              "Um modelo em que as cidades são planejadas só para os pedestres"
+            ],
+            "correta": 0,
+            "explica": "É o modelo que dá prioridade aos carros e a outros veículos rodoviários: muitas estradas, ruas e espaços das cidades passaram a ser planejados pensando principalmente nos automóveis.",
+            "ver": {
+              "ano": 1956
+            }
+          },
+          {
+            "p": "Para que é muito importante a Estrada de Ferro Carajás, inaugurada em 1985?",
+            "op": [
+              "Para transportar minério de ferro e outras cargas, e também passageiros, entre o Pará e o Maranhão",
+              "Para levar turistas de Belém a Brasília",
+              "Para ligar o Rio de Janeiro a Petrópolis",
+              "Para levar o café até os portos no tempo de D. Pedro II"
+            ],
+            "correta": 0,
+            "explica": "Ela liga a região de Carajás, no Pará, ao estado do Maranhão e é muito importante para o transporte de minério de ferro e outras cargas. Também transporta passageiros.",
+            "ver": {
+              "ano": 1985
+            }
+          }
+        ],
+        "atividade": "ativ-hi-transportes",
+        "conversa": "Como o chocolate do supermercado chega até a nossa casa? Pelos meios de transporte, que levam pessoas e mercadorias de um lugar para outro. Antigamente era muito mais difícil: as estradas eram poucas e precárias. Muitas viagens eram feitas a pé, no lombo de burros e cavalos ou em carroças puxadas por animais, e os rios e o mar eram caminhos muito importantes.<br>No <span data-fala='século dezenove'>século XIX</span>, o Brasil começou a construir ferrovias, caminhos de trilhos para os trens. Arraste o botão laranja até 1854.<br>💡 Fica no começo da linha do tempo, onde aparece o trem 🚂.<br>✅ Em 1854, no governo de <span data-fala='Dom Pedro Segundo'>D. Pedro II</span>, foi inaugurada a primeira ferrovia brasileira, a Estrada de Ferro Mauá, no Rio de Janeiro. O responsável foi o Barão de Mauá, e as locomotivas eram movidas a vapor, pela queima de carvão.<br>As ferrovias cresceram no final do <span data-fala='século dezenove'>século XIX</span> e no começo do <span data-fala='século vinte'>século XX</span>, principalmente nas regiões produtoras de café e de outros produtos agrícolas e minerais. Os trens levavam as mercadorias até os portos. Mas nem todas as regiões receberam a mesma quantidade de trilhos.<br>Enquanto isso, os automóveis começaram a circular em maior quantidade. Leve o botão até 1928.<br>💡 Procure a estrada 🛣️ na linha do tempo.<br>✅ Em 1928 foi inaugurada a rodovia Rio-Petrópolis, considerada a primeira rodovia asfaltada do Brasil. E em 1934, no governo de Getúlio Vargas, veio o primeiro Plano Geral Nacional de Viação, para organizar rodovias e ferrovias.<br>A partir da década de 1950, o Brasil deu grande importância às rodovias e à indústria de automóveis. Arraste até 1960, o ano em que Brasília foi inaugurada.<br>💡 Procure o prédio 🏛️ de Brasília.<br>✅ No governo de Juscelino Kubitschek, o JK, de 1956 a 1961, o país incentivou as fábricas de automóveis e caminhões e construiu Brasília. As rodovias ligavam a nova capital às outras regiões. Ganhou força o paradigma do automóvel: cidades e estradas planejadas pensando principalmente nos carros.<br>E aqui no Pará? Leve o botão até 1985.<br>💡 É o último trem 🚆, quase no fim da linha.<br>✅ Em 1985 foi inaugurada a Estrada de Ferro Carajás, que liga a região de Carajás, no Pará, ao Maranhão. Ela transporta minério de ferro e outras cargas, e também passageiros.<br>Com o tempo, as locomotivas a vapor deram lugar a trens movidos principalmente a diesel ou eletricidade. Hoje, os caminhões levam mercadorias por muitas estradas, e os trens levam grandes cargas pelos trilhos. Às vezes os dois trabalham juntos: o trem leva muita carga até um lugar, e os caminhões fazem as entregas nos supermercados e nas lojas."
+      },
+      {
+        "id": "hi-rodo-ferro",
+        "emoji": "🚛",
+        "titulo": "Rodoviário × ferroviário, e os transportes na Amazônia",
+        "cronos": "Bzzzt! Caminhão ou trem? Cada um tem vantagens e problemas. E aqui na Amazônia tem um caminho que nenhum dos dois usa: o rio!",
+        "conversa": "Bzzzt! Vamos comparar, {nome}.<br><br>O <b>transporte rodoviário</b> usa estradas e rodovias, com carros, ônibus, motocicletas e caminhões. A grande vantagem é chegar a muitos lugares, até onde não tem ferrovia: os caminhões levam alimentos, roupas e móveis até os supermercados e as lojas. Mas ele enfrenta congestionamentos, acidentes e estradas em más condições, e os veículos que usam combustíveis fósseis soltam gases poluentes.<br><br>O <b>transporte ferroviário</b> usa ferrovias, caminhos de trilhos onde circulam os trens. Eles levam passageiros e grandes quantidades de mercadorias, como minério de ferro e produtos agrícolas. A vantagem é levar grandes cargas por longas distâncias, gastando relativamente menos combustível por tonelada do que muitos caminhões. Mas o trem depende de trilhos, estações e infraestrutura, então não chega a todos os lugares.<br><br>E o <b>paradigma do automóvel</b>? É o nome do modelo que dá prioridade aos carros e aos veículos rodoviários. Os automóveis não são desnecessários, mas a cidade precisa oferecer outras formas de se deslocar: ônibus, trens, bicicletas e calçadas adequadas para os pedestres. Senão aparecem os problemas: o espaço da cidade fica sobrecarregado, o trânsito trava, aumentam os acidentes, o transporte público fica precário e cresce a poluição.<br><br>Aqui no <b>Pará</b> há rodovias importantes, como a <span data-fala='bê erre trezentos e dezesseis'>BR-316</span> e a <span data-fala='bê erre duzentos e trinta'>BR-230</span>, conhecida como Transamazônica, e a Estrada de Ferro Carajás. E na Amazônia os <b>rios</b> são fundamentais: muitas comunidades ribeirinhas usam barcos e pequenas embarcações para chegar às cidades, transportar alimentos, vender produtos e chegar aos serviços.<br><br>No fim, o meio de transporte que as pessoas usam depende do lugar onde vivem, das distâncias que precisam percorrer e da infraestrutura que existe.",
+        "resumo": "🛣️ <b>RODOVIÁRIO</b>: estradas e rodovias; carros, ônibus, motos e caminhões. <b>Vantagem</b>: chega a muitos lugares, até onde não há ferrovia. <b>Problemas</b>: congestionamentos, acidentes, estradas ruins e gases poluentes.<br><br>🚆 <b>FERROVIÁRIO</b>: trilhos e trens; passageiros e grandes cargas, como minério de ferro e produtos agrícolas. <b>Vantagem</b>: grandes cargas em longas distâncias, com relativamente menos combustível por tonelada. <b>Problema</b>: depende de trilhos e estações, então não chega a todos os lugares.<br><br>🤝 Às vezes os dois <b>trabalham juntos</b>: o trem leva muita carga até um lugar e os caminhões fazem as entregas em supermercados e lojas.<br><br>🚗 <b>Paradigma do automóvel</b>: a prioridade aos carros. A cidade precisa oferecer também ônibus, trens, bicicletas e calçadas para os pedestres; senão vêm trânsito, acidentes, transporte público precário e poluição.<br><br>🌳 No <b>Pará</b>: a BR-316, a BR-230 (<b>Transamazônica</b>) e a Estrada de Ferro Carajás. Na Amazônia, os <b>rios</b> são caminhos fundamentais: os ribeirinhos usam <b>barcos</b>.<br><br>🧭 O meio de transporte depende do <b>lugar</b> onde as pessoas vivem, das <b>distâncias</b> e da <b>infraestrutura</b> disponível.",
+        "quiz": [
+          {
+            "p": "Qual é uma VANTAGEM do transporte rodoviário?",
+            "op": [
+              "Chegar a muitos lugares, inclusive onde não há ferrovia",
+              "Nunca ter congestionamento",
+              "Não precisar de estradas",
+              "Não soltar nenhum gás poluente"
+            ],
+            "correta": 0,
+            "explica": "O transporte rodoviário chega a muitos lugares, inclusive aos que não têm ferrovia. Os caminhões levam alimentos, roupas e móveis até as lojas."
+          },
+          {
+            "p": "Qual é uma VANTAGEM do transporte ferroviário?",
+            "op": [
+              "Levar grandes cargas por longas distâncias, gastando relativamente menos combustível por tonelada",
+              "Chegar a qualquer lugar, mesmo sem trilhos",
+              "Entregar as compras na porta de cada loja",
+              "Não depender de estações"
+            ],
+            "correta": 0,
+            "explica": "Os trens transportam grandes cargas em longas distâncias, usando relativamente menos combustível por tonelada do que muitos caminhões. Mas dependem de trilhos e estações."
+          },
+          {
+            "p": "Na Amazônia, além das rodovias e ferrovias, qual transporte é fundamental?",
+            "op": [
+              "O fluvial: barcos e pequenas embarcações pelos rios",
+              "O metrô",
+              "O bonde puxado a cavalo",
+              "Nenhum: ninguém se desloca na Amazônia"
+            ],
+            "correta": 0,
+            "explica": "A região tem uma extensa rede de rios. Muitas comunidades ribeirinhas usam barcos para chegar às cidades, transportar alimentos e vender produtos."
+          },
+          {
+            "p": "Um trem leva uma grande quantidade de produtos até uma cidade. Como eles chegam aos supermercados?",
+            "op": [
+              "De caminhão: os dois transportes trabalham juntos",
+              "Pelos trilhos, até dentro de cada loja",
+              "Sempre de barco",
+              "Eles não chegam aos supermercados"
+            ],
+            "correta": 0,
+            "explica": "Em algumas situações os dois trabalham juntos: o trem leva a carga até um local e os caminhões fazem as entregas em supermercados e lojas."
+          }
+        ],
+        "atividade": "ativ-hi-rodo-ferro"
       }
     ]
   },
@@ -5773,6 +6344,345 @@ const CONTEUDO = {
         ],
         "atividade": "ativ-en-chocolate",
         "conversa": "Hey, {nome}! No texto The Chocolate Competition, cada aluno tinha que criar uma sobremesa especial e apresentar para a turma. Liam fez um bolo pequeno e redondo, com morangos. Sophie fez um bolo grande e quadrado, com creme branco e estrelinhas coloridas. O segredo de hoje é perguntar: estou comparando duas coisas, ou uma entre todas?<br>Sophie's cake was, blank, than Liam's. Dois bolos e a palavra than.<br>💡 Duas coisas e than: é o comparative.<br>✅ Larger than! Comparando dois, é o comparative com than.<br>Liam thought his cake was, blank, than Sophie's.<br>💡 De novo dois bolos e than.<br>✅ Sweeter than. Ele achava o dele mais doce.<br>A barra dourada com nozes: the chocolate bar was, blank, than the cakes. Interesting é comprido.<br>💡 Adjetivo longo comparando: more.<br>✅ More interesting than. Adjetivo longo comparando usa more.<br>Agora a caixa prateada com doze chocolatinhos. Sophie disse: this is the, blank, dessert we have seen today! Ela comparou com todas as sobremesas do dia.<br>💡 Uma entre todas: the most.<br>✅ The most unusual! Uma entre todas é o superlative.<br>E o prêmio: the silver box was the, blank, dessert, por causa da aparência colorida e dos recheios surpreendentes.<br>💡 Ganhou de todas: superlative.<br>✅ The most creative. O bolo da Sophie ganhou best decoration, e o do Liam, best flavor.<br>E a lição do texto: the, blank, chocolate was not everyone's favourite.<br>💡 O mais doce de todos: the e, s, t.<br>✅ The sweetest. O mais doce não era o favorito de todo mundo. Pessoas diferentes podem preferir sobremesas diferentes!"
+      },
+      {
+        "id": "en-review",
+        "emoji": "⭐",
+        "titulo": "Genre: Review — the book review",
+        "cronos": "Did you like Charlie and the Chocolate Factory? A review tells everybody what you think of a book. Bora montar uma review na esteira da fábrica!",
+        "resumo": "⭐ A <b>REVIEW</b> is an <b>evaluation</b> of a book, a film, a product or a service. The writer gives an <b>opinion</b> and can give a <b>rating</b>, with stars.<br><br>📚 A <b>book review</b> has five parts: 1. <b>background information</b> about the author · 2. <b>general information</b> about the story · 3. your <b>opinion / analysis</b>, in the <b>first person</b> (<i>I enjoyed, I think</i>) · 4. <b>supporting evidence</b> · 5. <b>rating</b>.<br><br>💡 <b>TOP TIPS</b>: start with the <b>title</b> and the <b>author</b> · explain the story but <b>don't say the ending</b> · give your <b>opinion</b> · use <b>adjectives</b> to describe the book.<br><br>🍫 <b>Example</b>: <i>Charlie and the Chocolate Factory</i>, by <b>Roald Dahl</b>, published in <b>1964</b>. The book is about a boy called Charlie. His family is very poor. Willy Wonka invites five children to visit the chocolate factory. <i>Is Charlie the winner?</i> The review doesn't tell!<br><br>💛 <b>Favorite character</b>: <i>My favorite character is Charlie <b>because</b> he is very kind.</i> Always say <b>why</b>.<br><br>🌟 <b>Star rating</b>: 5 stars = Fantastic! · 4 = Very good! · 3 = OK · 2 = Bad · 1 = Terrible!<br><br>🪄 Words to describe a book: <b>interesting</b>, <b>amazing</b>, <b>funny</b>, <b>magical</b>, <b>sad</b>, <b>exciting</b>.",
+        "passos": [
+          {
+            "fala": "Hey, {nome}! Uma review é uma avaliação: de um livro, de um filme, de um produto. Quem escreve dá a sua opinião e pode dar uma nota, com estrelas. Vamos montar uma book review de Charlie and the Chocolate Factory.",
+            "cena": {
+              "frase": "r1",
+              "escolha": null
+            }
+          },
+          {
+            "fala": "Primeira dica: comece pelo título e pelo autor. Start with the, blank, and author. Escolha a peça certa.",
+            "alvo": {
+              "frase": "r1",
+              "certo": true
+            },
+            "pede": "escolha a peça certa",
+            "dica": "O nome do livro: title.",
+            "retorno": "Title! Charlie and the Chocolate Factory, by Roald Dahl, published in 1964."
+          },
+          {
+            "fala": "Segunda dica: conte a história, mas não conte o final! Explain the story but don't say the, blank.",
+            "cena": {
+              "frase": "r2"
+            },
+            "alvo": {
+              "frase": "r2",
+              "certo": true
+            },
+            "pede": "escolha a peça certa",
+            "dica": "O que tem de ficar em segredo? O final: the ending.",
+            "retorno": "The ending! O modelo da apostila só pergunta: Is Charlie the winner? Quem lê fica curioso."
+          },
+          {
+            "fala": "Terceira dica: dê a sua opinião e use adjetivos. Toque nos dois adjetivos: as palavras que dizem como são o livro e os chocolates.",
+            "cena": {
+              "frase": "r3"
+            },
+            "alvo": {
+              "frase": "r3",
+              "certo": true
+            },
+            "pede": "toque nos dois adjetivos",
+            "dica": "São dois adjetivos: um vem depois de is, o outro antes de chocolates.",
+            "retorno": "Great e incredible! Interesting, amazing, funny, magical, sad e exciting também ajudam a descrever um livro."
+          },
+          {
+            "fala": "Na review, a opinião vem sempre com o porquê. My favorite character is Charlie, blank, he is very kind.",
+            "cena": {
+              "frase": "r4"
+            },
+            "alvo": {
+              "frase": "r4",
+              "certo": true
+            },
+            "pede": "escolha a peça certa",
+            "dica": "A palavra que dá o motivo: because.",
+            "retorno": "Because! É a palavra que dá o motivo da sua opinião: always say why."
+          },
+          {
+            "fala": "Por último, a nota em estrelas. Cinco estrelas quer dizer o quê?",
+            "cena": {
+              "frase": "r5"
+            },
+            "alvo": {
+              "frase": "r5",
+              "certo": true
+            },
+            "pede": "escolha a peça certa",
+            "dica": "Cinco estrelas é a melhor nota.",
+            "retorno": "Fantastic! Quatro estrelas é very good, três é OK, duas é bad, e uma estrela é terrible."
+          },
+          {
+            "fala": "Agora, um trecho de uma review de verdade, de outro livro do Roald Dahl: The Magic Finger. A menina da história tem um poder misterioso. The girl possesses a, blank, power. Escolha a peça certa.",
+            "cena": {
+              "frase": "r6"
+            },
+            "alvo": {
+              "frase": "r6",
+              "certo": true
+            },
+            "pede": "escolha a peça certa",
+            "dica": "O poder dela não está sendo comparado com nenhum outro.",
+            "retorno": "A mysterious power! Sem comparar nada, o adjetivo fica como é: mysterious. Essa review termina com a nota: I'm giving The Magic Finger <span data-fala='eight out of ten'>8/10</span>."
+          },
+          {
+            "fala": "Então uma book review tem cinco partes: informações sobre o autor, informações gerais da história, a sua opinião em primeira pessoa, as evidências que apoiam a opinião, e a nota. Agora é a sua vez de escrever a sua!",
+            "cena": {
+              "frase": "r5"
+            }
+          }
+        ],
+        "cena": {
+          "motor": "frase",
+          "params": {
+            "inicial": "r1",
+            "frases": [
+              {
+                "id": "r1",
+                "rotulo": "Top tip 1",
+                "modo": "lacuna",
+                "palavras": [
+                  "Start",
+                  "with",
+                  "the",
+                  "___",
+                  "and",
+                  "author."
+                ],
+                "pos": 3,
+                "ops": [
+                  "title",
+                  "ending",
+                  "rating"
+                ],
+                "certa": "title",
+                "explica": "First the <b>title</b> and the <b>author</b>: <i>Charlie and the Chocolate Factory</i>, by Roald Dahl.",
+                "explicaErro": "What comes first? The name of the book!"
+              },
+              {
+                "id": "r2",
+                "rotulo": "Top tip 2",
+                "modo": "lacuna",
+                "palavras": [
+                  "Explain",
+                  "the",
+                  "story",
+                  "but",
+                  "don't",
+                  "say",
+                  "the",
+                  "___"
+                ],
+                "pos": 7,
+                "ops": [
+                  "ending",
+                  "title",
+                  "author"
+                ],
+                "certa": "ending",
+                "explica": "Don't tell the <b>ending</b>! The model only asks: <i>Is Charlie the winner?</i>",
+                "explicaErro": "What must stay a secret in a review?"
+              },
+              {
+                "id": "r3",
+                "rotulo": "Opinion",
+                "modo": "marcar",
+                "palavras": [
+                  "This",
+                  "book",
+                  "is",
+                  "great!",
+                  "I",
+                  "love",
+                  "the",
+                  "incredible",
+                  "chocolates."
+                ],
+                "certas": [
+                  3,
+                  7
+                ],
+                "explica": "<b>great</b> and <b>incredible</b>: adjectives that give an opinion."
+              },
+              {
+                "id": "r4",
+                "rotulo": "Because",
+                "modo": "lacuna",
+                "palavras": [
+                  "My",
+                  "favorite",
+                  "character",
+                  "is",
+                  "Charlie",
+                  "___",
+                  "he",
+                  "is",
+                  "very",
+                  "kind."
+                ],
+                "pos": 5,
+                "ops": [
+                  "because",
+                  "but",
+                  "and"
+                ],
+                "certa": "because",
+                "explica": "<b>because</b> gives the reason: always say <b>why</b>.",
+                "explicaErro": "Which word explains the reason?"
+              },
+              {
+                "id": "r5",
+                "rotulo": "Rating",
+                "modo": "lacuna",
+                "palavras": [
+                  "5",
+                  "stars",
+                  "=",
+                  "___"
+                ],
+                "pos": 3,
+                "ops": [
+                  "Fantastic!",
+                  "Terrible!",
+                  "OK"
+                ],
+                "certa": "Fantastic!",
+                "explica": "5 stars = <b>Fantastic!</b> · 4 = Very good · 3 = OK · 2 = Bad · 1 = Terrible!",
+                "explicaErro": "5 is the best rating."
+              },
+              {
+                "id": "r6",
+                "rotulo": "The Magic Finger",
+                "modo": "lacuna",
+                "palavras": [
+                  "The",
+                  "girl",
+                  "possesses",
+                  "a",
+                  "___",
+                  "power."
+                ],
+                "pos": 4,
+                "ops": [
+                  "mysterious",
+                  "more mysterious",
+                  "the most mysterious"
+                ],
+                "certa": "mysterious",
+                "explica": "<b>a mysterious power</b>: nothing is being compared here, so the adjective stays as it is.",
+                "explicaErro": "Is the girl's power being compared with another one? No: so no <i>more</i> and no <i>the most</i>."
+              }
+            ]
+          }
+        },
+        "quiz": [
+          {
+            "p": "What is a review?",
+            "op": [
+              "An evaluation of a book, a film, a product or a service, with the writer's opinion",
+              "A list of new words from a book",
+              "The ending of a story",
+              "A letter to a friend"
+            ],
+            "correta": 0,
+            "explica": "A review is an <b>evaluation</b>: the writer gives an opinion and can give a rating.",
+            "ver": {
+              "frase": "r1"
+            }
+          },
+          {
+            "p": "Top tips for a book review: what should you NOT do?",
+            "op": [
+              "Tell the ending of the story",
+              "Start with the title and the author",
+              "Give your opinion of the book",
+              "Use adjectives to describe the book"
+            ],
+            "correta": 0,
+            "explica": "Explain the story but <b>don't say the ending</b>.",
+            "ver": {
+              "frase": "r2",
+              "escolha": "ending"
+            }
+          },
+          {
+            "p": "Which sentence gives an OPINION about the book?",
+            "op": [
+              "This book is great!",
+              "The book was published in 1964.",
+              "The author is Roald Dahl.",
+              "Charlie's family is very poor."
+            ],
+            "correta": 0,
+            "explica": "«This book is great!» is what the writer thinks: an opinion. The others are information about the book.",
+            "ver": {
+              "frase": "r3",
+              "marcadas": [
+                3,
+                7
+              ]
+            }
+          },
+          {
+            "p": "In a book review, your opinion is written in the…",
+            "op": [
+              "first person: I think, I enjoyed",
+              "third person: he thinks",
+              "future: I will think",
+              "question form: do you think?"
+            ],
+            "correta": 0,
+            "explica": "Your opinion/analysis is in the <b>first person</b>: <i>I enjoyed this book, I think…</i>",
+            "ver": {
+              "frase": "r3",
+              "marcadas": [
+                3,
+                7
+              ]
+            }
+          },
+          {
+            "p": "«I give this book 5 stars.» What do 5 stars mean?",
+            "op": [
+              "Fantastic!",
+              "Terrible!",
+              "OK",
+              "Bad"
+            ],
+            "correta": 0,
+            "explica": "5 stars = Fantastic! · 4 = Very good! · 3 = OK · 2 = Bad · 1 = Terrible!",
+            "ver": {
+              "frase": "r5",
+              "escolha": "Fantastic!"
+            }
+          },
+          {
+            "p": "«The Magic Finger by Roald Dahl, a famous children's book writer, was initially published in 1966 and it is 64 pages long. (…) Overall, The Magic Finger is a delightful and thought-provoking short read. I'm giving The Magic Finger <span data-fala='eight out of ten'>8/10</span>.» What kind of text is it?",
+            "op": [
+              "A book review",
+              "A recipe",
+              "A poem",
+              "A newspaper notice"
+            ],
+            "correta": 0,
+            "explica": "It gives information about the author and the story and an opinion about the book: it's a <b>review</b>.",
+            "ver": {
+              "frase": "r6",
+              "escolha": "mysterious"
+            }
+          }
+        ],
+        "atividade": "ativ-en-review",
+        "conversa": "Hey, {nome}! Uma review é uma avaliação: de um livro, de um filme, de um produto. Quem escreve dá a sua opinião e pode dar uma nota, com estrelas. Vamos montar uma book review de Charlie and the Chocolate Factory.<br>Primeira dica: comece pelo título e pelo autor. Start with the, blank, and author. Escolha a peça certa.<br>💡 O nome do livro: title.<br>✅ Title! Charlie and the Chocolate Factory, by Roald Dahl, published in 1964.<br>Segunda dica: conte a história, mas não conte o final! Explain the story but don't say the, blank.<br>💡 O que tem de ficar em segredo? O final: the ending.<br>✅ The ending! O modelo da apostila só pergunta: Is Charlie the winner? Quem lê fica curioso.<br>Terceira dica: dê a sua opinião e use adjetivos. Toque nos dois adjetivos: as palavras que dizem como são o livro e os chocolates.<br>💡 São dois adjetivos: um vem depois de is, o outro antes de chocolates.<br>✅ Great e incredible! Interesting, amazing, funny, magical, sad e exciting também ajudam a descrever um livro.<br>Na review, a opinião vem sempre com o porquê. My favorite character is Charlie, blank, he is very kind.<br>💡 A palavra que dá o motivo: because.<br>✅ Because! É a palavra que dá o motivo da sua opinião: always say why.<br>Por último, a nota em estrelas. Cinco estrelas quer dizer o quê?<br>💡 Cinco estrelas é a melhor nota.<br>✅ Fantastic! Quatro estrelas é very good, três é OK, duas é bad, e uma estrela é terrible.<br>Agora, um trecho de uma review de verdade, de outro livro do Roald Dahl: The Magic Finger. A menina da história tem um poder misterioso. The girl possesses a, blank, power. Escolha a peça certa.<br>💡 O poder dela não está sendo comparado com nenhum outro.<br>✅ A mysterious power! Sem comparar nada, o adjetivo fica como é: mysterious. Essa review termina com a nota: I'm giving The Magic Finger <span data-fala='eight out of ten'>8/10</span>.<br>Então uma book review tem cinco partes: informações sobre o autor, informações gerais da história, a sua opinião em primeira pessoa, as evidências que apoiam a opinião, e a nota. Agora é a sua vez de escrever a sua!"
       }
     ]
   },
@@ -7132,6 +8042,14 @@ const PROVAFINAL = {
       {
         "a": "O maior valor menos o menor",
         "b": "Diferença"
+      },
+      {
+        "a": "Não há nenhuma bola daquela cor na urna",
+        "b": "Evento impossível"
+      },
+      {
+        "a": "Conjunto de todos os resultados possíveis",
+        "b": "Espaço amostral"
       }
     ]
   },
@@ -7162,6 +8080,18 @@ const PROVAFINAL = {
       {
         "a": "Foi criada para a comunicação entre militares",
         "b": "Internet"
+      },
+      {
+        "a": "A primeira ferrovia do Brasil, em 1854",
+        "b": "Estrada de Ferro Mauá"
+      },
+      {
+        "a": "A prioridade aos carros e aos veículos rodoviários",
+        "b": "Paradigma do automóvel"
+      },
+      {
+        "a": "A falta de acesso à internet ou aos equipamentos",
+        "b": "Exclusão digital"
       }
     ]
   },
@@ -7252,6 +8182,10 @@ const PROVAFINAL = {
       {
         "a": "bad",
         "b": "the worst"
+      },
+      {
+        "a": "An evaluation of a book with the writer's opinion and a rating",
+        "b": "Review"
       }
     ]
   },
@@ -7573,41 +8507,17 @@ const PRIMEIRA_PROVA = Object.values(PROVAS).filter(Boolean).map(function(v){ret
    apostila entrar: tirar a matéria da lista é o que apaga o selo. Fica FORA do bloco que
    o aplicar_conteudo.py substitui, pela mesma razão do PRIMEIRA_PROVA acima. */
 const AVISO_CONTEUDO = {
-  "atualizado": "21/11",
-  "texto": "Prévia da 4ª Avaliação: Português, Matemática, Artes, História, Geografia, Ciências, Ed. Física e Inglês. Faltam só as apostilas de probabilidade (Matemática), transportes (História), a importância do Sol (Ciências) e Review (Inglês). Música é prova prática de flauta.",
+  "atualizado": "27/11",
+  "texto": "4ª Avaliação: Português, Matemática, Artes, História, Geografia, Ciências, Ed. Física e Inglês. Chegou a apostila de 23 a 27/11: probabilidade, transportes, inclusão digital e Review já estão no app. Falta só a importância do Sol (Ciências): a apostila da semana não trouxe Ciências. Música é prova prática de flauta.",
   "parciais": [],
   "lacunas": [
-    {
-      "materia": "Matemática",
-      "prova": "01/12",
-      "faltam": [
-        "Probabilidade: mais provável, menos provável, certo e impossível"
-      ],
-      "obs": "Nenhuma apostila até 21/11; a de 23 a 27/11 deve trazer."
-    },
-    {
-      "materia": "História",
-      "prova": "02/12",
-      "faltam": [
-        "Transportes rodoviários e ferroviários no Brasil em diferentes tempos"
-      ],
-      "obs": "Nenhuma apostila até 21/11."
-    },
     {
       "materia": "Ciências",
       "prova": "03/12",
       "faltam": [
         "A importância do Sol (a apostila só traz a luz solar e o Sol como fonte de eletricidade)"
       ],
-      "obs": "Nenhuma apostila própria até 21/11."
-    },
-    {
-      "materia": "Inglês",
-      "prova": "30/11 a 04/12",
-      "faltam": [
-        "Writing — Genre: Review"
-      ],
-      "obs": "Speaking e Listening são orais (Cambridge); Reading e Writing já têm missões."
+      "obs": "Nenhuma apostila até 27/11; a de 23 a 27/11 não trouxe Ciências. O app tem a luz solar e o Sol como fonte de eletricidade, da apostila de energia."
     }
   ],
   "fora": ""
@@ -7900,7 +8810,7 @@ function sincronizarAluno(){
    fechada na lista da turma. */
 function nomeDaTurma(n){ return ALUNOS.indexOf(n) >= 0; }
 /* === ATIVIDADES — injetado por scripts/injetar_atividades.py, não editar aqui === */
-const ATIVIDADES = {"portugues": {"lista": [{"tipo": "escrita", "emoji": "📜", "titulo": "O poema por dentro", "chave": "ativ-pt-poema", "instrucao": "Responda com suas palavras. O professor lê e te ajuda se precisar.", "itens": [{"p": "Quantos VERSOS tem o poema «Brasil em versos»? (Lembre: cada linha é um verso.)", "certas": ["8", "oito", "8 versos", "oito versos"], "dica": "Conte as linhas das duas estrofes.", "explica": "São 8 versos: duas estrofes de quatro."}, {"p": "No poema: «Cada região tem seu valor, / sua cultura, seu ___.» Qual palavra rima com VALOR?", "certas": ["sabor"], "criticas": ["sabor"], "dica": "É algo que a comida tem.", "explica": "Valor e sabor: o som do final é igual."}, {"p": "Explique com suas palavras: o que é uma ESTROFE?", "ideias": [{"nome": "conjunto de versos", "formas": ["versos", "verso", "linhas", "conjunto", "grupo", "bloco"]}, {"nome": "separada por espaço", "formas": ["espaco", "separada", "separado", "separados", "separadas", "separa", "pulo", "intervalo"]}], "minimo": 1, "dica": "Pense nos blocos do poema.", "explica": "Estrofe é um conjunto de versos, separado das outras estrofes por um espaço."}, {"p": "Explique com suas palavras: o que é RIMA?", "ideias": [{"nome": "som parecido", "formas": ["som", "sons", "parecido", "parecidos", "parecida", "parecidas", "semelhante", "semelhantes", "igual", "mesmo"]}, {"nome": "no final", "formas": ["final", "fim", "termina", "terminam", "terminacao", "ultima"]}], "minimo": 1, "dica": "Pense em devagar e ar.", "explica": "Rima é quando as palavras têm sons parecidos, principalmente no final dos versos."}, {"p": "Qual é o TEMA, o assunto principal, do poema «Brasil em versos»?", "ideias": [{"nome": "diversidade", "formas": ["diversidade", "diversos", "diversas", "diferente", "variedade"]}, {"nome": "Brasil", "formas": ["brasil", "pais", "regioes", "regiao", "cultura"]}], "minimo": 1, "dica": "O poema fala dos rios, da floresta, das regiões e das culturas do país.", "explica": "O tema é a diversidade brasileira."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Memória do Poema", "chave": "ativ-pt-poema-poesia", "instrucao": "Ache os pares: a palavra e o que ela quer dizer.", "pares": [{"a": "POEMA", "b": "texto em versos e estrofes"}, {"a": "POESIA", "b": "expressão artística que pode estar numa música ou pintura"}, {"a": "VERSO", "b": "cada linha do poema"}, {"a": "ESTROFE", "b": "conjunto de versos"}, {"a": "RITMO", "b": "a musicalidade do poema"}, {"a": "TEMA", "b": "o assunto principal"}]}, {"tipo": "escrita", "emoji": "🔄", "titulo": "Troca pelo Contrário", "chave": "ativ-pt-mal-mau", "instrucao": "Reescreva trocando MAL ou MAU pelo contrário (bem ou bom). Depois, crie as suas frases.", "itens": [{"p": "«Augusto Gloop está MAL de saúde.» Reescreva com o contrário:", "certas": ["augusto gloop esta bem de saude", "augusto gloop está bem de saúde"], "criticas": ["bem"], "dica": "Mal é o contrário de bem.", "explica": "Augusto Gloop está bem de saúde."}, {"p": "«Todos se saíram MAL no passeio.» Reescreva com o contrário:", "certas": ["todos se sairam bem no passeio"], "criticas": ["bem"], "dica": "Mal é o contrário de bem.", "explica": "Todos se saíram bem no passeio."}, {"p": "«O dono da fábrica está de MAU humor hoje.» Reescreva com o contrário:", "certas": ["o dono da fabrica esta de bom humor hoje"], "criticas": ["bom"], "dica": "Mau é o contrário de bom.", "explica": "O dono da fábrica está de bom humor hoje."}, {"p": "Complete: «Willy Wonka não gosta de pessoas que tratam os outros ___.»", "certas": ["mal"], "criticas": ["mal"], "dica": "Tratam os outros bem ou bom?", "explica": "Tratam os outros bem faz sentido: então é MAL."}, {"p": "Crie uma frase SUA usando a palavra MAU (o contrário de bom).", "ideias": [{"nome": "usa mau", "formas": ["mau"]}], "minimo": 1, "dica": "Lembre: mau acompanha uma pessoa ou coisa, como mau humor, mau aluno.", "explica": "Mau, com U, é o contrário de bom: «O lobo mau assustou a vila.»"}, {"p": "Explique com suas palavras: como saber se é MAL ou MAU?", "ideias": [{"nome": "contrário de bem", "formas": ["bem"]}, {"nome": "contrário de bom", "formas": ["bom"]}], "minimo": 2, "dica": "Pense no truque do contrário.", "explica": "Mal é o contrário de bem; mau é o contrário de bom. Troque pelo contrário e veja qual faz sentido."}]}, {"tipo": "escrita", "emoji": "🪝", "titulo": "Ajude a Matilda", "chave": "ativ-pt-cedilha", "instrucao": "Matilda achou palavras escritas errado nos livros da biblioteca. Reescreva cada uma do jeito certo.", "itens": [{"p": "«Os pais de Matilda não tinham PREOCUPASSÃO com ela.» Escreva certo:", "certas": ["preocupação"], "dica": "Palavra que vem de preocupar e termina em ção.", "explica": "Preocupação, com Ç antes do A.", "exato": true}, {"p": "«Os alunos fizeram um grande REBULISSO na escola.» Escreva certo:", "certas": ["rebuliço"], "dica": "Sufixo -iço, com cedilha antes do O.", "explica": "Rebuliço, com Ç antes do O.", "exato": true}, {"p": "«Ao ANOITEÇER Matilda dormia triste.» Escreva certo:", "certas": ["anoitecer"], "dica": "Antes do E, o C já tem som de S.", "explica": "Anoitecer, só com C: antes do E não tem cedilha.", "exato": true}, {"p": "«As pessoas da SIDADE estavam encantadas com Matilda.» Escreva certo:", "certas": ["cidade"], "dica": "Começa com C, e antes do I o C tem som de S.", "explica": "Cidade, com C: e cedilha nunca começa palavra.", "exato": true}, {"p": "Explique com suas palavras: quando usamos o Ç?", "ideias": [{"nome": "antes de a, o, u", "formas": ["a o u", "a, o", "antes do a", "antes de a", "a,o,u", "aou"]}, {"nome": "som de s", "formas": ["som de s", "som s", "som do s", "som de esse"]}], "minimo": 1, "dica": "Pense em ça, ço, çu.", "explica": "Usamos o Ç antes de A, O e U, para o C ter som de S. Antes de E e I, não precisa."}]}, {"tipo": "escrita", "emoji": "🏃", "titulo": "Complete com o Advérbio", "chave": "ativ-pt-adverbio", "instrucao": "Complete com um advérbio que combine. Pode haver mais de uma resposta certa!", "itens": [{"p": "«Lucas saiu ___ da sala.» (diga COMO ele saiu)", "certas": ["depressa", "calmamente", "cedo", "devagar", "rapidamente", "correndo"], "dica": "Pense num advérbio de modo: depressa, calmamente…", "explica": "Depressa ou calmamente: advérbios de modo, dizem como Lucas saiu."}, {"p": "«Minha professora é ___ paciente.» (diga QUANTO)", "certas": ["muito", "bastante", "tao", "mais", "super"], "dica": "Um advérbio de intensidade: muito, bastante…", "explica": "Muito paciente: muito é advérbio de intensidade."}, {"p": "«Eu costumo acordar ___ todos os dias.» (diga QUANDO)", "certas": ["cedo", "tarde"], "dica": "Quando você acorda: antes ou depois?", "explica": "Cedo: advérbio de tempo."}, {"p": "«___ meu pai achou um gatinho perto do parque.» (diga QUANDO)", "certas": ["ontem", "hoje", "antigamente"], "dica": "Ontem, hoje…", "explica": "Ontem ou hoje: advérbios de tempo. E perto, na mesma frase, é de lugar."}, {"p": "Explique com suas palavras: o que é um ADVÉRBIO?", "ideias": [{"nome": "circunstância", "formas": ["circunstancia", "modo", "lugar", "tempo", "como", "onde", "quando"]}, {"nome": "modifica o verbo", "formas": ["verbo", "acao", "acoes", "modifica", "muda"]}], "minimo": 1, "dica": "Lembre do ajudante da fábrica: o advérbio mudava o quê?", "explica": "Advérbio é a palavra que indica uma circunstância (modo, lugar, tempo…) e modifica o verbo, o adjetivo ou outro advérbio."}]}, {"tipo": "escrita", "emoji": "📱", "titulo": "O Celular em Nossas Vidas", "chave": "ativ-pt-adverbio-tipos", "instrucao": "Trechos do texto da apostila. Escreva o TIPO do advérbio em maiúsculas: tempo, lugar, modo, intensidade, dúvida, negação ou afirmação.", "itens": [{"p": "«TALVEZ você ainda não tenha pensado nisso…»", "certas": ["duvida", "de duvida"], "criticas": ["duvida"], "dica": "Mostra que não há certeza.", "explica": "Talvez: advérbio de dúvida."}, {"p": "«Talvez você ainda NÃO tenha pensado nisso…»", "certas": ["negacao", "de negacao"], "criticas": ["negacao"], "dica": "Diz que algo não aconteceu.", "explica": "Não: advérbio de negação."}, {"p": "«HOJE vários recursos são utilizados…»", "certas": ["tempo", "de tempo"], "criticas": ["tempo"], "dica": "Responde: quando?", "explica": "Hoje: advérbio de tempo."}, {"p": "«…seja ele perto ou LONGE, as pessoas ficavam incomunicáveis.»", "certas": ["lugar", "de lugar"], "criticas": ["lugar"], "dica": "Responde: onde?", "explica": "Longe: advérbio de lugar."}, {"p": "«Tudo mudou MUITO depressa…»", "certas": ["intensidade", "de intensidade"], "criticas": ["intensidade"], "dica": "Responde: quanto?", "explica": "Muito: advérbio de intensidade (intensifica o depressa)."}, {"p": "«…e CERTAMENTE mudará muito mais.»", "certas": ["afirmacao", "de afirmacao"], "criticas": ["afirmacao"], "dica": "Confirma que vai acontecer.", "explica": "Certamente: advérbio de afirmação."}]}, {"tipo": "escrita", "emoji": "✂️", "titulo": "Quem? O quê?", "chave": "ativ-pt-sujeito-predicado", "instrucao": "Escreva o que se pede. Para o sujeito, pergunte QUEM; para o predicado, O QUE se diz dele.", "itens": [{"p": "Escreva o SUJEITO: «Augusto caiu no rio de chocolate e foi sugado por um cano gigantesco.»", "certas": ["augusto"], "criticas": ["augusto"], "dica": "Quem caiu no rio?", "explica": "Sujeito: Augusto."}, {"p": "Escreva o SUJEITO: «Michael Tevel não respeitou as ordens do dono da fábrica.»", "certas": ["michael tevel"], "criticas": ["michael", "tevel"], "dica": "Quem não respeitou as ordens? O nome inteiro.", "explica": "Sujeito: Michael Tevel."}, {"p": "Escreva o PREDICADO: «Veroca queria que seu pai comprasse um esquilo de Willy Wonka.»", "certas": ["queria que seu pai comprasse um esquilo de willy wonka"], "criticas": ["queria"], "dica": "Tudo o que vem depois de Veroca.", "explica": "Predicado: queria que seu pai comprasse um esquilo de Willy Wonka."}, {"p": "Crie uma frase SUA sobre a Fábrica de Chocolate e diga qual é o sujeito dela.", "ideias": [{"nome": "fala do sujeito", "formas": ["sujeito"]}], "minimo": 1, "dica": "Exemplo: «O Charlie ganhou o bilhete dourado. Sujeito: O Charlie.»", "explica": "O sujeito é de quem a frase fala; o resto é o predicado."}, {"p": "Explique com suas palavras: como achar o SUJEITO de uma frase?", "ideias": [{"nome": "perguntar quem", "formas": ["quem"]}, {"nome": "quem faz a ação", "formas": ["acao", "acoes", "faz", "fala", "informa"]}], "minimo": 1, "dica": "Que pergunta você faz para a frase?", "explica": "Pergunte QUEM faz ou sofre a ação: a resposta é o sujeito."}]}]}, "matematica": {"lista": [{"tipo": "escrita", "emoji": "🔺", "titulo": "Conta Comigo: Pirâmides", "chave": "ativ-mt-solidos", "instrucao": "Responda com números ou com suas palavras. Pode girar o sólido na aula para conferir.", "itens": [{"p": "Quantas FACES tem a pirâmide de base quadrada? (base + triângulos)", "certas": ["5", "cinco"], "dica": "1 base + 4 triângulos.", "explica": "5 faces: 1 quadrado + 4 triângulos."}, {"p": "Quantos TRIÂNGULOS (faces laterais) tem a pirâmide PENTAGONAL?", "certas": ["5", "cinco"], "dica": "Um triângulo para cada lado da base.", "explica": "A base pentágono tem 5 lados, então são 5 triângulos."}, {"p": "Uma pirâmide tem base em forma de TRIÂNGULO. Qual é o nome dela?", "certas": ["piramide triangular", "triangular"], "criticas": ["triangular"], "dica": "O nome vem da base.", "explica": "Pirâmide triangular."}, {"p": "Explique com suas palavras: o que é uma PIRÂMIDE?", "ideias": [{"nome": "uma base", "formas": ["uma base", "1 base", "base"]}, {"nome": "lados triângulos", "formas": ["triangulo", "triangulos", "triangular"]}, {"nome": "ponto/vértice", "formas": ["vertice", "ponta", "ponto"]}], "minimo": 2, "dica": "Fale da base e da forma dos lados.", "explica": "Pirâmide é um sólido com uma base (um polígono) e faces laterais em forma de triângulo, que se encontram num ponto, o vértice."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Prisma ou Pirâmide?", "chave": "ativ-mt-prisma-piramide", "instrucao": "Ache os pares: o sólido e o que é dele.", "pares": [{"a": "PRISMA", "b": "duas bases iguais e paralelas"}, {"a": "PIRÂMIDE", "b": "uma base e lados triangulares"}, {"a": "PRISMA HEXAGONAL", "b": "base com 6 lados"}, {"a": "PIRÂMIDE QUADRANGULAR", "b": "base quadrada"}, {"a": "PARALELEPÍPEDO", "b": "🚌 o formato do ônibus"}, {"a": "CORPO REDONDO", "b": "⚽ a bola, que rola"}]}, {"tipo": "escrita", "emoji": "✂️", "titulo": "Faces, Arestas e Vértices", "chave": "ativ-mt-planificacao", "instrucao": "Escreva o número certo. Use as fórmulas que você viu contando na cena.", "itens": [{"p": "Quantas ARESTAS tem o CUBO?", "certas": ["12", "doze"], "dica": "4 em cima, 4 embaixo e 4 em pé.", "explica": "12 arestas."}, {"p": "Quantos VÉRTICES tem o CUBO?", "certas": ["8", "oito"], "dica": "4 em cima e 4 embaixo.", "explica": "8 vértices."}, {"p": "Quantos VÉRTICES tem o prisma triangular do Richard?", "certas": ["6", "seis"], "dica": "3 em cada base.", "explica": "6 vértices: 3 em cada triângulo."}, {"p": "O prisma pentagonal planificado vira 2 pentágonos e quantos RETÂNGULOS?", "certas": ["5", "cinco"], "dica": "Um retângulo para cada lado do pentágono.", "explica": "5 retângulos, um para cada lado."}, {"p": "Explique com suas palavras: o que é PLANIFICAR um sólido?", "ideias": [{"nome": "abrir/desmontar", "formas": ["abrir", "aberto", "desmontar", "desmonta", "abre", "esticar", "esticado"]}, {"nome": "no papel/plano", "formas": ["papel", "plano", "chao", "mesa", "deitado"]}], "minimo": 1, "dica": "Lembre do cubo abrindo na cena.", "explica": "Planificar é desmontar o sólido e deixar ele aberto e esticado no papel."}]}, {"tipo": "escrita", "emoji": "🎫", "titulo": "Qualitativa ou Quantitativa?", "chave": "ativ-mt-variaveis", "instrucao": "Escreva QUALITATIVA ou QUANTITATIVA para cada variável.", "itens": [{"p": "O PESO de uma pessoa", "certas": ["quantitativa"], "criticas": ["quantitativa"], "dica": "Peso é um número?", "explica": "Quantitativa: peso é número."}, {"p": "A COR DOS OLHOS", "certas": ["qualitativa"], "criticas": ["qualitativa"], "dica": "Cor é um número?", "explica": "Qualitativa: cor é característica, não número."}, {"p": "O NÚMERO DE FILHOS", "certas": ["quantitativa"], "criticas": ["quantitativa"], "dica": "Tem número no nome!", "explica": "Quantitativa."}, {"p": "O TIPO DE FILME (aventura, comédia…)", "certas": ["qualitativa"], "criticas": ["qualitativa"], "dica": "Aventura é um número?", "explica": "Qualitativa."}, {"p": "A QUANTIDADE DE VOTOS", "certas": ["quantitativa"], "criticas": ["quantitativa"], "dica": "Quantidade se conta com números.", "explica": "Quantitativa."}, {"p": "Explique com suas palavras: qual é a diferença entre variável qualitativa e quantitativa?", "ideias": [{"nome": "quantitativa = número", "formas": ["numero", "numeros", "numerica"]}, {"nome": "qualitativa = característica", "formas": ["caracteristica", "caracteristicas", "nao e numero", "cor", "tipo"]}], "minimo": 2, "dica": "Uma tem números, a outra…", "explica": "Quantitativa tem valores em números; qualitativa tem características que não são números."}]}, {"tipo": "escrita", "emoji": "📊", "titulo": "Presentes na Turma da Leandra", "chave": "ativ-mt-ler-grafico", "instrucao": "A turma tem 43 alunos. Use as faltas do gráfico e calcule quantos estavam PRESENTES.", "itens": [{"p": "Segunda-feira (5 faltas): quantos presentes?", "certas": ["38"], "dica": "43 − 5", "explica": "43 − 5 = 38."}, {"p": "Terça-feira (3 faltas): quantos presentes?", "certas": ["40"], "dica": "43 − 3", "explica": "43 − 3 = 40."}, {"p": "Quarta-feira (4 faltas): quantos presentes?", "certas": ["39"], "dica": "43 − 4", "explica": "43 − 4 = 39."}, {"p": "Quinta-feira (2 faltas): quantos presentes?", "certas": ["41"], "dica": "43 − 2", "explica": "43 − 2 = 41."}, {"p": "Sexta-feira (6 faltas): quantos presentes?", "certas": ["37"], "dica": "43 − 6", "explica": "43 − 6 = 37."}, {"p": "Quantas faltas houve na semana inteira?", "certas": ["20", "vinte"], "dica": "5 + 3 + 4 + 2 + 6", "explica": "5 + 3 + 4 + 2 + 6 = 20 faltas."}]}, {"tipo": "escrita", "emoji": "✍️", "titulo": "Escreva sobre o Gráfico", "chave": "ativ-mt-grafico-texto", "instrucao": "Como pede a apostila: escreva um pequeno texto sobre o gráfico dos meios de comunicação do conselheiro. O professor lê e te ajuda.", "itens": [{"p": "Qual é o TÍTULO do gráfico do conselheiro?", "ideias": [{"nome": "meios de comunicação", "formas": ["meios de comunicacao", "comunicacao", "servicos"]}, {"nome": "conselheiro", "formas": ["conselheiro", "conselheiros"]}], "minimo": 1, "dica": "Está escrito em cima do gráfico.", "explica": "«Meios de Comunicação/Serviços que utiliza para exercício das atividades de Conselheiro»."}, {"p": "Quantos MEIOS DE COMUNICAÇÃO foram citados na pesquisa?", "certas": ["10", "dez"], "dica": "Conte as colunas.", "explica": "10 meios de comunicação."}, {"p": "Se dobrarmos os votos da TELEVISÃO (281), o resultado passa o correio eletrônico (521)? Responda sim ou não e mostre a conta.", "ideias": [{"nome": "sim", "formas": ["sim", "passa", "supera", "maior"]}, {"nome": "562", "formas": ["562"]}], "minimo": 2, "dica": "281 + 281 = ?", "explica": "Sim: 281 × 2 = 562, que é mais que 521."}, {"p": "Agora escreva o seu texto: diga o título, o meio MAIS usado, o MENOS usado e quantas pessoas participaram.", "ideias": [{"nome": "mais usado: internet", "formas": ["internet"]}, {"nome": "menos usado: BBS", "formas": ["bbs"]}, {"nome": "total 3224", "formas": ["3224", "3 224", "3.224"]}, {"nome": "título/comunicação", "formas": ["comunicacao", "conselheiro"]}], "minimo": 3, "dica": "Comece assim: «O gráfico mostra…»", "explica": "Exemplo: «O gráfico mostra os meios de comunicação que os conselheiros usam. O mais usado é a internet, com 585 pessoas, e o menos usado é o BBS, com 72. Participaram 3.224 pessoas.»"}]}]}, "historia": {"lista": [{"tipo": "escrita", "emoji": "🧱", "titulo": "As Primeiras Escritas", "chave": "ativ-hi-escrita", "instrucao": "Como na apostila: responda com as suas palavras. O professor lê e te ajuda.", "itens": [{"p": "A escrita CUNEIFORME: que povo criou, onde e com que materiais?", "ideias": [{"nome": "sumérios/Mesopotâmia", "formas": ["sumerios", "mesopotamia"]}, {"nome": "argila/barro", "formas": ["argila", "barro", "placa"]}, {"nome": "cunha", "formas": ["cunha"]}], "minimo": 2, "dica": "Lembre da primeira parada da linha do tempo.", "explica": "Foi criada pelos sumérios, na Mesopotâmia, por volta de 4.000 a.C., em placas de argila gravadas com a cunha."}, {"p": "A escrita HIEROGLÍFICA: como ela era e onde aparecia?", "ideias": [{"nome": "desenhos e símbolos", "formas": ["desenho", "desenhos", "simbolo", "simbolos"]}, {"nome": "sagrada, túmulos e templos", "formas": ["sagrada", "tumulo", "tumulos", "templo", "templos", "piramide", "piramides"]}, {"nome": "Egito", "formas": ["egito", "egipcio", "egipcios"]}], "minimo": 2, "dica": "Era a escrita do Egito Antigo.", "explica": "Era formada por desenhos e símbolos: a escrita sagrada dos túmulos e templos do Egito."}, {"p": "A escrita IDEOGRÁFICA: qual é a característica dela?", "ideias": [{"nome": "um símbolo para cada coisa", "formas": ["simbolo para cada", "um simbolo", "cada coisa", "ideograma", "ideogramas"]}, {"nome": "sentido, não o som", "formas": ["sentido", "significado"]}, {"nome": "China", "formas": ["china", "chinesa", "chineses"]}], "minimo": 2, "dica": "É a escrita da China.", "explica": "Tem um símbolo para cada coisa (os ideogramas) e representa o sentido das palavras, não o som."}, {"p": "Quem decifrou os hieróglifos, e com a ajuda de quê?", "ideias": [{"nome": "Champollion", "formas": ["champollion", "champolion"]}, {"nome": "Pedra da Roseta", "formas": ["roseta", "pedra"]}], "minimo": 2, "dica": "Um francês e uma pedra.", "explica": "O francês Jean-François Champollion, no século XIX, com a Pedra da Roseta, que tinha o texto em hieróglifos e em grego."}, {"p": "A escrita mudou ao longo dos séculos, mas foi uma das invenções mais importantes da humanidade. Explique por quê.", "ideias": [{"nome": "registros/história", "formas": ["registro", "registros", "historia", "historico", "historicos", "guardar", "lembrar"]}, {"nome": "ler e interpretar o mundo", "formas": ["ler", "interpretar", "entender", "mundo"]}, {"nome": "comunicar", "formas": ["comunicar", "comunicacao", "mensagem", "mensagens", "conversar"]}], "minimo": 2, "dica": "Pense no que a escrita guarda e no que ela permite fazer.", "explica": "Porque ela comprova os registros históricos (guarda o que aconteceu) e trouxe uma outra forma de ler e interpretar o mundo."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Suportes e Alfabetos", "chave": "ativ-hi-alfabeto-suportes", "instrucao": "Ache os pares: o nome e o que ele é.", "pares": [{"a": "FENÍCIOS", "b": "22 símbolos, cada um um som"}, {"a": "GREGOS", "b": "colocaram as vogais: 24 letras"}, {"a": "PERGAMINHO", "b": "pele de animal, documentos nobres"}, {"a": "PAPIRO", "b": "planta do Egito, avô do papel"}, {"a": "ÓSTRACO", "b": "caco de cerâmica: «ostracismo»"}, {"a": "TABULETA DE ARGILA", "b": "ia ao forno; com cera, se apagava"}]}, {"tipo": "ordenar", "emoji": "⏳", "titulo": "Da Carta às Redes Sociais", "chave": "ativ-hi-comunicacao", "instrucao": "Coloque na ordem em que apareceram, da mais antiga para a mais nova. Toque numa e depois na outra para trocar de lugar.", "etapas": ["✉️ Carta: usada por centenas de anos", "📻 Rádio: a voz de Marconi, em 1901", "📺 TV Tupi, a primeira do Brasil, em 1950", "🌈 TV em cores no Brasil, nos anos 1970", "👍 Internet e redes sociais"], "explica": "A carta é das formas mais antigas; o rádio veio depois do jornal (1901); a TV chegou ao Brasil em 1950 e ganhou cores nos anos 1970; a internet e as redes sociais são de hoje."}, {"tipo": "escrita", "emoji": "⚡", "titulo": "Mudanças na Comunicação", "chave": "ativ-hi-velocidade", "instrucao": "Perguntas do dever de casa de 23/10. Escreva com suas palavras.", "itens": [{"p": "Quais foram as principais diferenças entre os meios de comunicação de antigamente e os atuais?", "ideias": [{"nome": "antes: lentos", "formas": ["lento", "lentos", "demorava", "demoravam", "semanas", "dias"]}, {"nome": "antes: inacessíveis/longe", "formas": ["inacessivel", "inacessiveis", "longe", "dificil", "limitado", "limitados"]}, {"nome": "hoje: rápidos/tempo real", "formas": ["rapido", "rapida", "rapidos", "tempo real", "na hora", "segundos"]}, {"nome": "hoje: global/democrática", "formas": ["global", "democratica", "mundo", "todos"]}], "minimo": 2, "dica": "Compare a carta com a internet.", "explica": "Antigamente eram lentos, limitados e inacessíveis para muitas pessoas (cartas levavam dias ou semanas); hoje a comunicação é rápida, global e democrática, em tempo real."}, {"p": "O texto mostra alguma crítica ao uso atual dos meios de comunicação? Qual?", "ideias": [{"nome": "mau uso", "formas": ["mau uso", "mal uso", "mau", "uso"]}, {"nome": "informações falsas", "formas": ["falsa", "falsas", "fake", "mentira", "mentiras"]}, {"nome": "ofender", "formas": ["ofender", "ofendem", "ofensa", "xingar"]}], "minimo": 2, "dica": "Pense na notícia falsa que apareceu no celular.", "explica": "Sim: há pessoas que fazem mau uso das redes sociais para espalhar informações falsas ou ofender outras pessoas."}, {"p": "Por que, antigamente, quem vivia longe dos grandes centros ficava de fora? E hoje, quem ainda pode ficar de fora?", "ideias": [{"nome": "acesso difícil/demora", "formas": ["dificil", "demora", "demorava", "nao chegava", "longe", "acesso"]}, {"nome": "sem energia/sem internet hoje", "formas": ["energia", "eletrica", "luz", "sem internet", "ribeirinho", "ribeirinhos", "sinal"]}], "minimo": 2, "dica": "Lembre da última casa que ficou apagada na cena.", "explica": "Antigamente, o acesso à informação era difícil para quem vivia longe dos centros. Hoje, ainda fica de fora quem não tem acesso, como muitas casas ribeirinhas sem energia elétrica."}, {"p": "Agora escreva um pequeno texto: como os meios de comunicação facilitam a nossa vida e o que mudou ao longo dos anos?", "ideias": [{"nome": "um meio antigo", "formas": ["carta", "cartas", "jornal", "radio", "telegrafo", "telefone"]}, {"nome": "um meio novo", "formas": ["internet", "celular", "rede", "redes", "computador", "whatsapp"]}, {"nome": "facilita/aproxima", "formas": ["facilita", "facilitam", "aproxima", "perto", "conversar", "familia", "amigos"]}, {"nome": "mudança/evolução", "formas": ["mudou", "mudaram", "evoluiu", "evolucao", "antes", "hoje", "antigamente"]}], "minimo": 3, "dica": "Comece com: «Antigamente, as pessoas…» e termine com «Hoje…».", "explica": "Exemplo: «Antigamente, as pessoas mandavam cartas que demoravam semanas. Depois vieram o rádio, a televisão e o telefone. Hoje, com a internet, falamos na hora com a família que está longe. Mas é preciso usar com responsabilidade.»"}]}]}, "geografia": {"lista": [{"tipo": "escrita", "emoji": "✅", "titulo": "Fato ou Fake?", "chave": "ativ-ge-fato-fake", "instrucao": "Como na apostila: escreva FATO (verdade) ou FAKE (falso). Notícia falsa espalha rápido nas redes, então leia com atenção!", "itens": [{"p": "«A população tradicional que mora perto dos rios e sobrevive da pesca artesanal, da caça, do roçado e do extrativismo é chamada de quilombola.»", "certas": ["fake", "falso", "falsa"], "criticas": ["fake"], "dica": "Quem mora perto dos rios?", "explica": "FAKE: essa população se chama ribeirinha."}, {"p": "«Os quilombos eram locais de resistência habitados unicamente por escravizados que fugiam da escravidão.»", "certas": ["fake", "falso", "falsa"], "criticas": ["fake"], "dica": "Só escravizados viviam lá?", "explica": "FAKE: também viviam indígenas e brancos livres pobres."}, {"p": "«As terras indígenas são demarcadas pelo Estado, e os habitantes devem se proteger sozinhos de invasores, sem ajuda do governo.»", "certas": ["fake", "falso", "falsa"], "criticas": ["fake"], "dica": "Quem tem a obrigação de proteger?", "explica": "FAKE: o Estado brasileiro tem a obrigação de proteger as terras indígenas."}, {"p": "«A localização de muitas comunidades ribeirinhas dificulta o acesso aos serviços básicos de saúde e educação.»", "certas": ["fato", "verdade", "verdadeiro", "verdadeira"], "criticas": ["fato"], "dica": "Lembre do botão «o que falta?».", "explica": "FATO: a distância e o isolamento limitam o acesso à saúde e à educação."}, {"p": "«O Dia da Consciência Negra é em 20 de novembro, em memória de Zumbi dos Palmares.»", "certas": ["fato", "verdade", "verdadeiro", "verdadeira"], "criticas": ["fato"], "dica": "Lembre de quando Zumbi foi morto.", "explica": "FATO: Zumbi foi morto em 20 de novembro de 1695."}, {"p": "Agora corrija com suas palavras a primeira frase fake: quem mora perto dos rios e vive da pesca?", "ideias": [{"nome": "ribeirinhos", "formas": ["ribeirinho", "ribeirinhos", "ribeirinha", "ribeirinhas"]}], "minimo": 1, "dica": "O nome vem de «ribeira», a beira do rio.", "explica": "É a população ribeirinha."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Quilombos e Palmares", "chave": "ativ-ge-quilombos", "instrucao": "Ache os pares.", "pares": [{"a": "MOCAMBO", "b": "outro nome para quilombo"}, {"a": "PALMARES", "b": "o maior quilombo, cerca de 20 mil pessoas"}, {"a": "SERRA DA BARRIGA", "b": "atual Alagoas"}, {"a": "ZUMBI", "b": "último líder de Palmares"}, {"a": "20 DE NOVEMBRO", "b": "Dia da Consciência Negra"}, {"a": "QUILOMBOS ATUAIS", "b": "tradições vivas e luta pela terra"}]}, {"tipo": "escrita", "emoji": "🪶", "titulo": "Terras Indígenas", "chave": "ativ-ge-terras-indigenas", "instrucao": "Responda com suas palavras. O professor lê e te ajuda.", "itens": [{"p": "O que é a FUNAI?", "ideias": [{"nome": "órgão do Estado", "formas": ["orgao", "governo", "estado", "fundacao"]}, {"nome": "protege os direitos", "formas": ["protege", "proteger", "direito", "direitos", "promove"]}], "minimo": 2, "dica": "É uma fundação do Estado brasileiro.", "explica": "A Fundação Nacional dos Povos Indígenas é o órgão do Estado que protege e promove os direitos dos povos indígenas."}, {"p": "Por que é importante que a terra indígena seja grande?", "ideias": [{"nome": "mais plantas e animais", "formas": ["planta", "plantas", "animal", "animais", "floresta"]}, {"nome": "alimento/remédio/matéria-prima", "formas": ["alimento", "alimentos", "comida", "remedio", "remedios", "materia", "casa", "casas", "objetos"]}, {"nome": "vida e cultura", "formas": ["vida", "cultura", "qualidade"]}], "minimo": 2, "dica": "O que a terra dá para quem vive nela?", "explica": "Quanto maior a terra, mais plantas e animais existem, e assim mais alimentos, remédios e matéria-prima para objetos e casas. Isso ajuda a manter a vida e a cultura."}, {"p": "Todos os indígenas moram em ocas, numa aldeia em círculo? Explique.", "ideias": [{"nome": "não", "formas": ["nao", "nem todos", "nem todas"]}, {"nome": "vários povos/culturas diferentes", "formas": ["povos", "cultura", "culturas", "diferente", "diferentes", "varios"]}], "minimo": 2, "dica": "São um só povo ou muitos?", "explica": "Não. São vários povos, com culturas diferentes, e o formato das casas e das aldeias também muda."}]}]}, "ciencias": {"lista": [{"tipo": "memoria", "emoji": "🃏", "titulo": "Que Energia é Essa?", "chave": "ativ-ci-tipos-energia", "instrucao": "Ache os pares: o tipo de energia e o exemplo da apostila.", "pares": [{"a": "POTENCIAL", "b": "🍎 fruta que ainda não caiu"}, {"a": "CINÉTICA", "b": "⚽ bola em movimento"}, {"a": "QUÍMICA", "b": "🔥 queima do papel"}, {"a": "TÉRMICA", "b": "⛽ queima do combustível"}, {"a": "LUMINOSA", "b": "☀️ luz solar"}, {"a": "EÓLICA", "b": "🌬️ aerogeradores"}, {"a": "GEOTÉRMICA", "b": "🌋 calor dos vulcões"}, {"a": "ELÉTRICA", "b": "🏭 hidrelétricas"}]}, {"tipo": "escrita", "emoji": "🔄", "titulo": "Explicando as Transformações", "chave": "ativ-ci-transformacoes", "instrucao": "Perguntas do dever de casa. Escreva com suas palavras; o professor lê e te ajuda.", "itens": [{"p": "Explique o que é transformação de energia e cite um exemplo.", "ideias": [{"nome": "muda de um tipo para outro", "formas": ["muda", "mudar", "transforma", "transformar", "vira", "virar", "outra forma", "outro tipo"]}, {"nome": "um exemplo", "formas": ["televisao", "tv", "ferro", "pilha", "bateria", "lampada", "abajur", "chuveiro", "arco", "flecha", "hidreletrica", "sol"]}], "minimo": 2, "dica": "Lembre de um aparelho que você ligou na bancada.", "explica": "É quando a energia passa de um tipo para outro. Exemplo: o ferro elétrico transforma energia elétrica em térmica."}, {"p": "Que transformação de energia acontece no CHUVEIRO ELÉTRICO?", "ideias": [{"nome": "elétrica", "formas": ["eletrica"]}, {"nome": "térmica/calor", "formas": ["termica", "calor", "quente", "esquentar"]}], "minimo": 2, "dica": "Ele esquenta a água.", "explica": "Energia elétrica se transforma em térmica, para esquentar a água."}, {"p": "Verdadeiro ou falso: «O Sol é uma fonte natural de energia que pode ser aproveitada para produzir eletricidade.»", "certas": ["verdadeiro", "v", "verdadeira", "verdade"], "criticas": ["verdadeiro"], "dica": "Lembre do último aparelho da bancada.", "explica": "Verdadeiro: a energia luminosa do Sol pode virar elétrica."}, {"p": "Verdadeiro ou falso: «A energia elétrica nunca pode ser transformada em energia térmica.»", "certas": ["falso", "f", "falsa"], "criticas": ["falso"], "dica": "E o ferro? E o chuveiro?", "explica": "Falso: o ferro e o chuveiro elétrico transformam elétrica em térmica."}, {"p": "A energia se perde? Explique.", "ideias": [{"nome": "não se perde", "formas": ["nao se perde", "nunca", "nao"]}, {"nome": "muda de forma", "formas": ["muda", "forma", "transforma", "transferida", "calor", "som"]}], "minimo": 2, "dica": "Para onde foi o calor da lâmpada?", "explica": "Não. Ela pode ser transformada ou transferida; o que parece sumir, mudou de forma (virou calor ou som, por exemplo)."}, {"p": "Agora é sua vez: escolha um objeto da sua casa e explique que transformação de energia acontece para ele funcionar.", "ideias": [{"nome": "um objeto", "formas": ["geladeira", "ventilador", "liquidificador", "celular", "computador", "televisao", "tv", "lampada", "chuveiro", "ferro", "radio", "fogao", "microondas", "secador", "videogame", "tablet", "lanterna", "carro", "bicicleta"]}, {"nome": "energia que entra", "formas": ["eletrica", "quimica", "potencial", "luminosa"]}, {"nome": "energia que sai", "formas": ["termica", "luminosa", "sonora", "cinetica", "movimento", "calor", "luz", "som"]}], "minimo": 2, "dica": "Diga o objeto, a energia que entra e a que sai.", "explica": "Exemplo: o ventilador transforma energia elétrica em cinética (o movimento das pás) e um pouco em térmica e sonora."}]}]}, "ingles": {"lista": [{"tipo": "escrita", "emoji": "🏆", "titulo": "Write the Superlative", "chave": "ativ-en-superlatives", "instrucao": "Write the superlative form, with «the». Example: tall → the tallest.", "itens": [{"p": "sad", "certas": ["the saddest", "saddest"], "dica": "consonant + vowel + consonant: double the d.", "explica": "the saddest"}, {"p": "tall", "certas": ["the tallest", "tallest"], "dica": "short: -est", "explica": "the tallest"}, {"p": "cheap", "certas": ["the cheapest", "cheapest"], "dica": "short: -est", "explica": "the cheapest"}, {"p": "expensive", "certas": ["the most expensive", "most expensive"], "dica": "long: the most", "explica": "the most expensive"}, {"p": "easy", "certas": ["the easiest", "easiest"], "dica": "y → i + est", "explica": "the easiest"}, {"p": "good", "certas": ["the best", "best"], "dica": "irregular!", "explica": "the best"}, {"p": "lazy", "certas": ["the laziest", "laziest"], "dica": "y → i + est", "explica": "the laziest"}, {"p": "bad", "certas": ["the worst", "worst"], "dica": "irregular!", "explica": "the worst"}, {"p": "comfortable", "certas": ["the most comfortable", "most comfortable"], "dica": "long: the most", "explica": "the most comfortable"}, {"p": "Now make a sentence using a superlative about Charlie and the Chocolate Factory.", "ideias": [{"nome": "the + superlative", "formas": ["the most", "est", "the best", "the worst"]}, {"nome": "a character or place", "formas": ["charlie", "wonka", "augustus", "veruca", "violet", "mike", "factory", "chocolate", "grandpa", "umpa", "oompa"]}], "minimo": 2, "dica": "Example: «Augustus is the ___ boy.»", "explica": "Example: «Willy Wonka has the most amazing factory in the world.»"}]}, {"tipo": "escrita", "emoji": "🍫", "titulo": "Comparative or Superlative?", "chave": "ativ-en-chocolate", "instrucao": "From the handout: use the comparative (two things + than) or the superlative (the most of all).", "itens": [{"p": "Sophie's cake was ________ than Liam's cake. (large)", "certas": ["larger"], "dica": "two cakes + than", "explica": "larger"}, {"p": "Liam thought his cake was ________ than Sophie's. (sweet)", "certas": ["sweeter"], "dica": "two cakes + than", "explica": "sweeter"}, {"p": "The chocolate bar was ________ than the cake. (hard)", "certas": ["harder"], "dica": "two things + than", "explica": "harder"}, {"p": "The chocolate bar was ________ than the cakes. (interesting)", "certas": ["more interesting"], "dica": "long adjective + than", "explica": "more interesting"}, {"p": "This is the ________ dessert we have seen today! (unusual)", "certas": ["most unusual"], "dica": "one among all", "explica": "most unusual"}, {"p": "Why did Sophie's and Liam's cakes win prizes? Write one sentence in English.", "ideias": [{"nome": "decoration (Sophie)", "formas": ["decoration", "decorated", "decorate"]}, {"nome": "flavor (Liam)", "formas": ["flavor", "flavour", "taste", "tasty"]}], "minimo": 2, "dica": "Sophie won best… and Liam won best…", "explica": "Sophie's cake won the prize for the best decoration, and Liam's cake won the prize for the best flavor."}]}]}, "artes": {"lista": [{"tipo": "memoria", "emoji": "🎨", "titulo": "Artistas e Obras", "chave": "ativ-ar-naturalismo", "instrucao": "Ache os pares: o artista e o que ele fez.", "pares": [{"a": "Gustave Courbet", "b": "«pai» do Naturalismo"}, {"a": "Ilya Repin", "b": "Carregadores de Barcas no Volga"}, {"a": "Georg Grimm", "b": "Cascatinha de Teresópolis"}, {"a": "Theodoro Braga", "b": "A fundação de Belém (1908)"}, {"a": "Antoni Gaudí", "b": "Casa Batlló e Sagrada Família"}, {"a": "Gustav Klimt", "b": "O Beijo"}, {"a": "Alfons Mucha", "b": "cartazes com flores"}, {"a": "Carlos Ekman", "b": "Vila Penteado (SP)"}]}, {"tipo": "escrita", "emoji": "🪻", "titulo": "Naturalismo ou Art Nouveau?", "chave": "ativ-ar-art-nouveau", "instrucao": "Escreva com suas palavras; o professor lê e te ajuda.", "itens": [{"p": "Cite duas características do Naturalismo.", "ideias": [{"nome": "realidade como ela é", "formas": ["realidade", "real", "fiel", "como e", "como ele e", "fotografic", "sem embelez", "sem exager", "objetiv", "impessoal"]}, {"nome": "natureza / sociedade / trabalho", "formas": ["natureza", "natural", "sociedade", "trabalh", "cotidiano", "pobreza", "paisagem"]}], "minimo": 2, "dica": "Pense na lente do artista.", "explica": "Retrato fiel da realidade (objetividade, sem embelezar) e temas da natureza, da sociedade e do trabalho."}, {"p": "Cite duas características do Art Nouveau.", "ideias": [{"nome": "linhas curvas/sinuosas", "formas": ["curva", "sinuos", "ondul", "organic"]}, {"nome": "natureza/flores/insetos", "formas": ["natureza", "flor", "folha", "inseto", "libelula", "pavao", "planta"]}, {"nome": "assimetria", "formas": ["assimetr"]}, {"nome": "vidro e ferro", "formas": ["vidro", "ferro"]}], "minimo": 2, "dica": "Lembre do gradil que você transformou.", "explica": "Linhas curvas, sinuosas e assimétricas, motivos da natureza (flores, libélulas) e o uso de vidro e ferro."}, {"p": "Por que Belém e Manaus ganharam construções Art Nouveau?", "ideias": [{"nome": "borracha", "formas": ["borracha", "latex", "seringa"]}], "minimo": 1, "dica": "O que dava muito dinheiro na Amazônia entre 1850 e 1910?", "explica": "Por causa do boom da borracha (1850 a 1910)."}, {"p": "Cite um lugar de Belém com Art Nouveau.", "ideias": [{"nome": "um lugar", "formas": ["paris n", "paris na america", "bar do parque", "iep", "gradi", "escadaria"]}], "minimo": 1, "dica": "Uma loja, um bar ou o portão de uma escola.", "explica": "A Loja Paris N'América, o Bar do Parque ou os gradis da escola IEP."}, {"p": "Qual a diferença entre um quadro naturalista e um quadro que embeleza a realidade?", "ideias": [{"nome": "naturalista mostra como é", "formas": ["como e", "realidade", "real", "fiel", "sem filtro", "crua", "verdade"]}, {"nome": "o outro embeleza/idealiza", "formas": ["embelez", "idealiz", "bonito", "fantasia", "inventa", "exager", "perfeit"]}], "minimo": 2, "dica": "Lembre das duas lentes do quadro.", "explica": "O naturalista mostra a vida exatamente como é, crua e sem filtros; o outro embeleza e idealiza."}]}]}, "edfisica": {"lista": [{"tipo": "memoria", "emoji": "🥋", "titulo": "Palavras do Judô", "chave": "ativ-ed-judo-mundo", "instrucao": "Ache os pares: a palavra japonesa e o que ela quer dizer.", "pares": [{"a": "dojô", "b": "local de treino"}, {"a": "zubom", "b": "calça"}, {"a": "wagui", "b": "paletó"}, {"a": "obi", "b": "faixa"}, {"a": "judoca", "b": "quem pratica judô"}, {"a": "Kodokan", "b": "escola de Jigoro Kano"}, {"a": "mae-ukemi", "b": "queda frontal"}, {"a": "ushiro-ukemi", "b": "queda para trás"}]}, {"tipo": "escrita", "emoji": "🏆", "titulo": "Árbitro de Judô", "chave": "ativ-ed-judo-combate", "instrucao": "Responda como um árbitro; o professor lê e te ajuda.", "itens": [{"p": "O que é o ippon?", "ideias": [{"nome": "ponto completo", "formas": ["ponto completo", "nocaute", "completo"]}, {"nome": "termina a luta", "formas": ["termina", "acaba", "fim", "finaliza", "venc", "ganha"]}], "minimo": 1, "dica": "Ele é o nocaute do judô.", "explica": "É o ponto completo, o nocaute do judô; o combate termina no momento do golpe."}, {"p": "Um judoca fez dois wazari. O que acontece?", "ideias": [{"nome": "vale um ippon", "formas": ["ippon"]}, {"nome": "termina/ganha", "formas": ["termina", "acaba", "venc", "ganha", "fim"]}], "minimo": 1, "dica": "Cada wazari vale meio ponto.", "explica": "Dois wazari valem um ippon e terminam o combate: ele vence."}, {"p": "Qual a diferença entre shido e hansoku-make?", "ideias": [{"nome": "shido é leve/advertência", "formas": ["leve", "advert", "pequen"]}, {"nome": "hansoku é grave/desclassifica", "formas": ["grave", "desclassific", "expuls", "perde"]}], "minimo": 2, "dica": "Um é falta leve, o outro é a punição mais grave.", "explica": "Shido é advertência por falta leve (três dão a vitória ao adversário); hansoku-make é a punição mais grave, que desclassifica."}, {"p": "Por que o judô se chama «caminho suave»?", "ideias": [{"nome": "força do adversário", "formas": ["forca do adversario", "forca do outro", "a seu favor", "usar a forca"]}, {"nome": "sem machucar", "formas": ["machuc", "sem forca", "tecnica"]}], "minimo": 1, "dica": "O segredo é usar a força de quem?", "explica": "Porque o segredo é usar a força do adversário a seu favor, sem precisar machucar."}, {"p": "Para que servem os ukemis?", "ideias": [{"nome": "cair com segurança", "formas": ["cair", "queda", "segur", "proteg", "lesao", "machuc", "amortec"]}], "minimo": 1, "dica": "São os amortecimentos de…", "explica": "Para cair com segurança, distribuindo o impacto e protegendo cabeça, pescoço e coluna."}, {"p": "Cite duas regras básicas do judô.", "ideias": [{"nome": "cumprimentar", "formas": ["cumpriment", "saud"]}, {"nome": "silêncio", "formas": ["silencio", "calad"]}, {"nome": "ajoelhar", "formas": ["ajoelh"]}, {"nome": "atenção", "formas": ["atento", "atencao", "instruc"]}, {"nome": "sentar", "formas": ["sentar", "sentad"]}, {"nome": "respeito", "formas": ["respeit"]}], "minimo": 2, "dica": "Pense no que se faz ao entrar no dojô.", "explica": "Cumprimentar ao entrar e sair do dojô, manter o silêncio, ajoelhar-se em ordem, estar atento, sentar corretamente, respeitar colegas e superiores."}]}]}};
+const ATIVIDADES = {"portugues": {"lista": [{"tipo": "escrita", "emoji": "📜", "titulo": "O poema por dentro", "chave": "ativ-pt-poema", "instrucao": "Responda com suas palavras. O professor lê e te ajuda se precisar.", "itens": [{"p": "Quantos VERSOS tem o poema «Brasil em versos»? (Lembre: cada linha é um verso.)", "certas": ["8", "oito", "8 versos", "oito versos"], "dica": "Conte as linhas das duas estrofes.", "explica": "São 8 versos: duas estrofes de quatro."}, {"p": "No poema: «Cada região tem seu valor, / sua cultura, seu ___.» Qual palavra rima com VALOR?", "certas": ["sabor"], "criticas": ["sabor"], "dica": "É algo que a comida tem.", "explica": "Valor e sabor: o som do final é igual."}, {"p": "Explique com suas palavras: o que é uma ESTROFE?", "ideias": [{"nome": "conjunto de versos", "formas": ["versos", "verso", "linhas", "conjunto", "grupo", "bloco"]}, {"nome": "separada por espaço", "formas": ["espaco", "separada", "separado", "separados", "separadas", "separa", "pulo", "intervalo"]}], "minimo": 1, "dica": "Pense nos blocos do poema.", "explica": "Estrofe é um conjunto de versos, separado das outras estrofes por um espaço."}, {"p": "Explique com suas palavras: o que é RIMA?", "ideias": [{"nome": "som parecido", "formas": ["som", "sons", "parecido", "parecidos", "parecida", "parecidas", "semelhante", "semelhantes", "igual", "mesmo"]}, {"nome": "no final", "formas": ["final", "fim", "termina", "terminam", "terminacao", "ultima"]}], "minimo": 1, "dica": "Pense em devagar e ar.", "explica": "Rima é quando as palavras têm sons parecidos, principalmente no final dos versos."}, {"p": "Qual é o TEMA, o assunto principal, do poema «Brasil em versos»?", "ideias": [{"nome": "diversidade", "formas": ["diversidade", "diversos", "diversas", "diferente", "variedade"]}, {"nome": "Brasil", "formas": ["brasil", "pais", "regioes", "regiao", "cultura"]}], "minimo": 1, "dica": "O poema fala dos rios, da floresta, das regiões e das culturas do país.", "explica": "O tema é a diversidade brasileira."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Memória do Poema", "chave": "ativ-pt-poema-poesia", "instrucao": "Ache os pares: a palavra e o que ela quer dizer.", "pares": [{"a": "POEMA", "b": "texto em versos e estrofes"}, {"a": "POESIA", "b": "expressão artística que pode estar numa música ou pintura"}, {"a": "VERSO", "b": "cada linha do poema"}, {"a": "ESTROFE", "b": "conjunto de versos"}, {"a": "RITMO", "b": "a musicalidade do poema"}, {"a": "TEMA", "b": "o assunto principal"}]}, {"tipo": "escrita", "emoji": "🔄", "titulo": "Troca pelo Contrário", "chave": "ativ-pt-mal-mau", "instrucao": "Reescreva trocando MAL ou MAU pelo contrário (bem ou bom). Depois, crie as suas frases.", "itens": [{"p": "«Augusto Gloop está MAL de saúde.» Reescreva com o contrário:", "certas": ["augusto gloop esta bem de saude", "augusto gloop está bem de saúde"], "criticas": ["bem"], "dica": "Mal é o contrário de bem.", "explica": "Augusto Gloop está bem de saúde."}, {"p": "«Todos se saíram MAL no passeio.» Reescreva com o contrário:", "certas": ["todos se sairam bem no passeio"], "criticas": ["bem"], "dica": "Mal é o contrário de bem.", "explica": "Todos se saíram bem no passeio."}, {"p": "«O dono da fábrica está de MAU humor hoje.» Reescreva com o contrário:", "certas": ["o dono da fabrica esta de bom humor hoje"], "criticas": ["bom"], "dica": "Mau é o contrário de bom.", "explica": "O dono da fábrica está de bom humor hoje."}, {"p": "Complete: «Willy Wonka não gosta de pessoas que tratam os outros ___.»", "certas": ["mal"], "criticas": ["mal"], "dica": "Tratam os outros bem ou bom?", "explica": "Tratam os outros bem faz sentido: então é MAL."}, {"p": "Crie uma frase SUA usando a palavra MAU (o contrário de bom).", "ideias": [{"nome": "usa mau", "formas": ["mau"]}], "minimo": 1, "dica": "Lembre: mau acompanha uma pessoa ou coisa, como mau humor, mau aluno.", "explica": "Mau, com U, é o contrário de bom: «O lobo mau assustou a vila.»"}, {"p": "Explique com suas palavras: como saber se é MAL ou MAU?", "ideias": [{"nome": "contrário de bem", "formas": ["bem"]}, {"nome": "contrário de bom", "formas": ["bom"]}], "minimo": 2, "dica": "Pense no truque do contrário.", "explica": "Mal é o contrário de bem; mau é o contrário de bom. Troque pelo contrário e veja qual faz sentido."}]}, {"tipo": "escrita", "emoji": "🪝", "titulo": "Ajude a Matilda", "chave": "ativ-pt-cedilha", "instrucao": "Matilda achou palavras escritas errado nos livros da biblioteca. Reescreva cada uma do jeito certo.", "itens": [{"p": "«Os pais de Matilda não tinham PREOCUPASSÃO com ela.» Escreva certo:", "certas": ["preocupação"], "dica": "Palavra que vem de preocupar e termina em ção.", "explica": "Preocupação, com Ç antes do A.", "exato": true}, {"p": "«Os alunos fizeram um grande REBULISSO na escola.» Escreva certo:", "certas": ["rebuliço"], "dica": "Sufixo -iço, com cedilha antes do O.", "explica": "Rebuliço, com Ç antes do O.", "exato": true}, {"p": "«Ao ANOITEÇER Matilda dormia triste.» Escreva certo:", "certas": ["anoitecer"], "dica": "Antes do E, o C já tem som de S.", "explica": "Anoitecer, só com C: antes do E não tem cedilha.", "exato": true}, {"p": "«As pessoas da SIDADE estavam encantadas com Matilda.» Escreva certo:", "certas": ["cidade"], "dica": "Começa com C, e antes do I o C tem som de S.", "explica": "Cidade, com C: e cedilha nunca começa palavra.", "exato": true}, {"p": "Explique com suas palavras: quando usamos o Ç?", "ideias": [{"nome": "antes de a, o, u", "formas": ["a o u", "a, o", "antes do a", "antes de a", "a,o,u", "aou"]}, {"nome": "som de s", "formas": ["som de s", "som s", "som do s", "som de esse"]}], "minimo": 1, "dica": "Pense em ça, ço, çu.", "explica": "Usamos o Ç antes de A, O e U, para o C ter som de S. Antes de E e I, não precisa."}]}, {"tipo": "escrita", "emoji": "🏃", "titulo": "Complete com o Advérbio", "chave": "ativ-pt-adverbio", "instrucao": "Complete com um advérbio que combine. Pode haver mais de uma resposta certa!", "itens": [{"p": "«Lucas saiu ___ da sala.» (diga COMO ele saiu)", "certas": ["depressa", "calmamente", "cedo", "devagar", "rapidamente", "correndo"], "dica": "Pense num advérbio de modo: depressa, calmamente…", "explica": "Depressa ou calmamente: advérbios de modo, dizem como Lucas saiu."}, {"p": "«Minha professora é ___ paciente.» (diga QUANTO)", "certas": ["muito", "bastante", "tao", "mais", "super"], "dica": "Um advérbio de intensidade: muito, bastante…", "explica": "Muito paciente: muito é advérbio de intensidade."}, {"p": "«Eu costumo acordar ___ todos os dias.» (diga QUANDO)", "certas": ["cedo", "tarde"], "dica": "Quando você acorda: antes ou depois?", "explica": "Cedo: advérbio de tempo."}, {"p": "«___ meu pai achou um gatinho perto do parque.» (diga QUANDO)", "certas": ["ontem", "hoje", "antigamente"], "dica": "Ontem, hoje…", "explica": "Ontem ou hoje: advérbios de tempo. E perto, na mesma frase, é de lugar."}, {"p": "Explique com suas palavras: o que é um ADVÉRBIO?", "ideias": [{"nome": "circunstância", "formas": ["circunstancia", "modo", "lugar", "tempo", "como", "onde", "quando"]}, {"nome": "modifica o verbo", "formas": ["verbo", "acao", "acoes", "modifica", "muda"]}], "minimo": 1, "dica": "Lembre do ajudante da fábrica: o advérbio mudava o quê?", "explica": "Advérbio é a palavra que indica uma circunstância (modo, lugar, tempo…) e modifica o verbo, o adjetivo ou outro advérbio."}]}, {"tipo": "escrita", "emoji": "📱", "titulo": "O Celular em Nossas Vidas", "chave": "ativ-pt-adverbio-tipos", "instrucao": "Trechos do texto da apostila. Escreva o TIPO do advérbio em maiúsculas: tempo, lugar, modo, intensidade, dúvida, negação ou afirmação.", "itens": [{"p": "«TALVEZ você ainda não tenha pensado nisso…»", "certas": ["duvida", "de duvida"], "criticas": ["duvida"], "dica": "Mostra que não há certeza.", "explica": "Talvez: advérbio de dúvida."}, {"p": "«Talvez você ainda NÃO tenha pensado nisso…»", "certas": ["negacao", "de negacao"], "criticas": ["negacao"], "dica": "Diz que algo não aconteceu.", "explica": "Não: advérbio de negação."}, {"p": "«HOJE vários recursos são utilizados…»", "certas": ["tempo", "de tempo"], "criticas": ["tempo"], "dica": "Responde: quando?", "explica": "Hoje: advérbio de tempo."}, {"p": "«…seja ele perto ou LONGE, as pessoas ficavam incomunicáveis.»", "certas": ["lugar", "de lugar"], "criticas": ["lugar"], "dica": "Responde: onde?", "explica": "Longe: advérbio de lugar."}, {"p": "«Tudo mudou MUITO depressa…»", "certas": ["intensidade", "de intensidade"], "criticas": ["intensidade"], "dica": "Responde: quanto?", "explica": "Muito: advérbio de intensidade (intensifica o depressa)."}, {"p": "«…e CERTAMENTE mudará muito mais.»", "certas": ["afirmacao", "de afirmacao"], "criticas": ["afirmacao"], "dica": "Confirma que vai acontecer.", "explica": "Certamente: advérbio de afirmação."}]}, {"tipo": "escrita", "emoji": "✂️", "titulo": "Quem? O quê?", "chave": "ativ-pt-sujeito-predicado", "instrucao": "Escreva o que se pede. Para o sujeito, pergunte QUEM; para o predicado, O QUE se diz dele.", "itens": [{"p": "Escreva o SUJEITO: «Augusto caiu no rio de chocolate e foi sugado por um cano gigantesco.»", "certas": ["augusto"], "criticas": ["augusto"], "dica": "Quem caiu no rio?", "explica": "Sujeito: Augusto."}, {"p": "Escreva o SUJEITO: «Michael Tevel não respeitou as ordens do dono da fábrica.»", "certas": ["michael tevel"], "criticas": ["michael", "tevel"], "dica": "Quem não respeitou as ordens? O nome inteiro.", "explica": "Sujeito: Michael Tevel."}, {"p": "Escreva o PREDICADO: «Veroca queria que seu pai comprasse um esquilo de Willy Wonka.»", "certas": ["queria que seu pai comprasse um esquilo de willy wonka"], "criticas": ["queria"], "dica": "Tudo o que vem depois de Veroca.", "explica": "Predicado: queria que seu pai comprasse um esquilo de Willy Wonka."}, {"p": "Crie uma frase SUA sobre a Fábrica de Chocolate e diga qual é o sujeito dela.", "ideias": [{"nome": "fala do sujeito", "formas": ["sujeito"]}], "minimo": 1, "dica": "Exemplo: «O Charlie ganhou o bilhete dourado. Sujeito: O Charlie.»", "explica": "O sujeito é de quem a frase fala; o resto é o predicado."}, {"p": "Explique com suas palavras: como achar o SUJEITO de uma frase?", "ideias": [{"nome": "perguntar quem", "formas": ["quem"]}, {"nome": "quem faz a ação", "formas": ["acao", "acoes", "faz", "fala", "informa"]}], "minimo": 1, "dica": "Que pergunta você faz para a frase?", "explica": "Pergunte QUEM faz ou sofre a ação: a resposta é o sujeito."}]}]}, "matematica": {"lista": [{"tipo": "escrita", "emoji": "🔺", "titulo": "Conta Comigo: Pirâmides", "chave": "ativ-mt-solidos", "instrucao": "Responda com números ou com suas palavras. Pode girar o sólido na aula para conferir.", "itens": [{"p": "Quantas FACES tem a pirâmide de base quadrada? (base + triângulos)", "certas": ["5", "cinco"], "dica": "1 base + 4 triângulos.", "explica": "5 faces: 1 quadrado + 4 triângulos."}, {"p": "Quantos TRIÂNGULOS (faces laterais) tem a pirâmide PENTAGONAL?", "certas": ["5", "cinco"], "dica": "Um triângulo para cada lado da base.", "explica": "A base pentágono tem 5 lados, então são 5 triângulos."}, {"p": "Uma pirâmide tem base em forma de TRIÂNGULO. Qual é o nome dela?", "certas": ["piramide triangular", "triangular"], "criticas": ["triangular"], "dica": "O nome vem da base.", "explica": "Pirâmide triangular."}, {"p": "Explique com suas palavras: o que é uma PIRÂMIDE?", "ideias": [{"nome": "uma base", "formas": ["uma base", "1 base", "base"]}, {"nome": "lados triângulos", "formas": ["triangulo", "triangulos", "triangular"]}, {"nome": "ponto/vértice", "formas": ["vertice", "ponta", "ponto"]}], "minimo": 2, "dica": "Fale da base e da forma dos lados.", "explica": "Pirâmide é um sólido com uma base (um polígono) e faces laterais em forma de triângulo, que se encontram num ponto, o vértice."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Prisma ou Pirâmide?", "chave": "ativ-mt-prisma-piramide", "instrucao": "Ache os pares: o sólido e o que é dele.", "pares": [{"a": "PRISMA", "b": "duas bases iguais e paralelas"}, {"a": "PIRÂMIDE", "b": "uma base e lados triangulares"}, {"a": "PRISMA HEXAGONAL", "b": "base com 6 lados"}, {"a": "PIRÂMIDE QUADRANGULAR", "b": "base quadrada"}, {"a": "PARALELEPÍPEDO", "b": "🚌 o formato do ônibus"}, {"a": "CORPO REDONDO", "b": "⚽ a bola, que rola"}]}, {"tipo": "escrita", "emoji": "✂️", "titulo": "Faces, Arestas e Vértices", "chave": "ativ-mt-planificacao", "instrucao": "Escreva o número certo. Use as fórmulas que você viu contando na cena.", "itens": [{"p": "Quantas ARESTAS tem o CUBO?", "certas": ["12", "doze"], "dica": "4 em cima, 4 embaixo e 4 em pé.", "explica": "12 arestas."}, {"p": "Quantos VÉRTICES tem o CUBO?", "certas": ["8", "oito"], "dica": "4 em cima e 4 embaixo.", "explica": "8 vértices."}, {"p": "Quantos VÉRTICES tem o prisma triangular do Richard?", "certas": ["6", "seis"], "dica": "3 em cada base.", "explica": "6 vértices: 3 em cada triângulo."}, {"p": "O prisma pentagonal planificado vira 2 pentágonos e quantos RETÂNGULOS?", "certas": ["5", "cinco"], "dica": "Um retângulo para cada lado do pentágono.", "explica": "5 retângulos, um para cada lado."}, {"p": "Explique com suas palavras: o que é PLANIFICAR um sólido?", "ideias": [{"nome": "abrir/desmontar", "formas": ["abrir", "aberto", "desmontar", "desmonta", "abre", "esticar", "esticado"]}, {"nome": "no papel/plano", "formas": ["papel", "plano", "chao", "mesa", "deitado"]}], "minimo": 1, "dica": "Lembre do cubo abrindo na cena.", "explica": "Planificar é desmontar o sólido e deixar ele aberto e esticado no papel."}]}, {"tipo": "escrita", "emoji": "🎫", "titulo": "Qualitativa ou Quantitativa?", "chave": "ativ-mt-variaveis", "instrucao": "Escreva QUALITATIVA ou QUANTITATIVA para cada variável.", "itens": [{"p": "O PESO de uma pessoa", "certas": ["quantitativa"], "criticas": ["quantitativa"], "dica": "Peso é um número?", "explica": "Quantitativa: peso é número."}, {"p": "A COR DOS OLHOS", "certas": ["qualitativa"], "criticas": ["qualitativa"], "dica": "Cor é um número?", "explica": "Qualitativa: cor é característica, não número."}, {"p": "O NÚMERO DE FILHOS", "certas": ["quantitativa"], "criticas": ["quantitativa"], "dica": "Tem número no nome!", "explica": "Quantitativa."}, {"p": "O TIPO DE FILME (aventura, comédia…)", "certas": ["qualitativa"], "criticas": ["qualitativa"], "dica": "Aventura é um número?", "explica": "Qualitativa."}, {"p": "A QUANTIDADE DE VOTOS", "certas": ["quantitativa"], "criticas": ["quantitativa"], "dica": "Quantidade se conta com números.", "explica": "Quantitativa."}, {"p": "Explique com suas palavras: qual é a diferença entre variável qualitativa e quantitativa?", "ideias": [{"nome": "quantitativa = número", "formas": ["numero", "numeros", "numerica"]}, {"nome": "qualitativa = característica", "formas": ["caracteristica", "caracteristicas", "nao e numero", "cor", "tipo"]}], "minimo": 2, "dica": "Uma tem números, a outra…", "explica": "Quantitativa tem valores em números; qualitativa tem características que não são números."}]}, {"tipo": "escrita", "emoji": "📊", "titulo": "Presentes na Turma da Leandra", "chave": "ativ-mt-ler-grafico", "instrucao": "A turma tem 43 alunos. Use as faltas do gráfico e calcule quantos estavam PRESENTES.", "itens": [{"p": "Segunda-feira (5 faltas): quantos presentes?", "certas": ["38"], "dica": "43 − 5", "explica": "43 − 5 = 38."}, {"p": "Terça-feira (3 faltas): quantos presentes?", "certas": ["40"], "dica": "43 − 3", "explica": "43 − 3 = 40."}, {"p": "Quarta-feira (4 faltas): quantos presentes?", "certas": ["39"], "dica": "43 − 4", "explica": "43 − 4 = 39."}, {"p": "Quinta-feira (2 faltas): quantos presentes?", "certas": ["41"], "dica": "43 − 2", "explica": "43 − 2 = 41."}, {"p": "Sexta-feira (6 faltas): quantos presentes?", "certas": ["37"], "dica": "43 − 6", "explica": "43 − 6 = 37."}, {"p": "Quantas faltas houve na semana inteira?", "certas": ["20", "vinte"], "dica": "5 + 3 + 4 + 2 + 6", "explica": "5 + 3 + 4 + 2 + 6 = 20 faltas."}]}, {"tipo": "escrita", "emoji": "✍️", "titulo": "Escreva sobre o Gráfico", "chave": "ativ-mt-grafico-texto", "instrucao": "Como pede a apostila: escreva um pequeno texto sobre o gráfico dos meios de comunicação do conselheiro. O professor lê e te ajuda.", "itens": [{"p": "Qual é o TÍTULO do gráfico do conselheiro?", "ideias": [{"nome": "meios de comunicação", "formas": ["meios de comunicacao", "comunicacao", "servicos"]}, {"nome": "conselheiro", "formas": ["conselheiro", "conselheiros"]}], "minimo": 1, "dica": "Está escrito em cima do gráfico.", "explica": "«Meios de Comunicação/Serviços que utiliza para exercício das atividades de Conselheiro»."}, {"p": "Quantos MEIOS DE COMUNICAÇÃO foram citados na pesquisa?", "certas": ["10", "dez"], "dica": "Conte as colunas.", "explica": "10 meios de comunicação."}, {"p": "Se dobrarmos os votos da TELEVISÃO (281), o resultado passa o correio eletrônico (521)? Responda sim ou não e mostre a conta.", "ideias": [{"nome": "sim", "formas": ["sim", "passa", "supera", "maior"]}, {"nome": "562", "formas": ["562"]}], "minimo": 2, "dica": "281 + 281 = ?", "explica": "Sim: 281 × 2 = 562, que é mais que 521."}, {"p": "Agora escreva o seu texto: diga o título, o meio MAIS usado, o MENOS usado e quantas pessoas participaram.", "ideias": [{"nome": "mais usado: internet", "formas": ["internet"]}, {"nome": "menos usado: BBS", "formas": ["bbs"]}, {"nome": "total 3224", "formas": ["3224", "3 224", "3.224"]}, {"nome": "título/comunicação", "formas": ["comunicacao", "conselheiro"]}], "minimo": 3, "dica": "Comece assim: «O gráfico mostra…»", "explica": "Exemplo: «O gráfico mostra os meios de comunicação que os conselheiros usam. O mais usado é a internet, com 585 pessoas, e o menos usado é o BBS, com 72. Participaram 3.224 pessoas.»"}]}, {"tipo": "escrita", "emoji": "🏺", "titulo": "Chances na Urna", "chave": "ativ-mt-probabilidade", "instrucao": "Numa urna há 4 bolas vermelhas, 3 bolas brancas e 2 bolas pretas. Uma bola será retirada ao acaso. Responda.", "itens": [{"p": "Qual é o espaço amostral? Escreva todas as cores que podem sair.", "ideias": [{"nome": "vermelha", "formas": ["vermelha", "vermelhas"]}, {"nome": "branca", "formas": ["branca", "brancas"]}, {"nome": "preta", "formas": ["preta", "pretas"]}], "minimo": 3, "dica": "São três cores.", "explica": "{vermelha, branca, preta}: todas as cores que podem sair."}, {"p": "Qual cor tem a MAIOR probabilidade de ser sorteada? Justifique.", "ideias": [{"nome": "vermelha", "formas": ["vermelha", "vermelhas"]}, {"nome": "tem mais bolas", "formas": ["mais bolas", "mais", "maior quantidade", "quatro", "4"]}], "minimo": 2, "dica": "Conte as bolas de cada cor.", "explica": "Vermelha, porque há mais bolas vermelhas (4) do que brancas (3) e pretas (2)."}, {"p": "E qual cor tem a MENOR probabilidade?", "certas": ["preta", "pretas", "a preta", "bola preta", "a bola preta"], "dica": "A cor com menos bolas.", "explica": "Preta: são só 2 bolas."}, {"p": "Sortear uma bola verde nessa urna é possível ou impossível?", "certas": ["impossivel", "é impossivel", "e impossivel"], "dica": "Tem alguma bola verde lá dentro?", "explica": "Impossível: não há nenhuma bola verde na urna."}, {"p": "Ao lançar uma moeda, qual é o espaço amostral?", "ideias": [{"nome": "cara", "formas": ["cara"]}, {"nome": "coroa", "formas": ["coroa"]}], "minimo": 2, "dica": "Os dois lados da moeda.", "explica": "{cara, coroa}"}, {"p": "No lançamento de um dado, escreva o evento «faces maiores que 3».", "ideias": [{"nome": "4", "formas": ["4", "quatro"]}, {"nome": "5", "formas": ["5", "cinco"]}, {"nome": "6", "formas": ["6", "seis"]}], "minimo": 3, "dica": "O dado vai de 1 a 6. Quais são maiores que 3?", "explica": "A = {4, 5, 6}"}]}]}, "historia": {"lista": [{"tipo": "escrita", "emoji": "🧱", "titulo": "As Primeiras Escritas", "chave": "ativ-hi-escrita", "instrucao": "Como na apostila: responda com as suas palavras. O professor lê e te ajuda.", "itens": [{"p": "A escrita CUNEIFORME: que povo criou, onde e com que materiais?", "ideias": [{"nome": "sumérios/Mesopotâmia", "formas": ["sumerios", "mesopotamia"]}, {"nome": "argila/barro", "formas": ["argila", "barro", "placa"]}, {"nome": "cunha", "formas": ["cunha"]}], "minimo": 2, "dica": "Lembre da primeira parada da linha do tempo.", "explica": "Foi criada pelos sumérios, na Mesopotâmia, por volta de 4.000 a.C., em placas de argila gravadas com a cunha."}, {"p": "A escrita HIEROGLÍFICA: como ela era e onde aparecia?", "ideias": [{"nome": "desenhos e símbolos", "formas": ["desenho", "desenhos", "simbolo", "simbolos"]}, {"nome": "sagrada, túmulos e templos", "formas": ["sagrada", "tumulo", "tumulos", "templo", "templos", "piramide", "piramides"]}, {"nome": "Egito", "formas": ["egito", "egipcio", "egipcios"]}], "minimo": 2, "dica": "Era a escrita do Egito Antigo.", "explica": "Era formada por desenhos e símbolos: a escrita sagrada dos túmulos e templos do Egito."}, {"p": "A escrita IDEOGRÁFICA: qual é a característica dela?", "ideias": [{"nome": "um símbolo para cada coisa", "formas": ["simbolo para cada", "um simbolo", "cada coisa", "ideograma", "ideogramas"]}, {"nome": "sentido, não o som", "formas": ["sentido", "significado"]}, {"nome": "China", "formas": ["china", "chinesa", "chineses"]}], "minimo": 2, "dica": "É a escrita da China.", "explica": "Tem um símbolo para cada coisa (os ideogramas) e representa o sentido das palavras, não o som."}, {"p": "Quem decifrou os hieróglifos, e com a ajuda de quê?", "ideias": [{"nome": "Champollion", "formas": ["champollion", "champolion"]}, {"nome": "Pedra da Roseta", "formas": ["roseta", "pedra"]}], "minimo": 2, "dica": "Um francês e uma pedra.", "explica": "O francês Jean-François Champollion, no século XIX, com a Pedra da Roseta, que tinha o texto em hieróglifos e em grego."}, {"p": "A escrita mudou ao longo dos séculos, mas foi uma das invenções mais importantes da humanidade. Explique por quê.", "ideias": [{"nome": "registros/história", "formas": ["registro", "registros", "historia", "historico", "historicos", "guardar", "lembrar"]}, {"nome": "ler e interpretar o mundo", "formas": ["ler", "interpretar", "entender", "mundo"]}, {"nome": "comunicar", "formas": ["comunicar", "comunicacao", "mensagem", "mensagens", "conversar"]}], "minimo": 2, "dica": "Pense no que a escrita guarda e no que ela permite fazer.", "explica": "Porque ela comprova os registros históricos (guarda o que aconteceu) e trouxe uma outra forma de ler e interpretar o mundo."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Suportes e Alfabetos", "chave": "ativ-hi-alfabeto-suportes", "instrucao": "Ache os pares: o nome e o que ele é.", "pares": [{"a": "FENÍCIOS", "b": "22 símbolos, cada um um som"}, {"a": "GREGOS", "b": "colocaram as vogais: 24 letras"}, {"a": "PERGAMINHO", "b": "pele de animal, documentos nobres"}, {"a": "PAPIRO", "b": "planta do Egito, avô do papel"}, {"a": "ÓSTRACO", "b": "caco de cerâmica: «ostracismo»"}, {"a": "TABULETA DE ARGILA", "b": "ia ao forno; com cera, se apagava"}]}, {"tipo": "ordenar", "emoji": "⏳", "titulo": "Da Carta às Redes Sociais", "chave": "ativ-hi-comunicacao", "instrucao": "Coloque na ordem em que apareceram, da mais antiga para a mais nova. Toque numa e depois na outra para trocar de lugar.", "etapas": ["✉️ Carta: usada por centenas de anos", "📻 Rádio: a voz de Marconi, em 1901", "📺 TV Tupi, a primeira do Brasil, em 1950", "🌈 TV em cores no Brasil, nos anos 1970", "👍 Internet e redes sociais"], "explica": "A carta é das formas mais antigas; o rádio veio depois do jornal (1901); a TV chegou ao Brasil em 1950 e ganhou cores nos anos 1970; a internet e as redes sociais são de hoje."}, {"tipo": "escrita", "emoji": "⚡", "titulo": "Mudanças na Comunicação", "chave": "ativ-hi-velocidade", "instrucao": "Perguntas do dever de casa de 23/10. Escreva com suas palavras.", "itens": [{"p": "Quais foram as principais diferenças entre os meios de comunicação de antigamente e os atuais?", "ideias": [{"nome": "antes: lentos", "formas": ["lento", "lentos", "demorava", "demoravam", "semanas", "dias"]}, {"nome": "antes: inacessíveis/longe", "formas": ["inacessivel", "inacessiveis", "longe", "dificil", "limitado", "limitados"]}, {"nome": "hoje: rápidos/tempo real", "formas": ["rapido", "rapida", "rapidos", "tempo real", "na hora", "segundos"]}, {"nome": "hoje: global/democrática", "formas": ["global", "democratica", "mundo", "todos"]}], "minimo": 2, "dica": "Compare a carta com a internet.", "explica": "Antigamente eram lentos, limitados e inacessíveis para muitas pessoas (cartas levavam dias ou semanas); hoje a comunicação é rápida, global e democrática, em tempo real."}, {"p": "O texto mostra alguma crítica ao uso atual dos meios de comunicação? Qual?", "ideias": [{"nome": "mau uso", "formas": ["mau uso", "mal uso", "mau", "uso"]}, {"nome": "informações falsas", "formas": ["falsa", "falsas", "fake", "mentira", "mentiras"]}, {"nome": "ofender", "formas": ["ofender", "ofendem", "ofensa", "xingar"]}], "minimo": 2, "dica": "Pense na notícia falsa que apareceu no celular.", "explica": "Sim: há pessoas que fazem mau uso das redes sociais para espalhar informações falsas ou ofender outras pessoas."}, {"p": "Por que, antigamente, quem vivia longe dos grandes centros ficava de fora? E hoje, quem ainda pode ficar de fora?", "ideias": [{"nome": "acesso difícil/demora", "formas": ["dificil", "demora", "demorava", "nao chegava", "longe", "acesso"]}, {"nome": "sem energia/sem internet hoje", "formas": ["energia", "eletrica", "luz", "sem internet", "ribeirinho", "ribeirinhos", "sinal"]}], "minimo": 2, "dica": "Lembre da última casa que ficou apagada na cena.", "explica": "Antigamente, o acesso à informação era difícil para quem vivia longe dos centros. Hoje, ainda fica de fora quem não tem acesso, como muitas casas ribeirinhas sem energia elétrica."}, {"p": "Agora escreva um pequeno texto: como os meios de comunicação facilitam a nossa vida e o que mudou ao longo dos anos?", "ideias": [{"nome": "um meio antigo", "formas": ["carta", "cartas", "jornal", "radio", "telegrafo", "telefone"]}, {"nome": "um meio novo", "formas": ["internet", "celular", "rede", "redes", "computador", "whatsapp"]}, {"nome": "facilita/aproxima", "formas": ["facilita", "facilitam", "aproxima", "perto", "conversar", "familia", "amigos"]}, {"nome": "mudança/evolução", "formas": ["mudou", "mudaram", "evoluiu", "evolucao", "antes", "hoje", "antigamente"]}], "minimo": 3, "dica": "Comece com: «Antigamente, as pessoas…» e termine com «Hoje…».", "explica": "Exemplo: «Antigamente, as pessoas mandavam cartas que demoravam semanas. Depois vieram o rádio, a televisão e o telefone. Hoje, com a internet, falamos na hora com a família que está longe. Mas é preciso usar com responsabilidade.»"}]}, {"tipo": "ordenar", "emoji": "🚂", "titulo": "Os Transportes no Tempo", "chave": "ativ-hi-transportes", "instrucao": "Coloque na ordem em que aconteceram, do mais antigo para o mais novo. Toque num e depois no outro para trocar de lugar.", "etapas": ["🐴 A pé, no lombo de animais e em carroças: estradas poucas e precárias", "🚂 1854: a Estrada de Ferro Mauá, a primeira ferrovia", "🛣️ 1928: a rodovia Rio-Petrópolis, a primeira asfaltada", "📜 1934: o primeiro Plano Geral Nacional de Viação", "🚗 1956 a 1961: JK incentiva as fábricas de automóveis", "🚆 1985: a Estrada de Ferro Carajás"], "explica": "Primeiro, as viagens a pé e no lombo de animais; depois a Estrada de Ferro Mauá (1854), a Rio-Petrópolis (1928), o Plano Geral Nacional de Viação (1934), o governo JK (1956–1961) e a Estrada de Ferro Carajás (1985)."}, {"tipo": "escrita", "emoji": "🚛", "titulo": "Vamos Exercitar: Transportes", "chave": "ativ-hi-rodo-ferro", "instrucao": "Perguntas da apostila de 23 a 27/11. Escreva com suas palavras.", "itens": [{"p": "Atualmente, no Brasil, qual é a forma mais comum de transportar pessoas e mercadorias? Justifique.", "ideias": [{"nome": "rodoviário", "formas": ["rodoviario", "rodovia", "rodovias", "caminhao", "caminhoes", "estrada", "estradas", "onibus", "carro", "carros"]}, {"nome": "justificativa", "formas": ["muitos lugares", "chega", "paradigma", "prioridade", "automovel", "automoveis", "fabricas", "investimento", "investiu"]}], "minimo": 2, "dica": "Lembre do paradigma do automóvel e dos caminhões.", "explica": "O rodoviário: a partir da década de 1950 o Brasil deu prioridade às rodovias e aos automóveis (paradigma do automóvel), e os caminhões chegam a muitos lugares."}, {"p": "O que significa o termo «paradigma do automóvel»?", "ideias": [{"nome": "prioridade", "formas": ["prioridade", "prioriza", "priorizar", "principal", "principalmente", "importancia"]}, {"nome": "carros/veículos", "formas": ["carro", "carros", "automovel", "automoveis", "veiculo", "veiculos", "rodoviario", "rodoviarios"]}], "minimo": 2, "dica": "Quem ganhou a prioridade nas cidades e estradas?", "explica": "É o modelo de organização dos transportes que dá prioridade aos carros e aos veículos rodoviários."}, {"p": "Se você trabalhasse no governo, que transporte sugeriria para pessoas e mercadorias: rodoviário ou ferroviário? Justifique.", "ideias": [{"nome": "a escolha", "formas": ["rodoviario", "ferroviario", "trem", "trens", "caminhao", "caminhoes", "os dois", "ambos"]}, {"nome": "o porquê", "formas": ["porque", "pois", "vantagem", "carga", "cargas", "combustivel", "lugares", "poluicao", "chega", "distancia", "distancias"]}], "minimo": 2, "dica": "Não tem resposta única: escolha um e explique com uma vantagem dele.", "explica": "Resposta pessoal. Exemplo: o ferroviário, porque leva grandes cargas por longas distâncias gastando menos combustível; ou o rodoviário, porque chega a muitos lugares."}]}, {"tipo": "escrita", "emoji": "📶", "titulo": "Inclusão Digital", "chave": "ativ-hi-inclusao", "instrucao": "Apostila de 23 a 27/11. Escreva com suas palavras.", "itens": [{"p": "O que é exclusão digital?", "ideias": [{"nome": "falta de acesso", "formas": ["falta", "sem acesso", "nao tem", "nao tem acesso", "acesso"]}, {"nome": "internet/equipamentos", "formas": ["internet", "computador", "computadores", "celular", "tablet", "equipamento", "equipamentos"]}], "minimo": 2, "dica": "É a falta de quê?", "explica": "É a falta de acesso à internet ou aos equipamentos necessários, como computadores, tablets e celulares."}, {"p": "O que é inclusão digital?", "ideias": [{"nome": "todos", "formas": ["todos", "todas", "todo mundo", "garantir"]}, {"nome": "acessar/aprender", "formas": ["acessar", "acesso", "aprender", "usar", "utilizar", "internet", "tecnologia"]}], "minimo": 2, "dica": "É garantir que todos…", "explica": "É garantir que todos possam acessar a internet e aprender a usar a tecnologia, de forma segura e responsável."}, {"p": "Cite um desafio da inclusão digital no Brasil.", "ideias": [{"nome": "um desafio", "formas": ["celular", "computador", "computadores", "custo", "caro", "qualidade", "desigualdade", "aprender", "conexao", "limite"]}], "minimo": 1, "dica": "Pense nas famílias que só têm o celular.", "explica": "Exemplos: famílias que dependem só da internet do celular, casas sem computador, internet de má qualidade, o custo do serviço ou a dificuldade de aprender."}, {"p": "Cite uma ação do governo para ampliar o acesso à internet.", "ideias": [{"nome": "escolas conectadas", "formas": ["escola", "escolas", "conectadas", "comunidades", "levar internet"]}], "minimo": 1, "dica": "Tem a ver com as escolas públicas.", "explica": "A Estratégia Nacional de Escolas Conectadas, que busca ampliar o acesso à internet nas escolas públicas."}]}]}, "geografia": {"lista": [{"tipo": "escrita", "emoji": "✅", "titulo": "Fato ou Fake?", "chave": "ativ-ge-fato-fake", "instrucao": "Como na apostila: escreva FATO (verdade) ou FAKE (falso). Notícia falsa espalha rápido nas redes, então leia com atenção!", "itens": [{"p": "«A população tradicional que mora perto dos rios e sobrevive da pesca artesanal, da caça, do roçado e do extrativismo é chamada de quilombola.»", "certas": ["fake", "falso", "falsa"], "criticas": ["fake"], "dica": "Quem mora perto dos rios?", "explica": "FAKE: essa população se chama ribeirinha."}, {"p": "«Os quilombos eram locais de resistência habitados unicamente por escravizados que fugiam da escravidão.»", "certas": ["fake", "falso", "falsa"], "criticas": ["fake"], "dica": "Só escravizados viviam lá?", "explica": "FAKE: também viviam indígenas e brancos livres pobres."}, {"p": "«As terras indígenas são demarcadas pelo Estado, e os habitantes devem se proteger sozinhos de invasores, sem ajuda do governo.»", "certas": ["fake", "falso", "falsa"], "criticas": ["fake"], "dica": "Quem tem a obrigação de proteger?", "explica": "FAKE: o Estado brasileiro tem a obrigação de proteger as terras indígenas."}, {"p": "«A localização de muitas comunidades ribeirinhas dificulta o acesso aos serviços básicos de saúde e educação.»", "certas": ["fato", "verdade", "verdadeiro", "verdadeira"], "criticas": ["fato"], "dica": "Lembre do botão «o que falta?».", "explica": "FATO: a distância e o isolamento limitam o acesso à saúde e à educação."}, {"p": "«O Dia da Consciência Negra é em 20 de novembro, em memória de Zumbi dos Palmares.»", "certas": ["fato", "verdade", "verdadeiro", "verdadeira"], "criticas": ["fato"], "dica": "Lembre de quando Zumbi foi morto.", "explica": "FATO: Zumbi foi morto em 20 de novembro de 1695."}, {"p": "Agora corrija com suas palavras a primeira frase fake: quem mora perto dos rios e vive da pesca?", "ideias": [{"nome": "ribeirinhos", "formas": ["ribeirinho", "ribeirinhos", "ribeirinha", "ribeirinhas"]}], "minimo": 1, "dica": "O nome vem de «ribeira», a beira do rio.", "explica": "É a população ribeirinha."}]}, {"tipo": "memoria", "emoji": "🃏", "titulo": "Quilombos e Palmares", "chave": "ativ-ge-quilombos", "instrucao": "Ache os pares.", "pares": [{"a": "MOCAMBO", "b": "outro nome para quilombo"}, {"a": "PALMARES", "b": "o maior quilombo, cerca de 20 mil pessoas"}, {"a": "SERRA DA BARRIGA", "b": "atual Alagoas"}, {"a": "ZUMBI", "b": "último líder de Palmares"}, {"a": "20 DE NOVEMBRO", "b": "Dia da Consciência Negra"}, {"a": "QUILOMBOS ATUAIS", "b": "tradições vivas e luta pela terra"}]}, {"tipo": "escrita", "emoji": "🪶", "titulo": "Terras Indígenas", "chave": "ativ-ge-terras-indigenas", "instrucao": "Responda com suas palavras. O professor lê e te ajuda.", "itens": [{"p": "O que é a FUNAI?", "ideias": [{"nome": "órgão do Estado", "formas": ["orgao", "governo", "estado", "fundacao"]}, {"nome": "protege os direitos", "formas": ["protege", "proteger", "direito", "direitos", "promove"]}], "minimo": 2, "dica": "É uma fundação do Estado brasileiro.", "explica": "A Fundação Nacional dos Povos Indígenas é o órgão do Estado que protege e promove os direitos dos povos indígenas."}, {"p": "Por que é importante que a terra indígena seja grande?", "ideias": [{"nome": "mais plantas e animais", "formas": ["planta", "plantas", "animal", "animais", "floresta"]}, {"nome": "alimento/remédio/matéria-prima", "formas": ["alimento", "alimentos", "comida", "remedio", "remedios", "materia", "casa", "casas", "objetos"]}, {"nome": "vida e cultura", "formas": ["vida", "cultura", "qualidade"]}], "minimo": 2, "dica": "O que a terra dá para quem vive nela?", "explica": "Quanto maior a terra, mais plantas e animais existem, e assim mais alimentos, remédios e matéria-prima para objetos e casas. Isso ajuda a manter a vida e a cultura."}, {"p": "Todos os indígenas moram em ocas, numa aldeia em círculo? Explique.", "ideias": [{"nome": "não", "formas": ["nao", "nem todos", "nem todas"]}, {"nome": "vários povos/culturas diferentes", "formas": ["povos", "cultura", "culturas", "diferente", "diferentes", "varios"]}], "minimo": 2, "dica": "São um só povo ou muitos?", "explica": "Não. São vários povos, com culturas diferentes, e o formato das casas e das aldeias também muda."}]}]}, "ciencias": {"lista": [{"tipo": "memoria", "emoji": "🃏", "titulo": "Que Energia é Essa?", "chave": "ativ-ci-tipos-energia", "instrucao": "Ache os pares: o tipo de energia e o exemplo da apostila.", "pares": [{"a": "POTENCIAL", "b": "🍎 fruta que ainda não caiu"}, {"a": "CINÉTICA", "b": "⚽ bola em movimento"}, {"a": "QUÍMICA", "b": "🔥 queima do papel"}, {"a": "TÉRMICA", "b": "⛽ queima do combustível"}, {"a": "LUMINOSA", "b": "☀️ luz solar"}, {"a": "EÓLICA", "b": "🌬️ aerogeradores"}, {"a": "GEOTÉRMICA", "b": "🌋 calor dos vulcões"}, {"a": "ELÉTRICA", "b": "🏭 hidrelétricas"}]}, {"tipo": "escrita", "emoji": "🔄", "titulo": "Explicando as Transformações", "chave": "ativ-ci-transformacoes", "instrucao": "Perguntas do dever de casa. Escreva com suas palavras; o professor lê e te ajuda.", "itens": [{"p": "Explique o que é transformação de energia e cite um exemplo.", "ideias": [{"nome": "muda de um tipo para outro", "formas": ["muda", "mudar", "transforma", "transformar", "vira", "virar", "outra forma", "outro tipo"]}, {"nome": "um exemplo", "formas": ["televisao", "tv", "ferro", "pilha", "bateria", "lampada", "abajur", "chuveiro", "arco", "flecha", "hidreletrica", "sol"]}], "minimo": 2, "dica": "Lembre de um aparelho que você ligou na bancada.", "explica": "É quando a energia passa de um tipo para outro. Exemplo: o ferro elétrico transforma energia elétrica em térmica."}, {"p": "Que transformação de energia acontece no CHUVEIRO ELÉTRICO?", "ideias": [{"nome": "elétrica", "formas": ["eletrica"]}, {"nome": "térmica/calor", "formas": ["termica", "calor", "quente", "esquentar"]}], "minimo": 2, "dica": "Ele esquenta a água.", "explica": "Energia elétrica se transforma em térmica, para esquentar a água."}, {"p": "Verdadeiro ou falso: «O Sol é uma fonte natural de energia que pode ser aproveitada para produzir eletricidade.»", "certas": ["verdadeiro", "v", "verdadeira", "verdade"], "criticas": ["verdadeiro"], "dica": "Lembre do último aparelho da bancada.", "explica": "Verdadeiro: a energia luminosa do Sol pode virar elétrica."}, {"p": "Verdadeiro ou falso: «A energia elétrica nunca pode ser transformada em energia térmica.»", "certas": ["falso", "f", "falsa"], "criticas": ["falso"], "dica": "E o ferro? E o chuveiro?", "explica": "Falso: o ferro e o chuveiro elétrico transformam elétrica em térmica."}, {"p": "A energia se perde? Explique.", "ideias": [{"nome": "não se perde", "formas": ["nao se perde", "nunca", "nao"]}, {"nome": "muda de forma", "formas": ["muda", "forma", "transforma", "transferida", "calor", "som"]}], "minimo": 2, "dica": "Para onde foi o calor da lâmpada?", "explica": "Não. Ela pode ser transformada ou transferida; o que parece sumir, mudou de forma (virou calor ou som, por exemplo)."}, {"p": "Agora é sua vez: escolha um objeto da sua casa e explique que transformação de energia acontece para ele funcionar.", "ideias": [{"nome": "um objeto", "formas": ["geladeira", "ventilador", "liquidificador", "celular", "computador", "televisao", "tv", "lampada", "chuveiro", "ferro", "radio", "fogao", "microondas", "secador", "videogame", "tablet", "lanterna", "carro", "bicicleta"]}, {"nome": "energia que entra", "formas": ["eletrica", "quimica", "potencial", "luminosa"]}, {"nome": "energia que sai", "formas": ["termica", "luminosa", "sonora", "cinetica", "movimento", "calor", "luz", "som"]}], "minimo": 2, "dica": "Diga o objeto, a energia que entra e a que sai.", "explica": "Exemplo: o ventilador transforma energia elétrica em cinética (o movimento das pás) e um pouco em térmica e sonora."}]}]}, "ingles": {"lista": [{"tipo": "escrita", "emoji": "🏆", "titulo": "Write the Superlative", "chave": "ativ-en-superlatives", "instrucao": "Write the superlative form, with «the». Example: tall → the tallest.", "itens": [{"p": "sad", "certas": ["the saddest", "saddest"], "dica": "consonant + vowel + consonant: double the d.", "explica": "the saddest"}, {"p": "tall", "certas": ["the tallest", "tallest"], "dica": "short: -est", "explica": "the tallest"}, {"p": "cheap", "certas": ["the cheapest", "cheapest"], "dica": "short: -est", "explica": "the cheapest"}, {"p": "expensive", "certas": ["the most expensive", "most expensive"], "dica": "long: the most", "explica": "the most expensive"}, {"p": "easy", "certas": ["the easiest", "easiest"], "dica": "y → i + est", "explica": "the easiest"}, {"p": "good", "certas": ["the best", "best"], "dica": "irregular!", "explica": "the best"}, {"p": "lazy", "certas": ["the laziest", "laziest"], "dica": "y → i + est", "explica": "the laziest"}, {"p": "bad", "certas": ["the worst", "worst"], "dica": "irregular!", "explica": "the worst"}, {"p": "comfortable", "certas": ["the most comfortable", "most comfortable"], "dica": "long: the most", "explica": "the most comfortable"}, {"p": "Now make a sentence using a superlative about Charlie and the Chocolate Factory.", "ideias": [{"nome": "the + superlative", "formas": ["the most", "est", "the best", "the worst"]}, {"nome": "a character or place", "formas": ["charlie", "wonka", "augustus", "veruca", "violet", "mike", "factory", "chocolate", "grandpa", "umpa", "oompa"]}], "minimo": 2, "dica": "Example: «Augustus is the ___ boy.»", "explica": "Example: «Willy Wonka has the most amazing factory in the world.»"}]}, {"tipo": "escrita", "emoji": "🍫", "titulo": "Comparative or Superlative?", "chave": "ativ-en-chocolate", "instrucao": "From the handout: use the comparative (two things + than) or the superlative (the most of all).", "itens": [{"p": "Sophie's cake was ________ than Liam's cake. (large)", "certas": ["larger"], "dica": "two cakes + than", "explica": "larger"}, {"p": "Liam thought his cake was ________ than Sophie's. (sweet)", "certas": ["sweeter"], "dica": "two cakes + than", "explica": "sweeter"}, {"p": "The chocolate bar was ________ than the cake. (hard)", "certas": ["harder"], "dica": "two things + than", "explica": "harder"}, {"p": "The chocolate bar was ________ than the cakes. (interesting)", "certas": ["more interesting"], "dica": "long adjective + than", "explica": "more interesting"}, {"p": "This is the ________ dessert we have seen today! (unusual)", "certas": ["most unusual"], "dica": "one among all", "explica": "most unusual"}, {"p": "Why did Sophie's and Liam's cakes win prizes? Write one sentence in English.", "ideias": [{"nome": "decoration (Sophie)", "formas": ["decoration", "decorated", "decorate"]}, {"nome": "flavor (Liam)", "formas": ["flavor", "flavour", "taste", "tasty"]}], "minimo": 2, "dica": "Sophie won best… and Liam won best…", "explica": "Sophie's cake won the prize for the best decoration, and Liam's cake won the prize for the best flavor."}]}, {"tipo": "escrita", "emoji": "⭐", "titulo": "My Book Review", "chave": "ativ-en-review", "instrucao": "Write in English. Use the Charlie and the Chocolate Factory model.", "itens": [{"p": "Title of the book:", "certas": ["charlie and the chocolate factory"], "dica": "Charlie and the…", "explica": "Charlie and the Chocolate Factory"}, {"p": "Author:", "certas": ["roald dahl"], "dica": "R… D…", "explica": "Roald Dahl (published in 1964)."}, {"p": "What's the book about? (don't say the ending!)", "ideias": [{"nome": "Charlie / a boy", "formas": ["charlie", "boy"]}, {"nome": "poor family", "formas": ["poor", "money", "food", "family"]}, {"nome": "Willy Wonka / factory", "formas": ["factory", "wonka", "chocolate"]}, {"nome": "five children / visit", "formas": ["five", "children", "visit", "invites", "golden ticket"]}], "minimo": 2, "dica": "The book is about a boy called…", "explica": "The book is about a boy called Charlie. His family is very poor. Willy Wonka invites five children to visit the chocolate factory."}, {"p": "My favorite character is … because …", "ideias": [{"nome": "a character", "formas": ["charlie", "wonka", "grandpa", "joe", "grandma", "violet", "augustus", "veruca", "mike", "oompa", "mr bucket", "mrs bucket"]}, {"nome": "because", "formas": ["because"]}], "minimo": 2, "dica": "Use «because» to say why.", "explica": "Example: My favorite character is Charlie because he is very kind."}, {"p": "Write ONE adjective to describe the book.", "certas": ["interesting", "amazing", "funny", "magical", "sad", "exciting", "great", "incredible", "fantastic", "good", "wonderful", "fun", "cool"], "dica": "interesting, amazing, funny…", "explica": "Words to describe the book: interesting, amazing, funny, magical, sad, exciting."}, {"p": "How many stars do you give it? Write the number and the word (ex.: 4 stars = very good).", "ideias": [{"nome": "number", "formas": ["1", "2", "3", "4", "5", "one", "two", "three", "four", "five"]}, {"nome": "word", "formas": ["fantastic", "very good", "ok", "bad", "terrible"]}], "minimo": 2, "dica": "5 = Fantastic · 4 = Very good · 3 = OK · 2 = Bad · 1 = Terrible", "explica": "Example: 5 stars = Fantastic!"}]}]}, "artes": {"lista": [{"tipo": "memoria", "emoji": "🎨", "titulo": "Artistas e Obras", "chave": "ativ-ar-naturalismo", "instrucao": "Ache os pares: o artista e o que ele fez.", "pares": [{"a": "Gustave Courbet", "b": "«pai» do Naturalismo"}, {"a": "Ilya Repin", "b": "Carregadores de Barcas no Volga"}, {"a": "Georg Grimm", "b": "Cascatinha de Teresópolis"}, {"a": "Theodoro Braga", "b": "A fundação de Belém (1908)"}, {"a": "Antoni Gaudí", "b": "Casa Batlló e Sagrada Família"}, {"a": "Gustav Klimt", "b": "O Beijo"}, {"a": "Alfons Mucha", "b": "cartazes com flores"}, {"a": "Carlos Ekman", "b": "Vila Penteado (SP)"}]}, {"tipo": "escrita", "emoji": "🪻", "titulo": "Naturalismo ou Art Nouveau?", "chave": "ativ-ar-art-nouveau", "instrucao": "Escreva com suas palavras; o professor lê e te ajuda.", "itens": [{"p": "Cite duas características do Naturalismo.", "ideias": [{"nome": "realidade como ela é", "formas": ["realidade", "real", "fiel", "como e", "como ele e", "fotografic", "sem embelez", "sem exager", "objetiv", "impessoal"]}, {"nome": "natureza / sociedade / trabalho", "formas": ["natureza", "natural", "sociedade", "trabalh", "cotidiano", "pobreza", "paisagem"]}], "minimo": 2, "dica": "Pense na lente do artista.", "explica": "Retrato fiel da realidade (objetividade, sem embelezar) e temas da natureza, da sociedade e do trabalho."}, {"p": "Cite duas características do Art Nouveau.", "ideias": [{"nome": "linhas curvas/sinuosas", "formas": ["curva", "sinuos", "ondul", "organic"]}, {"nome": "natureza/flores/insetos", "formas": ["natureza", "flor", "folha", "inseto", "libelula", "pavao", "planta"]}, {"nome": "assimetria", "formas": ["assimetr"]}, {"nome": "vidro e ferro", "formas": ["vidro", "ferro"]}], "minimo": 2, "dica": "Lembre do gradil que você transformou.", "explica": "Linhas curvas, sinuosas e assimétricas, motivos da natureza (flores, libélulas) e o uso de vidro e ferro."}, {"p": "Por que Belém e Manaus ganharam construções Art Nouveau?", "ideias": [{"nome": "borracha", "formas": ["borracha", "latex", "seringa"]}], "minimo": 1, "dica": "O que dava muito dinheiro na Amazônia entre 1850 e 1910?", "explica": "Por causa do boom da borracha (1850 a 1910)."}, {"p": "Cite um lugar de Belém com Art Nouveau.", "ideias": [{"nome": "um lugar", "formas": ["paris n", "paris na america", "bar do parque", "iep", "gradi", "escadaria"]}], "minimo": 1, "dica": "Uma loja, um bar ou o portão de uma escola.", "explica": "A Loja Paris N'América, o Bar do Parque ou os gradis da escola IEP."}, {"p": "Qual a diferença entre um quadro naturalista e um quadro que embeleza a realidade?", "ideias": [{"nome": "naturalista mostra como é", "formas": ["como e", "realidade", "real", "fiel", "sem filtro", "crua", "verdade"]}, {"nome": "o outro embeleza/idealiza", "formas": ["embelez", "idealiz", "bonito", "fantasia", "inventa", "exager", "perfeit"]}], "minimo": 2, "dica": "Lembre das duas lentes do quadro.", "explica": "O naturalista mostra a vida exatamente como é, crua e sem filtros; o outro embeleza e idealiza."}]}]}, "edfisica": {"lista": [{"tipo": "memoria", "emoji": "🥋", "titulo": "Palavras do Judô", "chave": "ativ-ed-judo-mundo", "instrucao": "Ache os pares: a palavra japonesa e o que ela quer dizer.", "pares": [{"a": "dojô", "b": "local de treino"}, {"a": "zubom", "b": "calça"}, {"a": "wagui", "b": "paletó"}, {"a": "obi", "b": "faixa"}, {"a": "judoca", "b": "quem pratica judô"}, {"a": "Kodokan", "b": "escola de Jigoro Kano"}, {"a": "mae-ukemi", "b": "queda frontal"}, {"a": "ushiro-ukemi", "b": "queda para trás"}]}, {"tipo": "escrita", "emoji": "🏆", "titulo": "Árbitro de Judô", "chave": "ativ-ed-judo-combate", "instrucao": "Responda como um árbitro; o professor lê e te ajuda.", "itens": [{"p": "O que é o ippon?", "ideias": [{"nome": "ponto completo", "formas": ["ponto completo", "nocaute", "completo"]}, {"nome": "termina a luta", "formas": ["termina", "acaba", "fim", "finaliza", "venc", "ganha"]}], "minimo": 1, "dica": "Ele é o nocaute do judô.", "explica": "É o ponto completo, o nocaute do judô; o combate termina no momento do golpe."}, {"p": "Um judoca fez dois wazari. O que acontece?", "ideias": [{"nome": "vale um ippon", "formas": ["ippon"]}, {"nome": "termina/ganha", "formas": ["termina", "acaba", "venc", "ganha", "fim"]}], "minimo": 1, "dica": "Cada wazari vale meio ponto.", "explica": "Dois wazari valem um ippon e terminam o combate: ele vence."}, {"p": "Qual a diferença entre shido e hansoku-make?", "ideias": [{"nome": "shido é leve/advertência", "formas": ["leve", "advert", "pequen"]}, {"nome": "hansoku é grave/desclassifica", "formas": ["grave", "desclassific", "expuls", "perde"]}], "minimo": 2, "dica": "Um é falta leve, o outro é a punição mais grave.", "explica": "Shido é advertência por falta leve (três dão a vitória ao adversário); hansoku-make é a punição mais grave, que desclassifica."}, {"p": "Por que o judô se chama «caminho suave»?", "ideias": [{"nome": "força do adversário", "formas": ["forca do adversario", "forca do outro", "a seu favor", "usar a forca"]}, {"nome": "sem machucar", "formas": ["machuc", "sem forca", "tecnica"]}], "minimo": 1, "dica": "O segredo é usar a força de quem?", "explica": "Porque o segredo é usar a força do adversário a seu favor, sem precisar machucar."}, {"p": "Para que servem os ukemis?", "ideias": [{"nome": "cair com segurança", "formas": ["cair", "queda", "segur", "proteg", "lesao", "machuc", "amortec"]}], "minimo": 1, "dica": "São os amortecimentos de…", "explica": "Para cair com segurança, distribuindo o impacto e protegendo cabeça, pescoço e coluna."}, {"p": "Cite duas regras básicas do judô.", "ideias": [{"nome": "cumprimentar", "formas": ["cumpriment", "saud"]}, {"nome": "silêncio", "formas": ["silencio", "calad"]}, {"nome": "ajoelhar", "formas": ["ajoelh"]}, {"nome": "atenção", "formas": ["atento", "atencao", "instruc"]}, {"nome": "sentar", "formas": ["sentar", "sentad"]}, {"nome": "respeito", "formas": ["respeit"]}], "minimo": 2, "dica": "Pense no que se faz ao entrar no dojô.", "explica": "Cumprimentar ao entrar e sair do dojô, manter o silêncio, ajoelhar-se em ordem, estar atento, sentar corretamente, respeitar colegas e superiores."}]}]}};
 /* motor-sha:83b8c380a28fab99 */
 /* ============================================================================
    MOTOR DE ATIVIDADES — StepQuest, 30/08/2026
@@ -8780,7 +9690,7 @@ function blocoTutor(a) {
 }
 /* === fim ATIVIDADES === */
 /* === MOTORES — injetado por scripts/injetar_motores.py, não editar aqui === */
-const NOVIDADES = {"versao": "2026-11-21-29", "texto": "Português (7 missões) · Matemática (6 missões) · História (4 missões) · Geografia (3 missões) · Ciências (2 missões) · Inglês (2 missões) · Artes (2 missões) · Ed. Física (3 missões)", "missoes": ["pt-poema", "pt-poema-poesia", "pt-mal-mau", "pt-c-cedilha", "pt-adverbio", "pt-adverbio-tipos", "pt-sujeito-predicado", "mt-piramides", "mt-prismas", "mt-planificacao", "mt-variaveis", "mt-ler-grafico", "mt-grafico-texto", "hi-escrita", "hi-alfabeto-suportes", "hi-comunicacao", "hi-tecnologia-sociedade", "ge-ribeirinhos", "ge-quilombos", "ge-terras-indigenas", "ci-tipos-energia", "ci-transformacoes", "en-superlatives", "en-chocolate-competition", "ar-naturalismo", "ar-art-nouveau", "ed-judo-mundo", "ed-judo-combate", "ed-judo-ukemis"], "excluidas": []};
+const NOVIDADES = {"versao": "2026-11-28-32", "texto": "Português (7 missões) · Matemática (7 missões) · História (5 missões) · Geografia (3 missões) · Ciências (2 missões) · Inglês (3 missões) · Artes (2 missões) · Ed. Física (3 missões)", "missoes": ["pt-poema", "pt-poema-poesia", "pt-mal-mau", "pt-c-cedilha", "pt-adverbio", "pt-adverbio-tipos", "pt-sujeito-predicado", "mt-piramides", "mt-prismas", "mt-planificacao", "mt-variaveis", "mt-ler-grafico", "mt-grafico-texto", "mt-probabilidade", "hi-escrita", "hi-alfabeto-suportes", "hi-comunicacao", "hi-tecnologia-sociedade", "hi-transportes", "ge-ribeirinhos", "ge-quilombos", "ge-terras-indigenas", "ci-tipos-energia", "ci-transformacoes", "en-superlatives", "en-chocolate-competition", "en-review", "ar-naturalismo", "ar-art-nouveau", "ed-judo-mundo", "ed-judo-combate", "ed-judo-ukemis"], "excluidas": []};
 /* Mapa do Brasil: 27 estados simplificados a partir da malha IBGE (gerado por scripts/gerar_brasil_svg.py).
    viewBox 0 0 320 319. r = região (N, NE, CO, SE, S); c = centro para rótulo. */
 var BRASIL_H = 319;
@@ -9642,7 +10552,10 @@ MOTORES['frase'] = (function(){
       '.fr-ops{ display:flex; gap:8px; justify-content:center; padding:2px 10px 10px; flex-wrap:wrap; }',
       '.fr-ops button{ min-width:72px; padding:9px 14px; border-radius:999px; background:#fff; border:2px solid #d9ccff; color:#4b2bb8; font-weight:800; font-size:17px; }',
       '.fr-ops button.on{ background:#7b4dff; color:#fff; border-color:#7b4dff; }',
-      '.fr-ops.pisca button{ animation:frvao 1.2s ease-in-out infinite; }',
+      // 28/11: as opções piscavam com scale(1.35) e, com gap de 8px, três botões curtos (title/ending/rating)
+      // ficavam um por cima do outro no celular de 390px. Brilho na borda não muda o tamanho: não sobrepõe.
+      '@keyframes frop{ 0%,100%{ box-shadow:0 0 0 0 rgba(123,77,255,0); border-color:#d9ccff; } 50%{ box-shadow:0 0 0 3px rgba(123,77,255,.45); border-color:#7b4dff; } }',
+      '.fr-ops.pisca button{ animation:frop 1.2s ease-in-out infinite; }',
       '.fr-frases{ display:flex; gap:5px; padding:0 10px 10px; flex-wrap:wrap; justify-content:center; }',
       '.fr-frases button{ padding:5px 10px; border-radius:999px; background:#f3f1fb; border:2px solid transparent; color:#5a4fae; font-weight:800; font-size:12px; }',
       '.fr-frases button.on{ border-color:#7b4dff; background:#efe9ff; }'
@@ -10698,6 +11611,243 @@ MOTORES['grafico'] = (function(){
   return { montar: montar };
 })();
 /* ============================================================================================
+   MOTOR urna — probabilidade com bolas de verdade (27/11/2026, 4ª avaliação de Matemática)
+   --------------------------------------------------------------------------------------------
+   Uma urna de vidro com bolas coloridas (ou numeradas). A criança:
+     • toca numa COR (ou num grupo de números) e a leitura classifica o evento contando as bolas:
+       nenhuma → IMPOSSÍVEL · todas → CERTO · a cor com mais bolas → MAIS PROVÁVEL · a com menos
+       → MENOS PROVÁVEL · empate → MESMA CHANCE. As bolas daquela cor acendem e as outras apagam;
+     • SORTEIA: uma bola sai da urna (com reposição) e o placar conta. Sorteando 10 vezes, a cor
+       com mais bolas costuma aparecer mais — mas não sempre, e a primeira pode ser qualquer uma
+       (é o que a apostila diz da urna de 10 brancas e 20 vermelhas);
+     • troca de URNA pelos chips (as urnas da apostila e o jogo de Gabriel e Vinicius).
+   Não sabe nada de apostila: tudo vem de `params`.
+
+   params = { inicial:'u1', mostrarUrnas:true, semAcao:'…',
+     urnas:[ { id:'u1', rotulo:'10 brancas e 20 vermelhas', bolas:[{cor:'branca',n:10},{cor:'vermelha',n:20}],
+               extras:['azul'] },                                   ← cor que NÃO está na urna (impossível)
+             { id:'jogo', rotulo:'Gabriel × Vinicius', numeros:[10,22,17,16,6,13,7,14,2],
+               grupos:[ {id:'gabriel', rotulo:'Gabriel: maiores que 11', maior:11, cor:'#3FA0E8'},
+                        {id:'vinicius', rotulo:'Vinicius: menores que 11', menor:11, cor:'#F2933C'} ] } ] }
+   estado() = { urna, evento, classe:'impossivel'|'certo'|'mais'|'menos'|'igual'|'possivel'|null,
+                k, total, sorteios, ultima, muitos:(sorteios>=10), contagem:{evento:n} }
+   ir({urna:'u2'}) · ir({evento:'azul'}) · ir({sortear:1}) · ir({muitos:true}) · ir({zerar:true})
+
+   3D em three.js (vendorizado, sob demanda); 2D completo em canvas (é o que o teste_app percorre).
+   ============================================================================================ */
+MOTORES['urna'] = (function(){
+  var COR = { vermelha:'#E0464B', branca:'#F7F7F2', preta:'#2E2E35', azul:'#3F8FE8', amarela:'#F2C230', verde:'#4CB86A' };
+  var EMO = { vermelha:'🔴', branca:'⚪', preta:'⚫', azul:'🔵', amarela:'🟡', verde:'🟢' };
+  var NOMEP = { vermelha:'vermelhas', branca:'brancas', preta:'pretas', azul:'azuis', amarela:'amarelas', verde:'verdes' };
+  var CLASSE = { impossivel:'IMPOSSÍVEL', certo:'EVENTO CERTO', mais:'MAIS PROVÁVEL', menos:'MENOS PROVÁVEL', igual:'MESMA CHANCE', possivel:'POSSÍVEL' };
+  var CORCL = { impossivel:'#E0565B', certo:'#2BB3A3', mais:'#4CB86A', menos:'#F2933C', igual:'#9A6BD6', possivel:'#3FA0E8' };
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function css(){
+    if(document.getElementById('urCss')) return;
+    var s=document.createElement('style'); s.id='urCss';
+    s.textContent=[
+      '.ur-bt{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; padding:6px 10px 4px; }',
+      '.ur-bt button{ padding:7px 11px; border-radius:999px; background:#fff; border:2px solid #5b4a8c; color:#3d2f6b; font-weight:800; font-size:13.5px; }',
+      '.ur-bt button.on{ background:#5b4a8c; color:#fff; }',
+      '.ur-bt.ev button{ border-color:#2196F3; color:#145a96; } .ur-bt.ev button.on{ background:#2196F3; color:#fff; }',
+      '.ur-bt.ac button{ border-color:#F2933C; color:#a3520f; } .ur-bt.ac button.on{ background:#F2933C; color:#fff; }',
+      '.ur-bt.pisca button{ animation:urvao 1.4s ease-in-out infinite; }',
+      '@keyframes urvao{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.1); } }',
+      '.ur-cl{ display:inline-block; padding:1px 8px; border-radius:8px; color:#fff; font-weight:900; font-size:12.5px; letter-spacing:.3px; }',
+      '.ur-placar{ font-size:13px; color:#3d2f6b; margin-top:3px; }',
+      '.ur-tit{ font-size:13px; font-weight:900; color:#1f6fb0; text-transform:uppercase; letter-spacing:.3px; margin-bottom:2px; }'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+  // pseudo-aleatório com semente: a arrumação das bolas é sempre a mesma para a mesma urna
+  function rnd(seed){ var x=seed||1; return function(){ x=(x*16807)%2147483647; return (x-1)/2147483646; }; }
+
+  function montar(root, params, opts){
+    css();
+    var P=params||{}, URNAS=P.urnas||[], vivo=true, ouvintes=[], ultimoEst='', raf=0, modo3='2d', pedindo=null;
+    function urnaObj(id){ return URNAS.filter(function(u){ return u.id===id; })[0] || null; }
+    var U=urnaObj(P.inicial)||URNAS[0];
+    var st={ evento:null, sorteios:0, ultima:null, ultimaIdx:-1, contagem:{} };
+    var bolas=[], eventos=[];     // bolas: {ev, cor, num, x,y,z} · eventos: {id, rotulo, emoji, cor, k, extra}
+    var vis={ sobe:0 };
+
+    function montarUrna(){
+      bolas=[]; eventos=[];
+      if(U.numeros){
+        (U.grupos||[]).forEach(function(g){ eventos.push({ id:g.id, rotulo:g.rotulo, emoji:'🎟️', cor:g.cor||'#3FA0E8', k:0, g:g }); });
+        U.numeros.forEach(function(n){
+          var ev=null; (U.grupos||[]).forEach(function(g){ if((g.maior!=null && n>g.maior) || (g.menor!=null && n<g.menor)) ev=g.id; });
+          var e0=eventos.filter(function(e){ return e.id===ev; })[0]; if(e0) e0.k++;
+          bolas.push({ ev:ev, cor:e0?e0.cor:'#bbbbbb', num:n });
+        });
+      } else {
+        (U.bolas||[]).forEach(function(b){ eventos.push({ id:b.cor, rotulo:NOMEP[b.cor]||b.cor, emoji:EMO[b.cor]||'●', cor:COR[b.cor]||'#999', k:b.n });
+          for(var i=0;i<b.n;i++) bolas.push({ ev:b.cor, cor:COR[b.cor]||'#999', num:null }); });
+        (U.extras||[]).forEach(function(c){ eventos.push({ id:c, rotulo:NOMEP[c]||c, emoji:EMO[c]||'●', cor:COR[c]||'#999', k:0, extra:true }); });
+      }
+      // embaralha (sempre igual para a mesma urna) e arruma em camadas dentro do vidro
+      var r=rnd(U.id.length*977+bolas.length*31);
+      for(var i=bolas.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=bolas[i]; bolas[i]=bolas[j]; bolas[j]=t; }
+      var pts=[], R=2.25, sp=0.9;
+      for(var gy=-4; gy<=4; gy++) for(var gx=-4; gx<=4; gx++){ var x=gx*sp+(gy%2?sp/2:0), z=gy*sp*0.87; if(Math.sqrt(x*x+z*z)<=R) pts.push([x,z]); }
+      pts.sort(function(a,b){ return (a[0]*a[0]+a[1]*a[1])-(b[0]*b[0]+b[1]*b[1]); });
+      var porCamada=Math.min(pts.length, Math.max(6, Math.ceil(bolas.length/Math.ceil(bolas.length/pts.length))));
+      bolas.forEach(function(b,i){ var c=Math.floor(i/porCamada), p=pts[i%porCamada]; b.x=p[0]+(r()-0.5)*0.12; b.z=p[1]+(r()-0.5)*0.12; b.y=0.55+c*0.8+(r()-0.5)*0.08; b.cam=c; });
+      st.evento=null; st.sorteios=0; st.ultima=null; st.ultimaIdx=-1; st.contagem={}; eventos.forEach(function(e){ st.contagem[e.id]=0; });
+      if(T) reconstruir3D();
+    }
+    function evObj(id){ return eventos.filter(function(e){ return e.id===id; })[0] || null; }
+    function total(){ return bolas.length; }
+    function classe(id){
+      var e=evObj(id); if(!e) return null; var N=total();
+      if(e.k===0) return 'impossivel'; if(e.k===N) return 'certo';
+      var outros=eventos.filter(function(o){ return o.id!==id && !o.extra && o.k>0; });
+      if(!outros.length) return 'certo';
+      var maxO=Math.max.apply(null,outros.map(function(o){ return o.k; })), minO=Math.min.apply(null,outros.map(function(o){ return o.k; }));
+      if(outros.every(function(o){ return o.k===e.k; })) return 'igual';
+      if(e.k>maxO) return 'mais'; if(e.k<minO) return 'menos';
+      return 'possivel';
+    }
+    function maisProvavel(){ var m=null; eventos.forEach(function(e){ if(!e.extra && (!m || e.k>m.k)) m=e; }); var empate=eventos.filter(function(e){ return !e.extra && m && e.k===m.k; }).length>1; return empate?null:(m&&m.id); }
+    function estado(){
+      var e=st.evento?evObj(st.evento):null;
+      return { urna:U.id, evento:st.evento, classe:st.evento?classe(st.evento):null, k:e?e.k:null, total:total(),
+               sorteios:st.sorteios, ultima:st.ultima, muitos:st.sorteios>=10, mais:maisProvavel(),
+               contagem:JSON.parse(JSON.stringify(st.contagem)) };
+    }
+    function notificar(){ var s=JSON.stringify(estado()); if(s===ultimoEst) return; ultimoEst=s; var e=estado(); ouvintes.forEach(function(f){ try{ f(e); }catch(x){} }); }
+
+    root.innerHTML='';
+    var palco=el('div',''); palco.style.cssText='position:relative;aspect-ratio:320/190;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fff7e8 0%,#f3dcc0 60%,#d9b48c 100%);border-radius:14px 14px 0 0;';
+    var badge=el('div','cena-3d','2D'); palco.appendChild(badge);
+    var leitura=el('div','lt-leitura','<div class="txt" style="min-height:40px"><div class="ur-tit" id="urTit"></div><div id="urTxt"></div><div class="ur-placar" id="urPlacar"></div></div>');
+    var bUrnas=el('div','ur-bt'), bEv=el('div','ur-bt ev'), bAc=el('div','ur-bt ac');
+    root.appendChild(palco); root.appendChild(leitura); root.appendChild(bEv); root.appendChild(bAc); root.appendChild(bUrnas);
+
+    function nomeBola(ev, singular){ var e=evObj(ev); if(!e) return ''; if(U.numeros) return e.rotulo; return singular ? ('bola '+(e.id)) : ('bolas '+e.rotulo); }
+    function textoEvento(){
+      var e=evObj(st.evento), N=total(), c=classe(st.evento); if(!e) return '';
+      var cab='<span class="ur-cl" style="background:'+CORCL[c]+'">'+CLASSE[c]+'</span> ';
+      if(U.numeros){
+        var lista=bolas.filter(function(b){ return b.ev===e.id; }).map(function(b){ return b.num; }).sort(function(a,b){ return a-b; }).join(', ');
+        if(c==='impossivel') return cab+'<b>'+e.rotulo+'</b>: nenhum número da cartela serve. Não tem como acontecer.';
+        return cab+'<b>'+e.rotulo+'</b>: <b>'+e.k+' de '+N+'</b> números ('+lista+'). '+
+          (c==='mais'?'É quem tem <b>mais números</b>, então tem <b>mais chance</b> de vencer.':
+           c==='menos'?'É quem tem <b>menos números</b>, então tem <b>menos chance</b> de vencer.':
+           c==='igual'?'Os dois têm a mesma quantidade de números: <b>a mesma chance</b>.':'');
+      }
+      if(c==='impossivel') return cab+'Não há <b>nenhuma bola '+e.id+'</b> na urna: sortear uma é <b>impossível</b>.';
+      if(c==='certo') return cab+'<b>Todas as '+N+' bolas</b> são '+e.rotulo+': com certeza sai uma bola '+e.id+'.';
+      var base='<b>'+e.emoji+' '+e.k+' de '+N+'</b> bolas são '+e.rotulo+'. ';
+      if(c==='mais') return cab+base+'É a cor com <b>mais bolas</b>: tem <b>mais chance</b> de sair. Mas pode sair outra cor, porque há bolas de outras cores na urna.';
+      if(c==='menos') return cab+base+'É a cor com <b>menos bolas</b>: tem <b>menos chance</b> de sair. Mas não é impossível!';
+      if(c==='igual') return cab+base+'Todas as cores têm a mesma quantidade de bolas: <b>a mesma chance</b>.';
+      return cab+base+'Não é a de mais nem a de menos bolas: é <b>possível</b> sair.';
+    }
+    function desenharDom(){
+      leitura.querySelector('#urTit').textContent = '🏺 urna: '+(U.rotulo||'');
+      leitura.querySelector('#urTxt').innerHTML = st.evento ? textoEvento() : (st.ultima ? ('Saiu: <b>'+(U.numeros?('o número '+bolas[st.ultimaIdx].num):((evObj(st.ultima)||{}).emoji+' uma bola '+st.ultima))+'</b>. Sorteie de novo ou toque numa '+(U.numeros?'escolha':'cor')+' para ver a chance.') : (P.semAcao||'Toque numa cor para ver a chance, ou em 🎲 sortear.'));
+      var pl=leitura.querySelector('#urPlacar');
+      pl.innerHTML = st.sorteios ? ('<b>'+st.sorteios+' sorteio'+(st.sorteios>1?'s':'')+'</b> · '+eventos.filter(function(e){ return !e.extra; }).map(function(e){ return (U.numeros?e.rotulo.split(':')[0]:e.emoji)+' '+(st.contagem[e.id]||0); }).join(' · ')) : '';
+      function pisca(grupo){ return pedindo && pedindo[grupo] ? ' pisca' : ''; }
+      bEv.className='ur-bt ev'+pisca('evento'); bEv.innerHTML='';
+      eventos.forEach(function(e){ var b=el('button', st.evento===e.id?'on':'', (U.numeros?'':e.emoji+' ')+e.rotulo); b.setAttribute('data-ev',e.id); b.onclick=function(){ ir({evento: st.evento===e.id?null:e.id}, true); }; bEv.appendChild(b); });
+      bAc.className='ur-bt ac'+pisca('sortear'); bAc.innerHTML='';
+      [['🎲 sortear',{sortear:1}],['⚡ sortear 10',{sortear:10}],['↺ zerar',{zerar:true}]].forEach(function(x){ if(x[1].zerar && !st.sorteios) return; var b=el('button','',x[0]); b.onclick=function(){ ir(x[1], true); }; bAc.appendChild(b); });
+      bUrnas.className='ur-bt'+pisca('urna'); bUrnas.innerHTML='';
+      if(P.mostrarUrnas!==false && URNAS.length>1) URNAS.forEach(function(u){ var b=el('button', u.id===U.id?'on':'', '🏺 '+u.rotulo); b.setAttribute('data-urna',u.id); b.onclick=function(){ ir({urna:u.id}, true); }; bUrnas.appendChild(b); });
+    }
+    function sortear(n){
+      for(var i=0;i<n;i++){ var idx=Math.floor(Math.random()*bolas.length); st.ultimaIdx=idx; st.ultima=bolas[idx].ev; st.sorteios++; st.contagem[st.ultima]=(st.contagem[st.ultima]||0)+1; }
+      vis.sobe=0; st.evento=null;
+    }
+    function ir(n, anima){
+      if(!n) return;
+      if(n.urna && n.urna!==U.id && urnaObj(n.urna)){ U=urnaObj(n.urna); montarUrna(); }
+      if(n.zerar){ st.sorteios=0; st.ultima=null; st.ultimaIdx=-1; eventos.forEach(function(e){ st.contagem[e.id]=0; }); }
+      if('evento' in n) st.evento = (n.evento && evObj(n.evento)) ? n.evento : null;
+      if(n.sortear) sortear(Math.max(1, Math.min(50, n.sortear|0)));
+      if(n.muitos && st.sorteios<10) sortear(10-st.sorteios);
+      if(!anima) vis.sobe=1;
+      desenharDom(); notificar();
+    }
+    function pedir(alvo){ pedindo={}; for(var k in (alvo||{})){ if(k==='urna') pedindo.urna=1; else if(k==='evento'||k==='classe') pedindo.evento=1; else if(k==='muitos'||k==='sorteios'||k==='ultima') pedindo.sortear=1; }
+      desenharDom(); setTimeout(function(){ pedindo=null; if(vivo) desenharDom(); }, 6000); }
+
+    var tAnt=0, t=0;
+    function passo(dt){ t+=dt; if(vis.sobe<1) vis.sobe=Math.min(1, vis.sobe+dt*1.8); }
+    function ativa(b){ return !st.evento || b.ev===st.evento; }
+
+    /* ---- 2D ---- */
+    var cv2=document.createElement('canvas'); cv2.width=640; cv2.height=380; cv2.style.cssText='display:block;width:100%;height:100%;'; palco.appendChild(cv2);
+    function desenhar2D(){ var c; try{ c=cv2.getContext('2d'); }catch(x){ return; } if(!c||!c.save) return; var W=640,H=380; c.clearRect(0,0,W,H);
+      var cx=W*0.4, base=H*0.9, larg=250, alt=230;
+      c.fillStyle='rgba(200,230,255,0.35)'; c.strokeStyle='#7aa7c7'; c.lineWidth=4; c.beginPath(); c.rect(cx-larg/2, base-alt, larg, alt); c.fill(); c.stroke();
+      var rr=13;
+      bolas.forEach(function(b,i){ if(i===st.ultimaIdx && st.ultima) return; var x=cx+b.x*48+b.z*10, y=base-12-b.y*30-(b.z+2.3)*6;
+        c.globalAlpha=ativa(b)?1:0.25; c.fillStyle=b.cor; c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); c.strokeStyle='rgba(0,0,0,.25)'; c.lineWidth=1.5; c.stroke();
+        if(b.num!=null){ c.fillStyle='#fff'; c.font='800 13px system-ui'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(b.num),x,y+1); } });
+      c.globalAlpha=1;
+      if(st.ultima && st.ultimaIdx>=0){ var b=bolas[st.ultimaIdx], k=vis.sobe, x=cx+(W*0.78-cx)*k, y=(base-120)-Math.sin(k*Math.PI)*90-(1-k)*0;
+        c.fillStyle=b.cor; c.beginPath(); c.arc(x,y,26,0,7); c.fill(); c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=2; c.stroke();
+        if(b.num!=null){ c.fillStyle='#fff'; c.font='900 22px system-ui'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(b.num),x,y+1); } }
+    }
+
+    /* ---- 3D ---- */
+    var T=null,R3=null,cena3=null,cam=null,cv3=null,grupoBolas=null,meshes=[],vidro=null;
+    function texNum(THREE, n, cor){ var c=document.createElement('canvas'); c.width=256; c.height=128; var x=c.getContext('2d'); x.fillStyle=cor; x.fillRect(0,0,256,128);
+      x.fillStyle='#fff'; x.font='900 54px system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(n),64,66); x.fillText(String(n),192,66);
+      var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; }
+    function reconstruir3D(){
+      var THREE=T; if(!THREE || !cena3) return;
+      if(grupoBolas){ cena3.remove(grupoBolas); grupoBolas.traverse(function(o){ if(o.geometry) o.geometry.dispose(); if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
+      grupoBolas=new THREE.Group(); meshes=[]; cena3.add(grupoBolas);
+      var geo=new THREE.SphereGeometry(0.4,20,14);
+      bolas.forEach(function(b){ var m;
+        if(b.num!=null) m=new THREE.MeshLambertMaterial({ map:texNum(THREE,b.num,b.cor), transparent:true });
+        else m=new THREE.MeshPhongMaterial({ color:new THREE.Color(b.cor), shininess:70, transparent:true });
+        var s=new THREE.Mesh(geo, m); s.position.set(b.x,b.y,b.z); grupoBolas.add(s); meshes.push(s); });
+      var alturaVidro=Math.max(3.2, (Math.max.apply(null,bolas.map(function(b){ return b.y; }))||1)+1.4);
+      if(vidro){ vidro.scale.y=alturaVidro/4; vidro.position.y=alturaVidro/2; }
+    }
+    function montar3D(THREE){
+      if(!vivo) return;
+      cv3=document.createElement('canvas'); cv3.style.cssText='display:block;width:100%;height:100%;position:absolute;inset:0;';
+      R3=new THREE.WebGLRenderer({canvas:cv3, antialias:true, alpha:true}); R3.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      cena3=new THREE.Scene(); cam=new THREE.PerspectiveCamera(36,320/190,0.1,200);
+      cena3.add(new THREE.HemisphereLight(0xffffff,0xd9b48c,1.05)); var sol=new THREE.DirectionalLight(0xffffff,0.85); sol.position.set(5,10,8); cena3.add(sol);
+      var mesa=new THREE.Mesh(new THREE.CylinderGeometry(7,7,0.4,48), new THREE.MeshLambertMaterial({color:0xb07a4a})); mesa.position.y=-0.2; cena3.add(mesa);
+      vidro=new THREE.Mesh(new THREE.CylinderGeometry(2.9,2.9,4,40,1,true), new THREE.MeshPhongMaterial({color:0xcfe8ff, transparent:true, opacity:0.22, shininess:120, side:THREE.DoubleSide, depthWrite:false}));
+      vidro.position.y=2; vidro.renderOrder=3; cena3.add(vidro);
+      var fundo=new THREE.Mesh(new THREE.CylinderGeometry(2.95,2.95,0.16,40), new THREE.MeshPhongMaterial({color:0x9cc7e8, transparent:true, opacity:0.5})); fundo.position.y=0.08; cena3.add(fundo);
+      T=THREE; reconstruir3D();
+      palco.appendChild(cv3); cv2.style.display='none'; badge.textContent='3D'; modo3='3d'; redimensionar();
+    }
+    function redimensionar(){ if(!R3) return; var w=palco.clientWidth||320,h=palco.clientHeight||190; R3.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+    function desenhar3D(){
+      var topo=(vidro?vidro.position.y*2:4);
+      meshes.forEach(function(s,i){ var b=bolas[i], on=ativa(b);
+        s.material.opacity += ((on?1:0.18)-s.material.opacity)*0.15;
+        if(s.material.emissive) s.material.emissive.setHex(st.evento && on ? 0x332200 : 0x000000);
+        if(i===st.ultimaIdx && st.ultima){ var k=vis.sobe;
+          s.position.set(b.x+(4.6-b.x)*k, b.y+(topo+1.2-b.y)*Math.sin(Math.min(1,k*1.15)*Math.PI/2)-Math.max(0,k-0.6)*2.2, b.z+(1.5-b.z)*k);
+          s.scale.setScalar(1+0.6*k); s.rotation.y=t*1.5;
+        } else { s.position.set(b.x, b.y+(st.evento&&on?Math.sin(t*4+i)*0.06:0), b.z); s.scale.setScalar(1); s.rotation.y = b.num!=null ? 0 : s.rotation.y; } });
+      cam.position.set(Math.sin(t*0.25)*1.2, 7.6, 12.5); cam.lookAt(1.0, 2.0, 0); R3.render(cena3,cam);
+    }
+    function laco(){ if(!vivo) return; if(root.isConnected===false){ destruir(); return; }
+      var ag=Date.now(), dt=tAnt?Math.min(0.1,(ag-tAnt)/1000):0.016; tAnt=ag; passo(dt);
+      if(modo3==='3d'&&T) desenhar3D(); else desenhar2D(); raf=requestAnimationFrame(laco); }
+    function destruir(){ vivo=false; if(raf && typeof cancelAnimationFrame==='function') cancelAnimationFrame(raf); try{ if(R3) R3.dispose(); }catch(x){} window.removeEventListener('resize', redimensionar); }
+    window.addEventListener('resize', redimensionar);
+    montarUrna(); desenharDom(); notificar();
+    if(temWebGL()){ carregarThree().then(function(mod){ try{ montar3D(mod); }catch(e){ modo3='2d'; } }, function(){ modo3='2d'; }); }
+    try{ laco(); }catch(x){}
+    return { ir:ir, estado:estado, aoMudar:function(f){ ouvintes.push(f); }, destruir:destruir, pedir:pedir, modo:function(){ return modo3; } };
+  }
+  return { montar: montar };
+})();
+/* ============================================================================================
    MOTOR mensagem — a comunicação ao longo do tempo (21/11/2026, 4ª avaliação de História)
    --------------------------------------------------------------------------------------------
    Quatro modos, todos sobre a MESMA ideia (como as pessoas se comunicam e quem é alcançado):
@@ -10938,6 +12088,206 @@ MOTORES['mensagem'] = (function(){
     if(temWebGL()){ carregarThree().then(function(mod){ T=mod; try{ montar3D(mod); }catch(e){ modo3='2d'; } }, function(){ modo3='2d'; }); }
     try{ laco(); }catch(x){}
     return { ir:ir, estado:estado, aoMudar:function(f){ ouvintes.push(f); }, destruir:destruir, pedir:pedir, modo:function(){ return modo3; } };
+  }
+  return { montar: montar };
+})();
+/* ============================================================================================
+   MOTOR linha-tempo — a linha do tempo viva (10/11/2026)
+   --------------------------------------------------------------------------------------------
+   A criança arrasta o botão pela linha do tempo; os acontecimentos "chegam" (os navios dos
+   imigrantes atravessam o mar e os estados onde eles se fixaram sobem e acendem no mapa do
+   Brasil em 3D). Não sabe nada de apostila: tudo vem de `params`.
+
+   params = { ini:1820, fim:1950, inicial:1870, passo:20,
+              eventos:[ { id:'alemaes', ano:1824, emoji:'🇩🇪', rotulo:'alemães', onde:['RS'],
+                          navio:true, txt:'<b>1824</b>: os alemães começam a chegar…' } ],
+              semEvento:'Arraste o botão laranja…' }
+   estado() = { ano, atual:id|null, ativos:[ids] }   ·   ir({ano}) · ir({atual:'japoneses'})
+
+   3D em three.js (vendorizado, carregado sob demanda); 2D completo em canvas para aparelho sem
+   WebGL — o mesmo estado, as mesmas animações. Mapa: BRASIL_UF (_brasil.js, malha IBGE).
+   ============================================================================================ */
+MOTORES['linha-tempo'] = (function(){
+  var PAD = 10;   // viewBox do mapa 320×319 → mundo: (px-160)/PAD
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function ease(t){ return t<0?0:t>1?1:(1-Math.cos(t*Math.PI))/2; }
+
+  function montar(root, params, opts){
+    var P = params, COR = (opts && opts.cor) || '#F2933C';
+    var evs = (P.eventos||[]).map(function(e,i){ return Object.assign({ i:i, prog:0, alvo:0 }, e); });
+    var ini = P.ini, fim = P.fim, ano = P.inicial!=null ? P.inicial : ini, alvo = ano;
+    var vivo = true, ouvintes = [], ultimoEst = '', raf = 0, modo = '2d';
+    var yaw = 0, yawAlvo = 0, t0 = Date.now();
+
+    /* ---- DOM ---- */
+    root.innerHTML = '';
+    var palco = el('div', 'lt-3d'); palco.style.cssText = 'position:relative;aspect-ratio:320/190;overflow:hidden;background:linear-gradient(180deg,#dbeeff,#bfe0f7);border-radius:14px 14px 0 0;';
+    var badge = el('div', 'cena-3d', '2D'); palco.appendChild(badge);
+    var dica = el('div', 'cena-dica', 'arraste o botão laranja ⟷'); palco.appendChild(dica);
+    palco.appendChild(el('div', 'cena-fonte', 'Mapa: IBGE'));
+    var leitura = el('div', 'lt-leitura', '<div class="ano" id="ltAno"></div><div class="txt" id="ltTxt"></div>');
+    var trilho = el('div', 'lt-trilho'); trilho.setAttribute('tabindex','0'); trilho.setAttribute('role','slider');
+    trilho.setAttribute('aria-label','linha do tempo de '+ini+' a '+fim);
+    var linha = el('div','linha'), feito = el('div','feito'), knob = el('div','knob');
+    trilho.appendChild(linha); trilho.appendChild(feito);
+    var passo = P.passo || Math.max(10, Math.round((fim-ini)/5/10)*10);
+    var ticks=[]; for(var y=Math.ceil(ini/passo)*passo; y<=fim; y+=passo) ticks.push(y); if(ticks.indexOf(fim)<0 && fim-ticks[ticks.length-1]>passo*0.6) ticks.push(fim);
+    ticks.forEach(function(y){ var tk=el('div','tick',String(y)); tk.style.left=pct(y)+'%'; trilho.appendChild(tk); });
+    /* eventos a menos de 10% do trilho do anterior sobem uma fileira (1888 · 1900 · 1908 se cobriam no celular) */
+    var fileira = 0, ultimoX = -99;
+    var evEls = evs.slice().sort(function(a,b){ return a.ano-b.ano; }).map(function(e){ var x=pct(e.ano); fileira = (x-ultimoX<10) ? (fileira+1)%2 : 0; ultimoX=x; e.fileira=fileira; return e; })
+      .sort(function(a,b){ return a.i-b.i; }).map(function(e){ var b=el('div','ev',e.emoji||'•'); b.style.left=pct(e.ano)+'%'; if(e.fileira) b.style.top='-24px'; b.title=e.rotulo||''; b.setAttribute('data-ev',e.id);
+      b.addEventListener('click', function(ev){ ev.stopPropagation(); ir({ano:e.ano}, true); }); trilho.appendChild(b); return b; });
+    trilho.appendChild(knob);
+    root.appendChild(palco); root.appendChild(leitura); root.appendChild(trilho);
+    function pct(a){ return ((a-ini)/(fim-ini))*100; }
+
+    /* ---- arrastar a linha do tempo ---- */
+    var arr = false;
+    function anoDoEvento(ev){ try{ var r=trilho.getBoundingClientRect(); var x=clamp((ev.clientX-r.left)/r.width,0,1); var a=ini+x*(fim-ini);
+      var tol=(fim-ini)*0.025; evs.forEach(function(e){ if(Math.abs(e.ano-a)<tol) a=e.ano; }); return Math.round(a); }catch(x){ return ano; } }
+    trilho.addEventListener('pointerdown', function(ev){ arr=true; try{ trilho.setPointerCapture(ev.pointerId); }catch(x){} alvo=ano=anoDoEvento(ev); dica.classList.add('some'); atualizar(); });
+    trilho.addEventListener('pointermove', function(ev){ if(!arr) return; alvo=ano=anoDoEvento(ev); atualizar(); });
+    var solta=function(){ arr=false; }; trilho.addEventListener('pointerup', solta); trilho.addEventListener('pointercancel', solta);
+    trilho.addEventListener('keydown', function(ev){ var p=ev.shiftKey?10:1; if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){ ir({ano:ano+p}); ev.preventDefault(); } if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){ ir({ano:ano-p}); ev.preventDefault(); } });
+    /* girar a câmera com o dedo no palco */
+    var gir=null;
+    palco.addEventListener('pointerdown', function(ev){ gir={x:ev.clientX, y0:yawAlvo}; try{ palco.setPointerCapture(ev.pointerId); }catch(x){} });
+    palco.addEventListener('pointermove', function(ev){ if(!gir) return; yawAlvo = clamp(gir.y0 + (ev.clientX-gir.x)/140, -0.7, 0.7); });
+    palco.addEventListener('pointerup', function(){ gir=null; }); palco.addEventListener('pointercancel', function(){ gir=null; });
+
+    /* ---- estado ---- */
+    function ativos(){ return evs.filter(function(e){ return e.ano<=ano+0.01; }); }
+    function atual(){ var a=ativos(); return a.length ? a[a.length-1] : null; }
+    function estado(){ return { ano:Math.round(ano), atual:(atual()||{}).id||null, ativos:ativos().map(function(e){return e.id;}) }; }
+    function notificar(){ var s=JSON.stringify(estado()); if(s===ultimoEst) return; ultimoEst=s; var est=estado(); ouvintes.forEach(function(f){ try{ f(est); }catch(e){} }); }
+    function ir(novo, anima){
+      if(novo && typeof novo.atual==='string'){ var e=evs.filter(function(x){return x.id===novo.atual;})[0]; if(e) alvo=e.ano; }
+      if(novo && typeof novo.ano==='number') alvo = clamp(novo.ano, ini, fim);
+      var lento = false; try{ lento = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(x){}
+      if(!anima || lento){ ano = alvo; }
+      atualizar();
+    }
+    function atualizar(){
+      var a = atual();
+      var anoEl = leitura.querySelector('#ltAno'), txtEl = leitura.querySelector('#ltTxt');
+      if(anoEl) anoEl.innerHTML = Math.round(ano) + '<small>' + (a ? (a.rotulo||'') : 'ano') + '</small>';
+      if(txtEl) txtEl.innerHTML = a ? (a.txt||'') : (P.semEvento || 'Arraste o botão laranja pela linha do tempo e veja quem chega.');
+      feito.style.width = pct(ano) + '%'; knob.style.left = pct(ano) + '%';
+      trilho.setAttribute('aria-valuenow', String(Math.round(ano)));
+      evs.forEach(function(e){ e.alvo = e.ano<=ano+0.01 ? 1 : 0; var on=e.alvo===1; evEls[e.i].classList.toggle('on', on); evEls[e.i].classList.toggle('atual', a===e); });
+      notificar();
+    }
+
+    /* ---- 2D: canvas com o mapa, os estados acesos e os navios chegando ---- */
+    var cv2 = document.createElement('canvas'); cv2.className='lt-2d'; cv2.width=640; cv2.height=380; cv2.style.cssText='display:block;width:100%;height:100%;';
+    palco.appendChild(cv2);
+    var paths2 = {};
+    try{ for(var uf in BRASIL_UF) paths2[uf] = new Path2D(BRASIL_UF[uf].d); }catch(x){}
+    function desenhar2D(){
+      var c; try{ c = cv2.getContext('2d'); }catch(x){ return; } if(!c || !c.save) return;
+      var W=cv2.width, H=cv2.height, s=H/BRASIL_H*0.92, ox=W*0.42-160*s, oy=H*0.5-160*s;
+      c.clearRect(0,0,W,H);
+      c.save(); c.translate(ox,oy); c.scale(s,s);
+      for(var uf in BRASIL_UF){
+        var ligado = evs.some(function(e){ return e.prog>0.5 && (e.onde||[]).indexOf(uf)>=0; });
+        var at = atual(); var forte = at && (at.onde||[]).indexOf(uf)>=0 && at.prog>0.5;
+        c.fillStyle = forte ? COR : ligado ? '#f7c793' : '#f3e6c4'; c.strokeStyle='#c9b98f'; c.lineWidth=1.2;
+        if(paths2[uf]){ c.fill(paths2[uf]); c.stroke(paths2[uf]); }
+      }
+      c.restore();
+      c.font = '28px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+      evs.forEach(function(e){
+        if(e.prog<=0.01) return;
+        var alvoUf = (e.onde||[])[0], cen = alvoUf && BRASIL_UF[alvoUf] ? BRASIL_UF[alvoUf].c : [200,160];
+        var irmaos = evs.filter(function(o){ return (o.onde||[])[0]===alvoUf; }), pos = irmaos.indexOf(e);
+        var tx = ox+cen[0]*s + (pos-(irmaos.length-1)/2)*22, ty = oy+cen[1]*s + (pos%2)*10, k = ease(e.prog);
+        var x = e.navio ? (W+30) + (tx-(W+30))*k : tx, y = e.navio ? ty + Math.sin((Date.now()-t0)/300+e.i)*2 : ty;
+        c.globalAlpha = e.navio ? 1 : k;
+        if(e.navio) c.fillText('🚢', x, y+16);
+        c.font = (atual()===e ? '34px' : '26px') + ' system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';
+        c.fillText(e.emoji||'•', x, y-14);
+        c.font = '28px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif'; c.globalAlpha=1;
+      });
+    }
+
+    /* ---- 3D: three.js ---- */
+    var T=null, R3=null, cena3=null, cam=null, cv3=null, malha3={}, navios=[], sprites=[];
+    function montar3D(THREE){
+      if(!vivo) return;
+      cv3 = document.createElement('canvas'); cv3.style.cssText='display:block;width:100%;height:100%;position:absolute;inset:0;';
+      R3 = new THREE.WebGLRenderer({ canvas:cv3, antialias:true, alpha:true });
+      R3.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+      cena3 = new THREE.Scene();
+      cam = new THREE.PerspectiveCamera(36, 320/190, 0.1, 300);
+      cena3.add(new THREE.AmbientLight(0xffffff, 0.85));
+      var sol = new THREE.DirectionalLight(0xfff4e0, 1.1); sol.position.set(12, 30, 14); cena3.add(sol);
+      var B = BRASIL3D.construir(THREE, cena3); malha3 = B.malha;
+      /* navios e bandeirinhas (sprites de emoji) */
+      evs.forEach(function(e){
+        var alvoUf = (e.onde||[])[0], cen = alvoUf && BRASIL_UF[alvoUf] ? BRASIL_UF[alvoUf].c : [200,160];
+        /* povos que pousam no mesmo estado (SP: italianos, espanhóis, japoneses) ficam lado a lado */
+        var irmaos = evs.filter(function(o){ return (o.onde||[])[0]===alvoUf; }), pos = irmaos.indexOf(e);
+        var dest = new THREE.Vector3((cen[0]-160)/PAD + (pos-(irmaos.length-1)/2)*2.2, 0, (cen[1]-160)/PAD + (pos%2)*1.2);
+        var g = new THREE.Group();
+        if(e.navio){
+          var casco = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.8, 1.1), new THREE.MeshLambertMaterial({ color:0x6b4a2b })); casco.position.y=0.4; g.add(casco);
+          var mastro = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,2.4,6), new THREE.MeshLambertMaterial({ color:0x3b2a16 })); mastro.position.y=1.9; g.add(mastro);
+          var vela = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.6), new THREE.MeshLambertMaterial({ color:0xfffdf7, side:THREE.DoubleSide })); vela.position.set(0,2.0,0.08); g.add(vela);
+        }
+        var sp = BRASIL3D.sprite(THREE, e.emoji||'•'); sp.position.y = e.navio ? 3.9 : 2.6; sp.scale.set(2.6,2.6,1); g.add(sp);
+        g.visible = false; cena3.add(g);
+        navios.push({ e:e, g:g, dest:dest, ini:new THREE.Vector3(24, 0, dest.z), sp:sp });
+      });
+      palco.appendChild(cv3); cv2.style.display='none'; badge.textContent='3D · gire com o dedo'; modo='3d';
+      redimensionar();
+    }
+    function redimensionar(){ if(!R3) return; var w=palco.clientWidth||320, h=palco.clientHeight||190; R3.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+    function desenhar3D(THREE){
+      var a = atual(), cor = new THREE.Color(COR), claro = new THREE.Color('#f7c793'), base = new THREE.Color(BRASIL3D.COR_BASE);
+      for(var uf in malha3){
+        var o = malha3[uf];
+        var ligado = evs.some(function(e){ return e.prog>0.5 && (e.onde||[]).indexOf(uf)>=0; });
+        var forte = a && (a.onde||[]).indexOf(uf)>=0 && a.prog>0.5;
+        var hAlvo = forte ? 3.2 : ligado ? 2.0 : 1;
+        o.h += (hAlvo-o.h)*0.15; o.m.scale.z = o.h; o.ed.scale.z = o.h*1.001;
+        o.m.material.color.lerp(forte ? cor : ligado ? claro : base, 0.12);
+      }
+      var t = (Date.now()-t0)/1000;
+      navios.forEach(function(n){
+        var e=n.e, k=ease(e.prog); n.g.visible = e.prog>0.01;
+        if(e.navio){ n.g.position.lerpVectors(n.ini, n.dest, k); n.g.position.y = 0.2 + Math.sin(t*2.2+e.i)*0.12; n.g.rotation.z = Math.sin(t*2.2+e.i)*0.05; n.g.rotation.y = Math.PI; }
+        else { n.g.position.copy(n.dest); n.g.position.y = 0.5 + 2*k; n.sp.material.opacity = k; }
+        n.sp.scale.setScalar(a===e ? 3.4 + Math.sin(t*3)*0.15 : 2.4);
+      });
+      yaw += (yawAlvo-yaw)*0.1;
+      cam.position.set(Math.sin(yaw)*30, 24, Math.cos(yaw)*30); cam.lookAt(0, 0, -1.5);
+      R3.render(cena3, cam);
+    }
+
+    /* ---- laço ---- */
+    var tAnt = 0;
+    function laco(){
+      if(!vivo) return;
+      if(root.isConnected===false){ destruir(); return; }   // a tela foi trocada sem avisar
+      /* animação por TEMPO, não por quadro: no headless sem GPU o quadro leva 190 ms e num
+         celular fraco 33 ms — a Lua/o navio têm de chegar no mesmo tempo em qualquer um */
+      var agora = Date.now(), dt = tAnt ? Math.min(0.1, (agora-tAnt)/1000) : 0.016; tAnt = agora;
+      if(Math.abs(alvo-ano)>0.05){ ano += (alvo-ano)*Math.min(1, dt*7); if(Math.abs(alvo-ano)<=0.05) ano=alvo; atualizar(); }
+      evs.forEach(function(e){ var d=e.alvo-e.prog; if(Math.abs(d)>0.001){ e.prog = clamp(e.prog + Math.sign(d)*dt*1.1, 0, 1); } });
+      if(modo==='3d' && T){ desenhar3D(T); } else { desenhar2D(); }
+      raf = requestAnimationFrame(laco);
+    }
+    function destruir(){ vivo=false; if(raf && typeof cancelAnimationFrame==='function') cancelAnimationFrame(raf); try{ if(R3){ R3.dispose(); } }catch(x){} window.removeEventListener('resize', redimensionar); }
+    function pedir(){ trilho.classList.add('pede'); knob.style.animation='pulsa 1s ease-in-out infinite'; setTimeout(function(){ knob.style.animation=''; }, 6000); }
+
+    window.addEventListener('resize', redimensionar);
+    ir({ano:ano}, false);
+    evs.forEach(function(e){ e.prog = e.alvo; });   // o estado inicial já está "chegado": sem navio voando na abertura
+    if(temWebGL()){ carregarThree().then(function(mod){ T = mod; try{ montar3D(mod); }catch(e){ modo='2d'; } }, function(){ modo='2d'; }); }
+    try{ laco(); }catch(x){}
+    return { ir:ir, estado:estado, aoMudar:function(f){ ouvintes.push(f); }, destruir:destruir, pedir:pedir, modo:function(){ return modo; } };
   }
   return { montar: montar };
 })();
