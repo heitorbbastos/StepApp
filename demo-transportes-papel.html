@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Demonstração de abertura narrada: Transportes no Brasil contado em cenário de papel, com o Prof. Cronos andando sobre um globo que gira.">
+<meta name="theme-color" content="#C49A62">
+<title>Viagem de papel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#C49A62; --kraft2:#AD844E; --kraft3:#7E5A2E;
+    --mata:#2F7D4F; --rio:#3C7FB8; --terra:#B4442F; --ipe:#F2B630; --tinta:#1F2340;
+    --papel:#FFFCF4; --bilhete:#E2ECD3; --bilhete2:#B9CBA3;
+    --gutter:16px;
+    --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 .55 -.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --fibra:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+    --tinta-carimbo:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.15'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; margin:0; }
+  body{
+    background:#BFE1F0; color:var(--tinta);
+    font-family:'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+    overflow:hidden; overscroll-behavior:none; -webkit-user-select:none; user-select:none;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{ font-family:inherit; color:inherit; cursor:pointer; }
+  button:focus-visible{ outline:3px solid var(--tinta); outline-offset:3px; }
+
+  /* ---- céu + palco ---- */
+  #ceu{ position:fixed; inset:0; z-index:0; background:linear-gradient(180deg,#7FC1E6 0%,#BFE1F0 58%,#F3EBD2 100%); }
+  #ceu::after{ content:''; position:absolute; inset:0; background-image:var(--fibra); opacity:.55; mix-blend-mode:soft-light; }
+  #palco{ position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; z-index:1; display:block; }
+  #semgl{ position:fixed; z-index:3; left:var(--gutter); right:var(--gutter); top:46%; margin:0 auto; max-width:420px;
+    background:var(--papel); border-radius:6px; padding:18px 20px; font-size:17px; line-height:1.45;
+    box-shadow:0 3px 0 rgba(31,35,64,.25); }
+  #semgl[hidden]{ display:none; }
+
+  /* ---- topo ---- */
+  .topo{ position:fixed; z-index:6; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:flex-start;
+    padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 0; pointer-events:none; }
+  .topo > *{ pointer-events:auto; }
+  .etiqueta{ position:relative; margin:6px 0 0 2px; font:800 15px/1 'Grandstander', system-ui, sans-serif; letter-spacing:.01em;
+    background:var(--papel); padding:9px 13px 8px; border-radius:2px; transform:rotate(-2.2deg);
+    box-shadow:0 2px 0 rgba(31,35,64,.16), 0 6px 14px rgba(31,35,64,.10); }
+  .etiqueta::before{ content:''; position:absolute; top:-8px; left:50%; width:46px; height:15px; margin-left:-23px;
+    background:rgba(242,182,48,.62); transform:rotate(4deg); }
+  .etiqueta small{ display:block; font-weight:600; font-size:12px; opacity:.72; margin-top:3px; }
+  #pausa{ width:48px; height:48px; border-radius:50%; border:0; background:var(--papel);
+    box-shadow:0 3px 0 var(--tinta); display:grid; place-items:center; transition:transform .08s; }
+  #pausa:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--tinta); }
+  #pausa svg{ width:20px; height:20px; }
+  #pausa[hidden]{ display:none; }
+
+  /* ---- carimbo do ano ---- */
+  #carimbo{ position:fixed; z-index:5; left:50%; top:var(--carimbo-y,120px); pointer-events:none;
+    font:800 var(--carimbo-tam,54px)/1 'Grandstander', system-ui, sans-serif; color:var(--terra); white-space:nowrap;
+    padding:.14em .34em .08em; border:.075em solid currentColor; border-radius:.2em;
+    outline:.035em solid currentColor; outline-offset:.07em;
+    -webkit-mask-image:var(--tinta-carimbo); mask-image:var(--tinta-carimbo); -webkit-mask-size:180px; mask-size:180px;
+    --tx:-50%; transform:translate(var(--tx),-50%) rotate(-7deg); opacity:0; }
+  #carimbo.on{ opacity:.9; animation:carimbar .46s cubic-bezier(.2,1.5,.45,1) both; }
+  @keyframes carimbar{
+    0%{ transform:translate(var(--tx),-50%) rotate(-17deg) scale(1.75); opacity:0; }
+    55%{ opacity:.95; }
+    100%{ transform:translate(var(--tx),-50%) rotate(-7deg) scale(1); opacity:.9; }
+  }
+
+  /* ---- painel kraft ---- */
+  #painel{ position:fixed; z-index:4; left:0; right:0; bottom:0;
+    background-color:var(--kraft); background-image:var(--grao);
+    padding:16px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    filter:drop-shadow(0 -3px 5px rgba(31,35,64,.20)); transition:transform .5s cubic-bezier(.3,1.2,.4,1); }
+  #painel::before{ content:''; position:absolute; left:0; right:0; top:-11px; height:12px;
+    background-color:var(--kraft); background-image:var(--grao);
+    clip-path:polygon(0 100%,0 45%,2% 70%,4% 30%,6.5% 62%,9% 22%,11% 58%,13.5% 40%,16% 75%,18% 35%,21% 60%,23% 18%,25.5% 55%,28% 42%,30% 72%,33% 30%,35% 58%,37.5% 25%,40% 65%,42% 45%,45% 78%,47% 32%,50% 60%,52.5% 20%,55% 57%,57% 40%,60% 70%,62% 28%,65% 60%,67% 38%,69.5% 74%,72% 30%,74.5% 55%,77% 22%,79% 62%,82% 44%,84% 76%,86.5% 34%,89% 58%,91% 26%,93.5% 66%,96% 40%,98% 70%,100% 35%,100% 100%); }
+  body.na-capa .etiqueta{ visibility:hidden; }
+  .bilhete{ position:relative; max-width:760px; margin:0 auto; background-color:var(--bilhete); background-image:var(--grao);
+    border-radius:5px; padding:12px 18px 13px 30px; height:var(--bilhete-alt,128px); display:flex; align-items:center;
+    box-shadow:0 2px 0 rgba(31,35,64,.18); }
+  .bilhete::before, .bilhete::after{ content:''; position:absolute; top:50%; width:18px; height:18px; margin-top:-9px;
+    border-radius:50%; background:var(--kraft2); }
+  .bilhete::before{ left:-9px; } .bilhete::after{ right:-9px; }
+  .picote{ position:absolute; left:15px; top:9px; bottom:9px; border-left:2px dashed rgba(31,35,64,.26); }
+  #legenda{ margin:0; font-size:var(--leg-tam,18px); line-height:1.36; font-weight:400; transition:opacity .22s; }
+  #legenda.troca{ opacity:0; }
+  #legenda .w.vem{ opacity:.58; }
+  #legenda .w.agora{ background:linear-gradient(transparent 52%, rgba(242,182,48,.85) 52%, rgba(242,182,48,.85) 92%, transparent 92%); }
+  #embarque{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px 22px; flex-wrap:wrap; padding:10px 18px 10px 30px;
+    background:inherit; border-radius:inherit; }
+  body:not(.na-capa) #embarque{ display:none; }
+  #embarque .botao{ margin:0; }
+  #embarque .som{ margin:0; }
+  #fim{ position:absolute; inset:0; display:flex; align-items:center; padding:10px 18px 10px 30px; background:inherit; border-radius:inherit; }
+  #fim[hidden]{ display:none; }
+  #fim > div{ display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap; width:100%; }
+  #fim p{ margin:0; flex:1 1 240px; font-size:var(--leg-tam,18px); line-height:1.36; }
+  #fim .botao{ margin:0; padding:12px 20px 11px 16px; font-size:18px; }
+  #aviso{ position:absolute; right:12px; top:-30px; font:600 13px 'Grandstander', system-ui, sans-serif; background:var(--papel);
+    padding:5px 10px; border-radius:3px; box-shadow:0 2px 0 rgba(31,35,64,.2); }
+  #aviso[hidden]{ display:none; }
+
+  /* ---- linha de estações ---- */
+  .rota{ position:relative; max-width:760px; margin:12px auto 0; }
+  .trilho{ position:absolute; left:22px; right:22px; top:8px; height:12px;
+    border-top:2px solid rgba(31,35,64,.75); border-bottom:2px solid rgba(31,35,64,.75);
+    background:repeating-linear-gradient(90deg, var(--kraft3) 0 3px, transparent 3px 10px); }
+  #marca{ position:absolute; top:-20px; left:0; width:34px; height:22px; transform:translateX(-50%); }
+  .rota ol{ position:relative; z-index:1; display:flex; justify-content:space-between; list-style:none; margin:0; padding:0; }
+  .rota button{ background:none; border:0; padding:4px 0 2px; min-width:44px; display:flex; flex-direction:column; align-items:center; gap:4px;
+    font:600 13px/1 'Grandstander', system-ui, sans-serif; }
+  .rota .pt{ width:20px; height:20px; border-radius:50%; background:var(--papel); border:3px solid var(--tinta); transition:transform .25s, background-color .25s; }
+  .rota li.feito .pt{ background:var(--tinta); }
+  .rota li.agora .pt{ background:var(--ipe); transform:scale(1.22); }
+  .rota li.agora .nome{ font-weight:800; }
+
+  /* ---- capa / fim ---- */
+  .cartaz{ position:fixed; z-index:8; left:0; right:0; top:0; display:flex; justify-content:center;
+    padding:calc(env(safe-area-inset-top) + var(--cartaz-top,15vh)) var(--gutter) 0; pointer-events:none; }
+  .cartaz[hidden]{ display:none; }
+  .cartaz > div{ pointer-events:auto; text-align:center; max-width:440px; }
+  .cartaz h1, .cartaz h2{ margin:0; font:800 clamp(40px,12vw,64px)/.95 'Grandstander', system-ui, sans-serif; color:var(--tinta); letter-spacing:-.01em;
+    text-shadow: 3px 0 0 var(--papel), -3px 0 0 var(--papel), 0 3px 0 var(--papel), 0 -3px 0 var(--papel),
+      2px 2px 0 var(--papel), -2px 2px 0 var(--papel), 2px -2px 0 var(--papel), -2px -2px 0 var(--papel), 0 7px 10px rgba(31,35,64,.25); }
+  .cartaz h2{ font-size:clamp(36px,10vw,54px); }
+  .cartaz p{ margin:12px auto 0; max-width:30ch; font-size:16px; line-height:1.4; }
+  .cartaz .faixa{ display:inline-block; background:var(--papel); padding:4px 10px 5px; border-radius:3px; box-shadow:0 2px 0 rgba(31,35,64,.14); }
+  .botao{ margin-top:20px; border:0; border-radius:999px; background:var(--ipe); padding:15px 26px 14px 22px;
+    font:800 20px/1 'Grandstander', system-ui, sans-serif; box-shadow:0 4px 0 var(--tinta); display:inline-flex; align-items:center; gap:10px;
+    transition:transform .08s, box-shadow .08s; }
+  .botao:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--tinta); }
+  .botao svg{ width:18px; height:18px; }
+  .som{ display:flex; align-items:center; justify-content:center; gap:7px; margin-top:16px; font-weight:700; font-size:15px; }
+  .som svg{ width:20px; height:20px; }
+
+  /* paisagem: carimbo à direita, cartaz mais alto */
+  @media (min-aspect-ratio: 1/1){
+    .cartaz h1{ font-size:clamp(34px,6.5vh,50px); }
+    .cartaz .quebra{ display:none; }
+    .cartaz > div{ max-width:none; }
+    .cartaz p{ margin-top:8px; max-width:none; }
+    #carimbo{ left:auto; right:calc(var(--gutter) + 80px); --tx:0%; }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 520px){
+    #painel{ padding-top:12px; }
+    .bilhete{ padding-top:6px; padding-bottom:6px; }
+    .rota{ margin-top:8px; }
+    .rota button{ font-size:11px; gap:2px; padding-top:2px; }
+    .rota .pt{ width:16px; height:16px; border-width:2px; }
+    .trilho{ top:6px; height:10px; }
+    #marca{ top:-18px; }
+    #embarque .botao, #fim .botao{ padding:10px 18px 9px 14px; font-size:17px; }
+    .etiqueta{ font-size:13px; padding:7px 11px 6px; }
+    .etiqueta small{ font-size:11px; }
+    #pausa{ width:42px; height:42px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #carimbo.on{ animation:aparece .3s ease both; }
+    @keyframes aparece{ from{ opacity:0; } to{ opacity:.9; } }
+    #painel{ transition:none; }
+  }
+</style>
+</head>
+<body class="na-capa">
+<div id="ceu"></div>
+<canvas id="palco" aria-label="Cenário de papel: o Prof. Cronos anda sobre um globo que gira enquanto a história avança"></canvas>
+<p id="semgl" hidden>Este aparelho não abriu a animação em 3D. A narração e as legendas funcionam do mesmo jeito.</p>
+
+<header class="topo">
+  <div class="etiqueta">Transportes no Brasil<small>História</small></div>
+  <button id="pausa" type="button" aria-label="Pausar" hidden>
+    <svg id="ic-pausa" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.2" height="14" rx="1.2" fill="#1F2340"/><rect x="11.8" y="3" width="4.2" height="14" rx="1.2" fill="#1F2340"/></svg>
+    <svg id="ic-tocar" viewBox="0 0 20 20" aria-hidden="true" style="display:none"><path d="M6 3.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C6.9 2.3 6 2.8 6 3.6z" fill="#1F2340"/></svg>
+  </button>
+</header>
+
+<div id="carimbo" aria-live="polite"></div>
+
+<section id="painel" aria-label="Legenda e capítulos">
+  <div class="bilhete">
+    <span class="picote" aria-hidden="true"></span>
+    <p id="legenda"></p>
+    <span id="aviso" hidden></span>
+  </div>
+  <nav class="rota" aria-label="Capítulos da viagem">
+    <div class="trilho" aria-hidden="true">
+      <svg id="marca" viewBox="0 0 34 22" aria-hidden="true">
+        <rect x="2" y="7" width="20" height="9" rx="2" fill="#1F2340"/><rect x="18" y="2" width="11" height="14" rx="2" fill="#B4442F"/>
+        <rect x="21" y="5" width="5" height="4" rx="1" fill="#E2ECD3"/><rect x="5" y="2" width="4" height="6" fill="#1F2340"/>
+        <circle cx="8" cy="18" r="3.2" fill="#F2B630" stroke="#1F2340" stroke-width="1.4"/><circle cx="23" cy="18" r="3.2" fill="#F2B630" stroke="#1F2340" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <ol id="estacoes"></ol>
+  </nav>
+</section>
+
+<div class="cartaz" id="capa">
+  <div>
+    <h1>Transportes <br class="quebra">no Brasil</h1>
+    <p><span class="faixa">Uma viagem de papel pela história, com o Prof. Cronos.</span></p>
+  </div>
+</div>
+<div id="embarque">
+  <button class="botao" id="comecar" type="button">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.4v13.2c0 .8.9 1.3 1.6.9l10.4-6.6c.6-.4.6-1.3 0-1.7L6.6 2.6C5.9 2.1 5 2.6 5 3.4z" fill="#1F2340"/></svg>
+    Começar a viagem
+  </button>
+  <div class="som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#1F2340"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1F2340" stroke-width="2" stroke-linecap="round"/></svg>Tem narração: ligue o som.</div>
+</div>
+
+<div id="fim" hidden>
+  <div>
+    <p><strong>Fim da viagem.</strong> Do burro de carga ao caminhão, o chocolate chegou.</p>
+    <button class="botao" id="denovo" type="button">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5a6.5 6.5 0 1 1-6.1 4.3" fill="none" stroke="#1F2340" stroke-width="2.4" stroke-linecap="round"/><path d="M2.2 4.2l1.9 4.1 4-1.8" fill="none" stroke="#1F2340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ver de novo
+    </button>
+  </div>
+</div>
+
+<audio id="voz" preload="auto" playsinline></audio>
+
+<script type="module">
+/* =====================================================================
+   Viagem de papel — demo standalone de abertura narrada (StepQuest)
+   Relógio da história = relógio do áudio. Tudo na cena é função de S.
+   Parâmetros: ?t=<segundos> congela em S · ?semaudio relógio interno · ?x=<vel> acelera o relógio interno
+   ===================================================================== */
+const Q = new URLSearchParams(location.search);
+const T_FIXO = Q.has('t') ? (parseFloat(Q.get('t')) || 0) : null;
+const SEM_AUDIO = Q.has('semaudio') || T_FIXO !== null;
+const XVEL = Q.has('x') ? Math.max(0.25, parseFloat(Q.get('x')) || 1) : 1;
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- capítulos, legendas (tempos de palavra medidos no próprio áudio) ---------- */
+const LEG = [{"id":"f0","p":[["Como",0.0],["o",0.32],["chocolate",0.5],["do",0.98],["supermercado",1.34],["chega",2.22],["até",2.62],["a",3.14],["nossa",3.28],["casa?",3.58],["Pelos",4.7],["meios",5.04],["de",5.58],["transporte,",5.74],["que",6.96],["levam",7.1],["pessoas",7.56],["e",8.1],["mercadorias",8.44],["de",9.18],["um",9.42],["lugar",9.54],["para",9.88],["outro.",10.18],["Antigamente",11.36],["era",11.98],["muito",12.3],["mais",12.72],["difícil:",13.02],["as",14.24],["estradas",14.36],["eram",14.84],["poucas",15.28],["e",15.92],["precárias.",16.1],["Muitas",17.42],["viagens",17.7],["eram",18.3],["feitas",18.6],["a",19.06],["pé,",19.26],["no",19.94],["lombo",20.08],["de",20.56],["burros",20.7],["e",21.18],["cavalos",21.3],["ou",21.94],["em",22.12],["carroças",22.28],["puxadas",22.92],["por",23.62],["animais,",23.92],["e",24.98],["os",25.06],["rios",25.22],["e",25.54],["o",25.78],["mar",25.92],["eram",26.12],["caminhos",26.38],["muito",26.84],["importantes.",27.24]],"q":[10,24,35,53]},{"id":"r1","p":[["Em",0.0],["1854,",0.16],["no",2.06],["governo",2.22],["de",2.66],["D.",2.96],["Pedro",3.16],["II,",3.5],["foi",4.54],["inaugurada",4.86],["a",5.74],["primeira",5.9],["ferrovia",6.22],["brasileira,",6.96],["a",8.1],["Estrada",8.22],["de",8.7],["Ferro",8.9],["Mauá,",9.36],["no",10.2],["Rio",10.36],["de",10.56],["Janeiro.",10.74],["O",11.94],["responsável",12.08],["foi",12.9],["o",13.18],["Barão",13.3],["de",13.66],["Mauá,",13.78],["e",14.26],["as",14.66],["locomotivas",14.8],["eram",15.58],["movidas",15.84],["a",16.34],["vapor,",16.54],["pela",16.92],["queima",17.48],["de",17.86],["carvão.",18.0]],"q":[14,23]},{"id":"f2","p":[["As",0.0],["ferrovias",0.16],["cresceram",0.76],["no",1.46],["final",1.56],["do",1.84],["século",2.08],["XIX",2.56],["e",3.22],["no",3.7],["começo",3.8],["do",4.14],["século",4.36],["XX,",4.84],["principalmente",5.82],["nas",6.3],["regiões",6.78],["produtoras",7.42],["de",8.16],["café",8.28],["e",8.68],["de",9.16],["outros",9.3],["produtos",9.56],["agrícolas",10.18],["e",10.98],["minerais.",11.08],["Os",12.4],["trens",12.54],["levavam",12.96],["as",13.6],["mercadorias",13.8],["até",14.54],["os",14.8],["portos.",14.98],["Mas",16.22],["nem",16.36],["todas",16.56],["as",16.82],["regiões",17.14],["receberam",17.72],["a",18.38],["mesma",18.5],["quantidade",18.78],["de",19.34],["trilhos.",19.7]],"q":[14,27,35]},{"id":"r3","p":[["Em",0.0],["1928",0.16],["foi",1.84],["inaugurada",1.88],["a",2.66],["rodovia",2.84],["Rio-Petrópolis,",3.32],["considerada",4.76],["a",5.4],["primeira",5.52],["rodovia",5.88],["asfaltada",6.58],["do",7.36],["Brasil.",7.56],["E",8.74],["em",8.8],["1934,",8.92],["no",10.8],["governo",10.9],["de",11.28],["Getúlio",11.56],["Vargas,",12.06],["veio",13.04],["o",13.26],["primeiro",13.48],["Plano",13.82],["Geral",14.28],["Nacional",14.64],["de",15.24],["Viação,",15.52],["para",16.06],["organizar",16.68],["rodovias",17.44],["e",18.14],["ferrovias.",18.28]],"q":[7,14,22]},{"id":"r4","p":[["No",0.0],["governo",0.14],["de",0.54],["Juscelino",0.82],["Kubitschek,",1.42],["o",2.44],["JK,",2.52],["de",3.24],["1956",3.32],["a",4.68],["1961,",5.22],["o",7.26],["país",7.34],["incentivou",7.6],["as",8.32],["fábricas",8.5],["de",9.08],["automóveis",9.2],["e",9.86],["caminhões",9.98],["e",10.56],["construiu",10.88],["Brasília.",11.46],["As",12.52],["rodovias",12.66],["ligavam",13.26],["a",13.92],["nova",14.1],["capital",14.32],["às",14.82],["outras",15.12],["regiões.",15.4],["Ganhou",16.46],["força",16.74],["o",17.08],["paradigma",17.32],["do",17.9],["automóvel:",18.06],["cidades",19.08],["e",19.56],["estradas",19.76],["planejadas",20.22],["pensando",20.92],["principalmente",21.4],["nos",22.28],["carros.",22.72]],"q":[11,23,32,38]},{"id":"r5","p":[["Em",0.0],["1985",0.16],["foi",2.04],["inaugurada",2.04],["a",2.92],["Estrada",3.16],["de",3.66],["Ferro",3.88],["Carajás,",4.32],["que",5.44],["liga",5.66],["a",6.08],["região",6.22],["de",6.62],["Carajás,",6.9],["no",7.56],["Pará,",7.78],["ao",8.56],["Maranhão.",8.8],["Ela",10.2],["transporta",10.42],["minério",11.06],["de",11.56],["ferro",11.72],["e",12.3],["outras",12.5],["cargas,",12.8],["e",13.46],["também",14.02],["passageiros.",14.36]],"q":[9,19]},{"id":"f6","p":[["Com",0.0],["o",0.22],["tempo,",0.36],["as",0.92],["locomotivas",1.06],["a",1.9],["vapor",2.1],["deram",2.48],["lugar",3.22],["a",3.5],["trens",3.74],["movidos",4.24],["principalmente",4.7],["a",5.4],["diesel",5.94],["ou",6.42],["eletricidade.",7.04],["Hoje,",8.74],["os",9.2],["caminhões",9.36],["levam",9.88],["mercadorias",10.28],["por",11.0],["muitas",11.28],["estradas,",11.64],["e",12.2],["os",12.82],["trens",12.98],["levam",13.46],["grandes",13.74],["cargas",14.1],["pelos",14.7],["trilhos.",15.02],["Às",16.28],["vezes",16.52],["os",16.9],["dois",17.1],["trabalham",17.34],["juntos:",17.98],["o",19.14],["trem",19.28],["leva",19.5],["muita",19.9],["carga",20.3],["até",20.82],["um",21.2],["lugar,",21.36],["e",21.72],["os",22.32],["caminhões",22.48],["fazem",23.02],["as",23.42],["entregas",23.62],["nos",24.24],["supermercados",24.42],["e",25.44],["nas",25.64],["lojas.",25.82]],"q":[17,25,33,39,47]}];
+const PAUSA = 1.6;
+const CAP = [
+  { id:'f0', dur:28.51, est:'antes' },
+  { id:'r1', dur:18.95, est:'1854' },
+  { id:'f2', dur:20.62, est:'1900' },
+  { id:'r3', dur:19.50, est:'1928' },
+  { id:'r4', dur:23.68, est:'1960' },
+  { id:'r5', dur:15.70, est:'1985' },
+  { id:'f6', dur:26.80, est:'hoje' },
+];
+{ let a = 0;
+  CAP.forEach((c, i) => {
+    c.ini = a; c.fim = a + c.dur; a = c.fim + PAUSA;
+    const L = LEG[i], qs = [0, ...L.q, L.p.length];
+    c.blocos = [];
+    for (let b = 0; b < qs.length - 1; b++) {
+      const ws = L.p.slice(qs[b], qs[b + 1]).map(([txt, t]) => ({ txt, t }));
+      c.blocos.push({ t: ws[0].t, ws });
+    }
+  });
+}
+const L = (k, t) => CAP[k].ini + t;
+const S_FIM = CAP[6].fim + 3.4;
+const CARIMBOS = [
+  [L(0, 11.3), 'Antigamente'], [L(1, 0), '1854'], [L(2, 0), 'Séc. XIX e XX'], [L(3, 0), '1928'], [L(3, 8.85), '1934'],
+  [L(4, 0), '1956–1961'], [L(5, 0), '1985'], [L(6, 0), 'Com o tempo'], [L(6, 8.7), 'Hoje'],
+];
+function capDe(S) { for (let i = 0; i < CAP.length; i++) if (S >= CAP[i].ini && S < CAP[i].fim) return i; return -1; }
+function capOuAnterior(S) { let k = 0; for (let i = 0; i < CAP.length; i++) if (S >= CAP[i].ini) k = i; return k; }
+
+/* ---------- elementos ---------- */
+const $ = (id) => document.getElementById(id);
+const voz = $('voz'), legenda = $('legenda'), carimbo = $('carimbo'), painel = $('painel'), aviso = $('aviso');
+document.querySelector('.bilhete').appendChild($('fim'));
+document.querySelector('.bilhete').appendChild($('embarque'));
+const capa = $('capa'), fim = $('fim'), pausaBt = $('pausa'), estacoes = $('estacoes'), marca = $('marca');
+
+CAP.forEach((c, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<button type="button" aria-label="Ir para ${c.est === 'antes' ? 'o começo' : c.est}"><span class="pt"></span><span class="nome">${c.est}</span></button>`;
+  li.querySelector('button').addEventListener('click', () => irPara(i));
+  estacoes.appendChild(li);
+});
+
+/* ---------- relógio ---------- */
+const est = { S: T_FIXO ?? 0, rodando: false, usarAudio: !SEM_AUDIO, capAudio: -1, vivo: false, esperando: false, tEspera: 0, acabou: false };
+const srcDe = (k) => `narracao/_passos/hi-transportes/${CAP[k].id}.mp3`;
+function tocar(k, off) {
+  est.capAudio = k; est.vivo = false; est.esperando = true; est.tEspera = 0;
+  voz.src = srcDe(k);
+  if (off > 0.05) voz.addEventListener('loadedmetadata', () => { try { voz.currentTime = off; } catch (e) {} }, { once: true });
+  const p = voz.play();
+  if (p && p.catch) p.catch((err) => { if (err && err.name === 'AbortError') return; semSom(); });
+  if (k + 1 < CAP.length && location.protocol.startsWith('http')) fetch(srcDe(k + 1)).catch(() => {});
+}
+voz.addEventListener('playing', () => { est.vivo = true; est.esperando = false; });
+voz.addEventListener('waiting', () => { if (est.capAudio >= 0) est.esperando = true; });
+voz.addEventListener('ended', () => { est.vivo = false; est.esperando = false; });
+voz.addEventListener('error', () => { if (est.usarAudio && est.capAudio >= 0) semSom(); });
+function semSom() {
+  if (!est.usarAudio) return;
+  est.usarAudio = false; est.esperando = false; est.vivo = false;
+  try { voz.pause(); } catch (e) {}
+  avisar('Sem som por aqui: a história segue com as legendas.');
+}
+let avisoT = 0;
+function avisar(txt) { aviso.textContent = txt; aviso.hidden = false; clearTimeout(avisoT); avisoT = setTimeout(() => aviso.hidden = true, 5000); }
+
+function passo(dt, dtReal) {
+  if (!est.rodando || T_FIXO !== null) return;
+  const k = capDe(est.S);
+  if (est.usarAudio) {
+    if (k >= 0 && est.capAudio !== k && est.S < CAP[k].fim - 0.25) tocar(k, est.S - CAP[k].ini);
+    if (est.capAudio >= 0 && est.esperando) { est.tEspera += dt; if (est.tEspera > 7) semSom(); return; }
+    if (est.capAudio >= 0 && est.vivo && !voz.paused && !voz.ended) {
+      const alvo = CAP[est.capAudio].ini + voz.currentTime;
+      est.S += dtReal;
+      const e = alvo - est.S;
+      if (Math.abs(e) > 0.15) est.S = alvo; else est.S += e * Math.min(1, dtReal * 6);
+      return;
+    }
+  }
+  est.S += dt * XVEL;
+  if (est.S >= S_FIM) terminar();
+}
+function comecar() {
+  document.body.classList.remove('na-capa');
+  capa.hidden = true; fim.hidden = true; pausaBt.hidden = false;
+  est.S = 0; est.acabou = false; est.rodando = true; est.capAudio = -1;
+  if (est.usarAudio) tocar(0, 0);  // dentro do toque: destrava o áudio no iOS
+  pintarPausa();
+}
+function terminar() {
+  est.rodando = false; est.acabou = true; est.S = Math.min(est.S, S_FIM);
+  fim.hidden = false; pausaBt.hidden = true; pintarPausa();
+}
+function alternarPausa() {
+  if (est.acabou || !capa.hidden) return;
+  est.rodando = !est.rodando;
+  if (est.usarAudio && est.capAudio >= 0 && !voz.ended) {
+    if (est.rodando) { const p = voz.play(); if (p && p.catch) p.catch(() => {}); } else voz.pause();
+  }
+  pintarPausa();
+}
+function irPara(k) {
+  if (!capa.hidden) { document.body.classList.remove('na-capa'); capa.hidden = true; pausaBt.hidden = false; }
+  fim.hidden = true; est.acabou = false;
+  try { voz.pause(); } catch (e) {}
+  est.capAudio = -1; est.vivo = false; est.esperando = false;
+  est.S = CAP[k].ini; est.rodando = true;
+  if (est.usarAudio) tocar(k, 0);
+  pintarPausa();
+}
+function pintarPausa() {
+  const parado = !est.rodando;
+  $('ic-pausa').style.display = parado ? 'none' : '';
+  $('ic-tocar').style.display = parado ? '' : 'none';
+  pausaBt.setAttribute('aria-label', parado ? 'Continuar' : 'Pausar');
+}
+$('comecar').addEventListener('click', comecar);
+$('denovo').addEventListener('click', comecar);
+pausaBt.addEventListener('click', alternarPausa);
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && capa.hidden) { e.preventDefault(); alternarPausa(); }
+  if (e.code === 'ArrowRight' && capa.hidden) irPara(Math.min(6, capOuAnterior(est.S) + 1));
+  if (e.code === 'ArrowLeft' && capa.hidden) irPara(Math.max(0, capOuAnterior(est.S) - (est.S - CAP[capOuAnterior(est.S)].ini < 2 ? 1 : 0)));
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && est.rodando) alternarPausa(); });
+
+/* ---------- interface que segue S ---------- */
+let ui = { bloco: '', palavra: -2, carimbo: null, est: -1, estPos: -1 };
+function carimboEm(S) { let t = ''; for (const [s, txt] of CARIMBOS) if (S >= s) t = txt; if (S < CARIMBOS[0][0] && S >= 0) t = ''; return t; }
+function atualizarUI() {
+  const S = est.S;
+  // legenda
+  const k = capOuAnterior(S), c = CAP[k];
+  const tl = Math.min(S - c.ini, c.dur + 5);
+  let bi = 0; for (let i = 0; i < c.blocos.length; i++) if (tl >= c.blocos[i].t - 0.05) bi = i;
+  const chave = k + ':' + bi;
+  const bloco = c.blocos[bi];
+  if (chave !== ui.bloco) {
+    ui.bloco = chave; ui.palavra = -2;
+    legenda.innerHTML = bloco.ws.map((w, i) => `<span class="w" data-i="${i}">${w.txt}</span>`).join(' ');
+    ajustarLegenda();
+  }
+  let wi = -1;
+  if (S < c.fim + 0.15) for (let i = 0; i < bloco.ws.length; i++) if (tl >= bloco.ws[i].t - 0.04) wi = i;
+  const fala = S < c.fim + 0.15;
+  const marcador = fala ? wi : 999;
+  if (marcador !== ui.palavra) {
+    ui.palavra = marcador;
+    legenda.querySelectorAll('.w').forEach((el, i) => {
+      el.classList.toggle('agora', i === marcador);
+      el.classList.toggle('vem', i > marcador);
+    });
+  }
+  // carimbo
+  const ct = carimboEm(S);
+  if (ct !== ui.carimbo) {
+    ui.carimbo = ct;
+    carimbo.classList.remove('on');
+    if (ct) { carimbo.textContent = ct; ajustarCarimbo(); void carimbo.offsetWidth; carimbo.classList.add('on'); }
+  }
+  // estações
+  let pos = k;
+  if (S >= c.fim && k < 6) pos = k + Math.min(1, (S - c.fim) / PAUSA);
+  if (Math.abs(pos - ui.estPos) > 0.001) {
+    ui.estPos = pos;
+    marca.style.left = (pos / 6 * 100) + '%';
+  }
+  const atual = Math.round(pos);
+  if (atual !== ui.est) {
+    ui.est = atual;
+    [...estacoes.children].forEach((li, i) => { li.classList.toggle('feito', i < atual); li.classList.toggle('agora', i === atual); });
+  }
+}
+function ajustarCarimbo() {
+  carimbo.style.fontSize = '';
+  const max = innerWidth < innerHeight ? innerWidth * 0.8 : Math.min(innerWidth * 0.34, 440), w = carimbo.offsetWidth;
+  if (w > max) carimbo.style.fontSize = (parseFloat(getComputedStyle(carimbo).fontSize) * max / w) + 'px';
+}
+function ajustarLegenda() {
+  let tam = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--leg-base')) || 18;
+  legenda.style.fontSize = tam + 'px';
+  const caixa = legenda.parentElement;
+  let n = 0;
+  while (legenda.scrollHeight > caixa.clientHeight - 20 && tam > 13 && n++ < 10) { tam -= 1; legenda.style.fontSize = tam + 'px'; }
+}
+function medirLayout() {
+  const W = innerWidth, H = innerHeight, retrato = W / H < 1;
+  const base = retrato ? (W < 370 ? 17 : 18) : (H <= 520 ? 16 : H < 560 ? 17 : 20);
+  document.documentElement.style.setProperty('--leg-base', base);
+  const baixo = !retrato && H <= 520;
+  document.documentElement.style.setProperty('--bilhete-alt', (retrato ? Math.round(base * 1.36 * 4 + 26) : baixo ? Math.round(base * 1.36 * 2 + 16) : Math.round(base * 1.36 * 3 + 26)) + 'px');
+  ui.bloco = '';
+}
+
+/* ---------- laço ---------- */
+let cena = null, tAnt = performance.now();
+function laco(t) {
+  const bruto = Math.max(0, (t - tAnt) / 1000), dt = Math.min(0.25, bruto); tAnt = t;
+  passo(dt, Math.min(0.5, bruto));
+  atualizarUI();
+  if (cena) cena.desenhar(est.S, dt, est.rodando);
+  requestAnimationFrame(laco);
+}
+addEventListener('resize', () => { medirLayout(); if (cena) cena.enquadrar(); ajustarCarimbo(); });
+medirLayout();
+
+window.__demo = {
+  get S() { return est.S; }, get cap() { return capDe(est.S); }, get audio() { return est.usarAudio; },
+  get capAudio() { return est.capAudio; }, get rodando() { return est.rodando; }, irPara, CAP, S_FIM, pronto: false, info: () => cena && cena.info(),
+};
+
+if (T_FIXO !== null) { document.body.classList.remove('na-capa'); capa.hidden = true; pausaBt.hidden = false; est.rodando = false; if (est.S >= S_FIM) fim.hidden = false; }
+
+/* ---------- WebGL? ---------- */
+const temWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+(async () => {
+  if (temWebGL) {
+    try {
+      const THREE = await import('./lib/three.module.min.js');
+      await Promise.race([Promise.all([document.fonts.load('800 64px Grandstander'), document.fonts.load('600 64px Grandstander')]), new Promise(r => setTimeout(r, 2500))]);
+      cena = montarCena(THREE, $('palco'));
+      cena.enquadrar();
+    } catch (e) {
+      console.error(e);
+      cena = null; $('semgl').hidden = false; $('palco').style.display = 'none';
+    }
+  } else { $('semgl').hidden = false; $('palco').style.display = 'none'; }
+  requestAnimationFrame((t) => { tAnt = t; laco(t); });
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.__demo.pronto = true; }));
+})();
+
+/* =====================================================================
+   CENA DE PAPEL
+   ===================================================================== */
+function montarCena(THREE, canvas) {
+  const R = 11;                      // raio do globo
+  const Z = { fundo: -2.0, meio: -0.75, pista: 1.0, lado: 2.35, frente: 3.15, placa: 3.75, rio: 4.3, beira: 5.6 };
+  const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const volta = (t) => { if (REDUZ) return t * t * (3 - 2 * t); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  function rng(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  const rnd = rng(20261129);
+  const esc = (a) => a[Math.floor(rnd() * a.length) % a.length];
+
+  const C = {
+    kraft: '#C49A62', kraft2: '#A87E48', madeira: '#7A5532', madeira2: '#5E3F24', mata: '#2F7D4F', mata2: '#3F8F5A', folha: '#5BA35E',
+    rio: '#3C7FB8', rio2: '#8FC0E3', terra: '#B4442F', terra2: '#8E3B2C', ipe: '#F2B630', ipe2: '#D99A1E', tinta: '#1F2340', tinta2: '#3A3F62',
+    papel: '#FFFCF4', pele: '#E9B78C', pele2: '#CF9A70', cinza: '#9A9A95', cinza2: '#6E6F73', ferro: '#4A4E58', branco: '#F7F4EC', vidro: '#BFE0EE',
+    cafe: '#5B3A29', verdeV: '#2F5D50',
+  };
+
+  /* ---------- renderizador ---------- */
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 220);
+
+  const hemi = new THREE.HemisphereLight(0xfff4e0, 0x8a7656, 1.25); scene.add(hemi);
+  const sol = new THREE.DirectionalLight(0xfff1dc, 2.35);
+  sol.position.set(-7, 13, 15); sol.target.position.set(0, 0, 0);
+  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  Object.assign(sol.shadow.camera, { left: -17, right: 17, top: 10, bottom: -10, near: 1, far: 60 });
+  sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.025; sol.shadow.radius = 3;
+  scene.add(sol, sol.target);
+
+  /* ---------- textura de papel (ruído em canvas: map + bumpMap) ---------- */
+  const papelTex = (() => {
+    const N = 256, c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d'), r = rng(7);
+    const img = g.createImageData(N, N);
+    for (let i = 0; i < N * N; i++) { const v = 232 + r() * 23; img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v; img.data[i * 4 + 3] = 255; }
+    g.putImageData(img, 0, 0);
+    for (let i = 0; i < 70; i++) { g.fillStyle = r() < 0.5 ? 'rgba(120,100,70,0.035)' : 'rgba(255,255,255,0.06)'; g.beginPath(); g.arc(r() * N, r() * N, 8 + r() * 30, 0, 7); g.fill(); }
+    g.lineCap = 'round';
+    for (let i = 0; i < 260; i++) {
+      g.strokeStyle = r() < 0.5 ? 'rgba(90,70,40,0.10)' : 'rgba(255,255,255,0.22)'; g.lineWidth = 0.6 + r() * 0.8;
+      const x = r() * N, y = r() * N, a = r() * 6.28, l = 4 + r() * 14;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 0.6) * l * 0.5, y + Math.sin(a + 0.6) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.55, 0.55);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  })();
+  const matPapel = new THREE.MeshStandardMaterial({ vertexColors: true, map: papelTex, bumpMap: papelTex, bumpScale: 1.2, roughness: 0.93, metalness: 0 });
+  const matNuvem = new THREE.MeshStandardMaterial({ vertexColors: true, map: papelTex, roughness: 1, metalness: 0, emissive: 0xffffff, emissiveIntensity: 0.42 });
+  const matGlobo = new THREE.MeshStandardMaterial({ vertexColors: true, map: papelTex, bumpMap: papelTex, bumpScale: 1.6, roughness: 0.95, metalness: 0, flatShading: true });
+
+  /* ---------- polígonos ---------- */
+  function rr(x, y, w, h, r = 0, n = 4) {
+    r = Math.min(r, w / 2, h / 2);
+    if (r <= 0.0001) return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    const p = [], cs = [[x + w - r, y + r, -Math.PI / 2], [x + w - r, y + h - r, 0], [x + r, y + h - r, Math.PI / 2], [x + r, y + r, Math.PI]];
+    for (const [cx, cy, a0] of cs) for (let i = 0; i <= n; i++) { const a = a0 + i / n * Math.PI / 2; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    return p;
+  }
+  function el(cx, cy, rx, ry, n = 22, a0 = 0, a1 = Math.PI * 2) {
+    const p = [], cheio = Math.abs(a1 - a0) >= Math.PI * 2 - 1e-6, m = cheio ? n : n + 1;
+    for (let i = 0; i < m; i++) { const a = a0 + (a1 - a0) * i / n; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
+    return p;
+  }
+  const area = (p) => { let a = 0; for (let i = 0; i < p.length; i++) { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length]; a += x1 * y2 - x2 * y1; } return a / 2; };
+  const ccw = (p) => area(p) < 0 ? p.slice().reverse() : p;
+  function limpa(p) { const o = []; for (const v of p) { const u = o[o.length - 1]; if (!u || Math.hypot(u[0] - v[0], u[1] - v[1]) > 1e-5) o.push(v); } if (o.length > 2 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) < 1e-5) o.pop(); return o; }
+  function offset(p, d) {
+    p = ccw(limpa(p)); const n = p.length, o = [];
+    for (let i = 0; i < n; i++) {
+      const a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n];
+      let e1x = b[0] - a[0], e1y = b[1] - a[1]; const l1 = Math.hypot(e1x, e1y) || 1; e1x /= l1; e1y /= l1;
+      let e2x = c[0] - b[0], e2y = c[1] - b[1]; const l2 = Math.hypot(e2x, e2y) || 1; e2x /= l2; e2y /= l2;
+      const n1x = e1y, n1y = -e1x, n2x = e2y, n2y = -e2x;
+      let mx = n1x + n2x, my = n1y + n2y; const ml = Math.hypot(mx, my);
+      if (ml < 1e-6) { mx = n1x; my = n1y; } else { mx /= ml; my /= ml; }
+      const k = d / Math.max(mx * n1x + my * n1y, 0.45);
+      o.push([b[0] + mx * k, b[1] + my * k]);
+    }
+    return o;
+  }
+
+  /* ---------- Recorte: peças de papel coladas num cartão branco ---------- */
+  const CAM = 0.016, ESP = 0.013;
+  const corCache = new Map();
+  const corL = (hex) => { let c = corCache.get(hex); if (!c) { c = new THREE.Color(hex); corCache.set(hex, c); } return c; };
+  class Rec {
+    constructor() { this.p = []; }
+    add(pts, cor, o = {}) { this.p.push({ pts, cor, z: o.z || 0, furos: o.furos || null, sil: o.sil !== false }); return this; }
+    ret(x, y, w, h, cor, o = {}) { return this.add(rr(x, y, w, h, o.r || 0), cor, o); }
+    circ(cx, cy, r, cor, o = {}) { return this.add(el(cx, cy, r, r, o.n || 22), cor, o); }
+    elip(cx, cy, rx, ry, cor, o = {}) { return this.add(el(cx, cy, rx, ry, o.n || 22), cor, o); }
+    poly(pts, cor, o = {}) { return this.add(pts, cor, o); }
+    anel(cx, cy, r1, r2, cor, o = {}) { return this.add(el(cx, cy, r1, r1, 24), cor, { ...o, furos: [el(cx, cy, r2, r2, 24)] }); }
+    linha(pts, e, cor, o = {}) {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1]; let dx = x2 - x1, dy = y2 - y1; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+        const nx = -dy * e / 2, ny = dx * e / 2;
+        this.add([[x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x2 - nx, y2 - ny], [x2 + nx, y2 + ny]], cor, o);
+        if (o.redondo && i < pts.length - 2) this.circ(x2, y2, e / 2, cor, { ...o, n: 10 });
+      }
+      return this;
+    }
+    montar(o = {}) {
+      const borda = o.borda ?? 0.06, corB = corL(o.corBorda || '#FFFCF4');
+      const lista = [];
+      for (const pc of this.p) {
+        const forma = new THREE.Shape(limpa(pc.pts).map(([x, y]) => new THREE.Vector2(x, y)));
+        if (pc.furos) for (const f of pc.furos) forma.holes.push(new THREE.Path(f.map(([x, y]) => new THREE.Vector2(x, y))));
+        const g = new THREE.ExtrudeGeometry(forma, { depth: ESP, bevelEnabled: false, steps: 1 });
+        g.translate(0, 0, pc.z * CAM);
+        const c = corL(pc.cor);
+        lista.push({ g, cor: c, lado: c.clone().multiplyScalar(0.72) });
+      }
+      if (borda > 0) for (const pc of this.p) {
+        if (!pc.sil) continue;
+        const forma = new THREE.Shape(offset(pc.pts, borda).map(([x, y]) => new THREE.Vector2(x, y)));
+        if (pc.furos) for (const f of pc.furos) forma.holes.push(new THREE.Path(offset(f, -borda * 0.6).map(([x, y]) => new THREE.Vector2(x, y))));
+        const g = new THREE.ExtrudeGeometry(forma, { depth: 0.04, bevelEnabled: false, steps: 1 });
+        g.translate(0, 0, -0.052);
+        lista.push({ g, cor: corB, lado: corB.clone().multiplyScalar(0.8) });
+      }
+      const geo = juntar(lista);
+      const m = new THREE.Mesh(geo, o.mat || matPapel);
+      m.castShadow = o.sombra !== false; m.receiveShadow = true;
+      const grupo = new THREE.Group(); grupo.add(m); return grupo;
+    }
+  }
+  function juntar(lista) {
+    let n = 0; for (const it of lista) n += it.g.attributes.position.count;
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = new Float32Array(n * 3);
+    let o = 0;
+    for (const it of lista) {
+      const g = it.g, cnt = g.attributes.position.count;
+      pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); uv.set(g.attributes.uv.array, o * 2);
+      const grupos = g.groups.length ? g.groups : [{ start: 0, count: cnt, materialIndex: 0 }];
+      for (const gr of grupos) {
+        const cc = gr.materialIndex === 0 ? it.cor : it.lado;
+        for (let i = gr.start; i < Math.min(cnt, gr.start + gr.count); i++) { const j = (o + i) * 3; col[j] = cc.r; col[j + 1] = cc.g; col[j + 2] = cc.b; }
+      }
+      o += cnt; g.dispose();
+    }
+    const G = new THREE.BufferGeometry();
+    G.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    G.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    G.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    G.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    G.computeBoundingSphere();
+    return G;
+  }
+  const cache = new Map();
+  function deCache(chave, fn) { let g = cache.get(chave); if (!g) { g = fn(); cache.set(chave, g); } return g.clone(); }
+
+  /* ---------- texto em papel ---------- */
+  function rotulo(txt, alt, o = {}) {
+    const tam = 96, peso = o.peso || 800, fam = `${peso} ${tam}px Grandstander, 'Trebuchet MS', system-ui, sans-serif`;
+    const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = fam;
+    const linhas = String(txt).split('\n');
+    const w = Math.ceil(Math.max(...linhas.map((l) => g.measureText(l).width))) + 24, lh = tam * 1.12, h = Math.ceil(lh * linhas.length) + 16;
+    c.width = w; c.height = h; g.font = fam; g.fillStyle = o.cor || C.tinta; g.textAlign = 'center'; g.textBaseline = 'middle';
+    linhas.forEach((l, i) => g.fillText(l, w / 2, 8 + lh * (i + 0.53)));
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const esc = alt / tam;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w * esc, h * esc), new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.3, roughness: 1, metalness: 0 }));
+    m.receiveShadow = true;
+    m.userData.larg = (w - 24) * esc; m.userData.alt = h * esc;
+    return m;
+  }
+  const zTopo = (camadas) => camadas * CAM + ESP + 0.003;
+  function placa(txt, o = {}) {
+    const letra = o.letra || 0.34, t = rotulo(txt, letra, { cor: o.tinta || C.tinta });
+    const nl = String(txt).split('\n').length;
+    const ic = o.icone ? (o.icLarg || 0.7) : 0;
+    const W = t.userData.larg + 0.55 + ic, H = letra * 1.12 * nl + 0.3, poste = o.poste ?? 0.22;
+    const r = new Rec();
+    r.ret(-W / 2 + 0.28, -0.4, 0.13, poste + 0.5, C.madeira); r.ret(W / 2 - 0.41, -0.4, 0.13, poste + 0.5, C.madeira);
+    r.ret(-W / 2, poste, W, H, o.borda || C.tinta, { r: 0.1, z: 1 });
+    r.ret(-W / 2 + 0.07, poste + 0.07, W - 0.14, H - 0.14, o.fundo || C.papel, { r: 0.07, z: 2 });
+    if (o.icone) o.icone(r, -W / 2 + 0.3 + ic / 2, poste + H / 2);
+    const g = r.montar({ borda: 0.06 });
+    t.position.set(ic / 2, poste + H / 2 - 0.02, zTopo(3)); g.add(t);
+    return g;
+  }
+
+  /* ---------- velocidade da superfície e ângulo do globo ---------- */
+  const V = [
+    [0, 0], [1.4, 0.5], [4.6, 0.75], [6.2, 1.25], [10.4, 1.3], [12.2, 1.0], [17.5, 1.1], [20.3, 0.9], [27.6, 1.0],
+    [L(0, 29.0) , 0.5], [L(1, 0.0), 0.7], [L(1, 2.4), 2.0], [L(1, 7.0), 1.0], [L(1, 10.6), 1.0], [L(1, 12.4), 2.1], [L(1, 18.9), 2.2],
+    [L(1, 19.6), 1.4], [L(2, 0.0), 1.5], [L(2, 1.4), 2.2], [L(2, 12.6), 2.0], [L(2, 14.2), 1.0], [L(2, 16.2), 1.2], [L(2, 18.0), 0.8], [L(2, 19.5), 0],
+    [L(3, 0.4), 0], [L(3, 1.8), 1.3], [L(3, 3.2), 1.8], [L(3, 8.6), 1.8], [L(3, 12.4), 1.3], [L(3, 14.2), 0.32], [L(3, 18.6), 0.32], [L(3, 19.6), 1.5],
+    [L(4, 0.0), 1.9], [L(4, 2.2), 2.4], [L(4, 8.0), 1.8], [L(4, 10.6), 1.4], [L(4, 12.2), 1.3], [L(4, 13.6), 2.1], [L(4, 15.6), 1.3], [L(4, 17.2), 0.12],
+    [L(4, 22.2), 0.12], [L(4, 23.6), 0.8], [L(5, 0.0), 1.6], [L(5, 1.6), 2.4], [L(5, 4.2), 1.6], [L(5, 5.8), 1.8], [L(5, 8.4), 2.3], [L(5, 15.6), 2.2],
+    [L(6, 0.0), 1.5], [L(6, 1.2), 1.8], [L(6, 8.2), 1.4], [L(6, 10.2), 1.9], [L(6, 21.6), 1.8], [L(6, 24.2), 1.0], [L(6, 25.9), 0],
+  ].sort((a, b) => a[0] - b[0]);
+  function velK(S) {
+    if (S <= V[0][0]) return V[0][1];
+    for (let i = 1; i < V.length; i++) if (S <= V[i][0]) { const [s0, v0] = V[i - 1], [s1, v1] = V[i]; return lerp(v0, v1, sstep(s0, s1, S)); }
+    return V[V.length - 1][1];
+  }
+  const DT = 0.02, S_TAB = S_FIM + 30, NT = Math.ceil(S_TAB / DT) + 2;
+  const phiT = new Float64Array(NT), vT = new Float32Array(NT);
+  { let a = 0; for (let i = 0; i < NT; i++) { const s = i * DT, v = velK(s); vT[i] = v; phiT[i] = a; a += (v + velK(s + DT)) * 0.5 * DT / R; } }
+  const V_NEG = 1.0;
+  function phi(S) { if (S <= 0) return S * V_NEG / R; const x = S / DT, i = Math.floor(x); if (i >= NT - 1) return phiT[NT - 1]; return lerp(phiT[i], phiT[i + 1], x - i); }
+  function vAt(S) { if (S <= 0) return 0; const i = Math.floor(S / DT); return i >= NT - 1 ? 0 : vT[i]; }
+  function phiInv(a) {
+    if (a <= 0) return a * R / V_NEG;
+    if (a >= phiT[NT - 1]) return S_TAB;
+    let lo = 0, hi = NT - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (phiT[m] <= a) lo = m; else hi = m; }
+    const d = phiT[hi] - phiT[lo]; return (lo + (d > 1e-9 ? (a - phiT[lo]) / d : 0)) * DT;
+  }
+  const A = (S, du = 0) => phi(S) + du / R;   // ângulo absoluto de um ponto do chão
+
+  /* ---------- mundo (pivô no topo do globo) ---------- */
+  const mundo = new THREE.Group(); scene.add(mundo);
+  const centro = new THREE.Group(); centro.position.set(0, -R, 0); mundo.add(centro);
+
+  /* ---------- globo facetado ---------- */
+  const BIO = [
+    { S: -99, chao: ['#CFC6B4', '#C4BBA8'], mato: ['#78A85B', '#6A9A50', '#86B266'], fundo: ['#6E9F57', '#7DAA60', '#5F9150'] },
+    { S: L(0, 11.8), chao: ['#C9A46E', '#BE965F'], mato: ['#A3A35A', '#B2A862', '#93974F', '#C49A62'], fundo: ['#8F9A52', '#A09F5B', '#7F8E4C'] },
+    { S: L(0, 28.6), chao: ['#A99B82', '#9C8E76'], mato: ['#4F8F4F', '#5B9A55', '#3F7F48'], fundo: ['#3F7F48', '#2F7D4F', '#4B8A50'] },
+    { S: L(2, 5.0), chao: ['#A2493A', '#93412F'], mato: ['#3F7A3F', '#4A8645', '#A9453A'], fundo: ['#3B743E', '#9E4532', '#46803F'] },
+    { S: L(2, 13.0), chao: ['#B9AE98', '#A89D86'], mato: ['#D9C291', '#CDB27C', '#7FA05E'], fundo: ['#C9B07C', '#89A867'] },
+    { S: L(2, 16.6), chao: ['#B5A27A'], mato: ['#8FA35A', '#A2AD63', '#7C9550'], fundo: ['#88A05A', '#99A85F'] },
+    { S: L(3, 0.6), chao: ['#8F8D84', '#9A978C'], mato: ['#2F6E47', '#3C7F52', '#4A8A5A'], fundo: ['#2F6E47', '#286043', '#8D8A7F'] },
+    { S: L(4, 0.4), chao: ['#A9A08C'], mato: ['#CDA954', '#BE9A4C', '#D6B862', '#B4573A'], fundo: ['#C59F50', '#B98F45', '#A9543A'] },
+    { S: L(4, 15.0), chao: ['#A7A39B', '#B3AFA6'], mato: ['#6E9A57', '#9C9890', '#7FA463'], fundo: ['#8E8A82', '#A29E95', '#6E9A57'] },
+    { S: L(5, 0.4), chao: ['#8E3B2C', '#7F3528'], mato: ['#1F6B45', '#2F7D4F', '#28734A'], fundo: ['#1F6B45', '#18603E', '#2F7D4F'] },
+    { S: L(5, 5.6), chao: ['#8E3B2C'], mato: ['#9C4A32', '#B05A3A', '#2F7D4F'], fundo: ['#8E3B2C', '#A24A33', '#28734A'] },
+    { S: L(5, 9.4), chao: ['#8E3B2C'], mato: ['#2F7D4F', '#3A8752', '#24704A'], fundo: ['#24704A', '#2F7D4F'] },
+    { S: L(6, 0.2), chao: ['#A8A296', '#B4AEA2'], mato: ['#6BA35A', '#5A9150', '#7DB067'], fundo: ['#5A9150', '#6BA35A', '#4E8648'] },
+    { S: L(6, 17.2), chao: ['#AFA99D'], mato: ['#9DA3A6', '#6BA35A', '#B3B7B8'], fundo: ['#8F969A', '#6BA35A'] },
+    { S: L(6, 22.6), chao: ['#CFC6B4', '#C4BBA8'], mato: ['#78A85B', '#6A9A50', '#86B266'], fundo: ['#6E9F57', '#7DAA60'] },
+  ];
+  const bioDe = (S) => { let k = 0; for (let i = 0; i < BIO.length; i++) if (S >= BIO[i].S) k = i; return k; };
+  const NLON = 104;
+  const ZS = [-11, -9.4, -7.6, -6, -4.6, -3.5, -2.6, -1.8, -1.1, -0.45, 0.2, 1.0, 1.8, 2.6, 3.45, 4.35, 5.3, 6.3, 7.4, 8.6, 9.7, 10.5, 11];
+  const globo = (() => {
+    const r = rng(11), nz = ZS.length;
+    const P = []; // grade [i][j] -> [x,y,z]
+    for (let i = 0; i < nz; i++) {
+      const row = [], zz = ZS[i], rr0 = Math.sqrt(Math.max(0, R * R - zz * zz));
+      for (let j = 0; j <= NLON; j++) {
+        const jj = j % NLON; let b = jj / NLON * Math.PI * 2;
+        const pista = zz > -0.6 && zz < 2.2;
+        if (!pista && i > 0 && i < nz - 1) b += (r() - 0.5) * 0.022;
+        const rad = (i === 0 || i === nz - 1) ? 0 : rr0 + (pista ? 0 : (r() - 0.5) * 0.07);
+        row.push([Math.sin(b) * rad, Math.cos(b) * rad, zz, j]);
+      }
+      row[NLON] = [row[0][0], row[0][1], row[0][2], NLON];
+      P.push(row);
+    }
+    const nfaces = (nz - 1) * NLON * 2, pos = new Float32Array(nfaces * 9), uv = new Float32Array(nfaces * 6), col = new Float32Array(nfaces * 9);
+    const faceZ = new Float32Array(nfaces), faceJ = new Uint16Array(nfaces), faceR = new Float32Array(nfaces), faceV = new Float32Array(nfaces);
+    let f = 0;
+    const put = (a, b, c, j, zc) => {
+      [a, b, c].forEach((v, k) => { pos.set([v[0], v[1], v[2]], f * 9 + k * 3); uv[f * 6 + k * 2] = v[3] / NLON * 40 / 0.55; uv[f * 6 + k * 2 + 1] = v[2] * 0.5; });
+      faceZ[f] = zc; faceJ[f] = j; faceR[f] = r(); faceV[f] = r(); f++;
+    };
+    for (let i = 0; i < nz - 1; i++) for (let j = 0; j < NLON; j++) {
+      const a = P[i][j], b = P[i][j + 1], c = P[i + 1][j + 1], d = P[i + 1][j], zc = (ZS[i] + ZS[i + 1]) / 2;
+      put(a, c, b, j, zc); put(a, d, c, j, zc);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, matGlobo); m.receiveShadow = true;
+    centro.add(m);
+    // faces por coluna
+    const porCol = Array.from({ length: NLON }, () => []);
+    for (let k = 0; k < f; k++) porCol[faceJ[k]].push(k);
+    return { m, g, col, faceZ, faceR, faceV, porCol, bioFace: new Int16Array(f).fill(-1) };
+  })();
+  function corFace(k, bi) {
+    const b = BIO[bi], z = globo.faceZ[k], v = globo.faceV[k];
+    const lista = z > 0.2 && z < 1.8 ? b.chao : z >= 1.8 ? b.mato : b.fundo;
+    const c = corL(lista[Math.floor(v * lista.length) % lista.length]);
+    const sh = 0.93 + globo.faceR[k] * 0.12;
+    return [c.r * sh, c.g * sh, c.b * sh];
+  }
+  function pintarGlobo(fi) {
+    let mudou = false; const TW = Math.PI * 2;
+    for (let j = 0; j < NLON; j++) {
+      const beta = (j + 0.5) / NLON * TW;
+      const bu = beta + TW * Math.round((fi - beta) / TW);
+      const Sf = phiInv(bu);
+      for (const k of globo.porCol[j]) {
+        const bi = bioDe(Sf + (globo.faceR[k] - 0.5) * 3.0);
+        if (bi !== globo.bioFace[k]) {
+          globo.bioFace[k] = bi; const c = corFace(k, bi);
+          for (let q = 0; q < 3; q++) globo.col.set(c, k * 9 + q * 3);
+          mudou = true;
+        }
+      }
+    }
+    if (mudou) globo.g.attributes.color.needsUpdate = true;
+  }
+
+  /* ---------- faixas no chão (estrada, trilhos, asfalto, rio) ---------- */
+  const PEDACO = 0.7;
+  const pedacos = new Map(); // idx -> {prims:[]}
+  function prim(a0, a1, z0, z1, h, cor, parede = 0) {
+    if (a1 <= a0) return;
+    let s = a0;
+    while (s < a1 - 1e-6) {
+      const idx = Math.floor(s / PEDACO + 1e-9), fimP = Math.min(a1, (idx + 1) * PEDACO);
+      let p = pedacos.get(idx); if (!p) { p = []; pedacos.set(idx, p); }
+      p.push({ a0: s - idx * PEDACO, a1: fimP - idx * PEDACO, z0, z1, h, cor, parede });
+      s = fimP;
+    }
+  }
+  function faixa(S0, S1, z0, z1, h, cor, o = {}) { prim(A(S0, o.du0 || 0), A(S1, o.du1 || 0), z0, z1, h, cor, o.parede || 0); }
+  function montarPedacos() {
+    for (const [idx, ps] of pedacos) {
+      const pos = [], col = [], uv = [];
+      const quad = (a, b, c, d, cor) => { const cc = corL(cor); for (const v of [a, b, c, a, c, d]) { pos.push(v[0], v[1], v[2]); col.push(cc.r, cc.g, cc.b); uv.push(Math.atan2(v[0], v[1]) * R * 0.55, v[2] * 0.55); } };
+      const pt = (ang, z, h) => { const rr0 = Math.sqrt(R * R - z * z) + h; return [Math.sin(ang) * rr0, Math.cos(ang) * rr0, z]; };
+      for (const p of ps) {
+        const n = Math.max(1, Math.ceil((p.a1 - p.a0) / 0.025));
+        for (let i = 0; i < n; i++) {
+          const a = p.a0 + (p.a1 - p.a0) * i / n, b = p.a0 + (p.a1 - p.a0) * (i + 1) / n;
+          quad(pt(a, p.z1, p.h), pt(b, p.z1, p.h), pt(b, p.z0, p.h), pt(a, p.z0, p.h), p.cor);
+          if (p.parede) { const sc = new THREE.Color(p.cor).multiplyScalar(0.7).getHexString(); quad(pt(a, p.z1, p.h - p.parede), pt(b, p.z1, p.h - p.parede), pt(b, p.z1, p.h), pt(a, p.z1, p.h), '#' + sc); }
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, matPapel); m.receiveShadow = true;
+      const piv = new THREE.Group(); piv.add(m); centro.parent.add(piv); piv.position.set(0, -R, 0);
+      pedacosM.push({ piv, a0: idx * PEDACO });
+    }
+  }
+  const pedacosM = [];
+
+  /* ---------- itens no globo ---------- */
+  const itens = [];
+  function por(Sx, z, obj, o = {}) {
+    const it = { A: o.A ?? A(Sx, o.du || 0), S: Sx, z, obj, vel: o.vel || 0, de: o.de, ate: o.ate, anima: o.anima, esc: o.esc || 1 };
+    const piv = new THREE.Group(); piv.position.set(0, -R, 0);
+    const seg = new THREE.Group(); seg.position.set(0, Math.sqrt(R * R - z * z), z);
+    const dobra = new THREE.Group(); dobra.add(obj); seg.add(dobra); piv.add(seg);
+    if (o.esc) obj.scale.setScalar(o.esc);
+    if (o.flip) obj.scale.x *= -1;
+    it.piv = piv; it.seg = seg; it.dobra = dobra; piv.visible = false; mundo.add(piv);
+    itens.push(it); return it;
+  }
+  const porA = (ang, z, obj, o = {}) => por(phiInv(ang), z, obj, { ...o, A: ang });
+  let borda = 0.6; // ângulo da beira visível (calculado no enquadramento)
+  function popAng(w) {
+    const e = borda;
+    const a = clamp((e + 0.02 - w) / 0.2), b = clamp((w + e + 0.02) / 0.2);
+    return Math.min(a, b);
+  }
+
+  /* ---------- carros que andam com o Cronos (o "veículo" de cada capítulo) ---------- */
+  const carros = [];
+  function carro(de, ate, x, z, obj, o = {}) {
+    const c = { de, ate, w0: x / R, z, obj, anima: o.anima, mov: o.mov || null, solta: o.solta || null, assento: o.assento || null, cham: o.chamine || null, nome: o.nome };
+    const piv = new THREE.Group(); piv.position.set(0, -R, 0);
+    const seg = new THREE.Group(); seg.position.set(0, Math.sqrt(R * R - z * z), z);
+    const dobra = new THREE.Group(); dobra.add(obj); seg.add(dobra); piv.add(seg); mundo.add(piv);
+    c.piv = piv; c.seg = seg; c.dobra = dobra; piv.visible = false;
+    carros.push(c); return c;
+  }
+  function freio(Srel, rampa) {   // a partir de Srel o carro desacelera até ficar preso ao chão
+    const n = Math.ceil((S_TAB - Srel) / DT) + 2, tab = new Float64Array(n);
+    let a = 0; for (let i = 0; i < n; i++) { tab[i] = a; const s = Srel + i * DT; a += vAt(s) * sstep(0, rampa, s - Srel) * DT / R; }
+    return (S) => { if (S <= Srel) return 0; const x = (S - Srel) / DT, i = Math.floor(x); return i >= n - 1 ? tab[n - 1] : lerp(tab[i], tab[i + 1], x - i); };
+  }
+  function popTempo(S, de, ate, tin = 0.55, tout = 0.45) {
+    if (S < de || S > ate + tout) return 0;
+    const pin = clamp((S - de) / tin), pout = clamp(1 - (S - ate) / tout);
+    return Math.min(volta(pin), sstep(0, 1, pout));
+  }
+
+  /* ======================================================================
+     BIBLIOTECA DE RECORTES
+     ====================================================================== */
+  function roda(r, o = {}) {
+    const k = new Rec(), raios = o.raios ?? 6;
+    k.circ(0, 0, r, o.aro || C.tinta, { n: 26 });
+    k.circ(0, 0, r * 0.8, o.miolo || C.terra, { z: 1, n: 26 });
+    for (let i = 0; i < raios; i++) { const a = i / raios * Math.PI; k.linha([[Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78], [-Math.cos(a) * r * 0.78, -Math.sin(a) * r * 0.78]], r * 0.13, o.raio || C.tinta, { z: 2 }); }
+    k.circ(0, 0, r * 0.22, o.cubo || C.ipe, { z: 3, n: 14 });
+    return k.montar({ borda: 0.035 });
+  }
+  function rodaCarro(r, o = {}) {
+    const k = new Rec();
+    k.circ(0, 0, r, C.tinta, { n: 26 }); k.circ(0, 0, r * 0.55, o.calota || '#C9CED3', { z: 1, n: 20 });
+    if (o.raios) for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI; k.linha([[Math.cos(a) * r * 0.52, Math.sin(a) * r * 0.52], [-Math.cos(a) * r * 0.52, -Math.sin(a) * r * 0.52]], 0.035, C.tinta2, { z: 2 }); }
+    k.circ(0, 0, r * 0.18, C.tinta2, { z: 3, n: 12 });
+    return k.montar({ borda: 0.035 });
+  }
+  function comRodas(grupo, lista, r, fazer) {
+    const rodas = [];
+    for (const [x, y] of lista) { const w = fazer(); w.position.set(x, y ?? r, 0.2); grupo.add(w); rodas.push({ w, r }); }
+    return rodas;
+  }
+  const girarRodas = (rodas, d) => { for (const { w, r } of rodas) w.rotation.z = -d / r; };
+
+  /* ---------- Prof. Cronos ---------- */
+  function fazCronos() {
+    const raiz = new THREE.Group(), corpo = new THREE.Group(); raiz.add(corpo);
+    const perna = (esc) => {
+      const r = new Rec();
+      r.ret(-0.085, -0.82, 0.17, 0.9, esc ? '#1C2046' : '#2A2F55', { r: 0.07 });
+      r.poly([[-0.11, -0.92], [0.2, -0.92], [0.24, -0.86], [0.14, -0.77], [-0.1, -0.77]], esc ? '#45301F' : '#5A3A22', { z: 1 });
+      const p = new THREE.Group(); p.add(r.montar({ borda: 0.04, corBorda: '#2A2F55' })); p.position.set(-0.03, 0.92, 0); return p;
+    };
+    const braco = (esc) => {
+      const r = new Rec();
+      r.ret(-0.085, -0.64, 0.17, 0.72, esc ? '#AEBBC6' : '#CAD5DE', { r: 0.08 });
+      r.circ(0.0, -0.66, 0.085, esc ? C.pele2 : C.pele, { z: 1 });
+      const p = new THREE.Group(); p.add(r.montar({ borda: 0.035, corBorda: '#2A2F55' })); p.position.set(0.0, 1.52, 0); return p;
+    };
+    const bT = braco(true); bT.position.z = -0.3; corpo.add(bT);
+    const pT = perna(true); pT.position.z = -0.17; corpo.add(pT);
+    const pF = perna(false); pF.position.z = -0.04; corpo.add(pF);
+    const t = new Rec();
+    t.poly([[-0.34, 0.58], [0.32, 0.58], [0.28, 1.5], [0.15, 1.65], [-0.17, 1.65], [-0.3, 1.5]], '#DCE5EB');
+    t.poly([[0.12, 1.65], [0.27, 1.52], [0.25, 1.18], [0.1, 1.36]], '#B9C7D2', { z: 1 });
+    t.poly([[0.0, 1.64], [0.17, 1.64], [0.15, 1.48], [0.03, 1.5]], '#FFFFFF', { z: 1 });
+    t.poly([[0.11, 1.56], [0.25, 1.63], [0.25, 1.49]], C.terra, { z: 2 }); t.poly([[0.11, 1.56], [-0.01, 1.63], [-0.01, 1.49]], C.terra, { z: 2 });
+    t.circ(0.11, 1.56, 0.035, C.terra2, { z: 3, n: 10 });
+    t.ret(-0.07, 0.82, 0.26, 0.21, '#B9C7D2', { z: 1, r: 0.03 });
+    t.linha([[0.13, 1.02], [0.2, 1.14], [0.25, 1.3]], 0.02, C.ipe2, { z: 2 });
+    t.circ(0.06, 1.03, 0.08, C.ipe, { z: 2, n: 18 }); t.circ(0.06, 1.03, 0.058, '#FFFBEA', { z: 3, n: 18 });
+    t.ret(0.053, 1.03, 0.014, 0.045, C.tinta, { z: 4 }); t.ret(0.053, 1.023, 0.04, 0.014, C.tinta, { z: 4 });
+    t.circ(0.27, 1.08, 0.026, '#98A8B5', { z: 2, n: 10 }); t.circ(0.29, 0.84, 0.026, '#98A8B5', { z: 2, n: 10 });
+    const tm = t.montar({ borda: 0.04, corBorda: '#2A2F55' }); tm.position.z = 0.1; corpo.add(tm);
+    const c = new Rec();
+    c.circ(-0.07, 1.98, 0.17, '#C8C6BE');
+    c.circ(0.05, 1.92, 0.27, C.pele, { z: 1, n: 28 });
+    c.elip(0.31, 1.88, 0.075, 0.064, C.pele, { z: 2 });
+    c.elip(-0.07, 1.9, 0.055, 0.078, C.pele2, { z: 2 });
+    for (const [x, y, r] of [[-0.2, 1.99, 0.13], [-0.23, 1.83, 0.1], [-0.13, 2.13, 0.1], [-0.01, 2.19, 0.075], [-0.28, 1.93, 0.09], [0.1, 2.17, 0.05]]) c.circ(x, y, r, '#ECEAE3', { z: 3, n: 16 });
+    c.elip(0.22, 1.79, 0.1, 0.045, '#ECEAE3', { z: 3 });
+    c.ret(0.12, 2.04, 0.16, 0.045, '#D8D6CF', { z: 3, r: 0.02 });
+    c.anel(0.19, 1.94, 0.09, 0.064, C.tinta, { z: 4 });
+    c.ret(-0.02, 1.928, 0.125, 0.024, C.tinta, { z: 4 });
+    c.circ(0.205, 1.935, 0.026, C.tinta, { z: 4, n: 10 });
+    c.linha([[0.16, 1.71], [0.24, 1.7]], 0.02, C.pele2, { z: 2 });
+    const cm = c.montar({ borda: 0.04, corBorda: '#2A2F55' }); cm.position.z = 0.14; corpo.add(cm);
+    const bF = braco(false); bF.position.set(0.03, 1.52, 0.32); corpo.add(bF);
+    return { raiz, corpo, pT, pF, bT, bF };
+  }
+
+  /* ---------- balões ---------- */
+  function balaoChocolate() {
+    const r = new Rec();
+    for (const [x, y, rr0] of [[0, 0.62, 0.62], [0.62, 0.7, 0.5], [-0.6, 0.66, 0.48], [0.25, 1.12, 0.48], [-0.32, 1.08, 0.44], [0.0, 0.32, 0.4]]) r.circ(x, y, rr0, '#FFFFFF', { n: 26 });
+    r.circ(-0.55, -0.12, 0.13, '#FFFFFF', { n: 14 }); r.circ(-0.75, -0.38, 0.08, '#FFFFFF', { n: 12 });
+    // chocolate
+    r.poly([[-0.62, 0.42], [0.1, 0.42], [0.1, 1.02], [-0.62, 1.02]], C.terra, { z: 1 });
+    r.poly([[0.1, 0.42], [0.2, 0.5], [0.12, 0.58], [0.22, 0.66], [0.12, 0.74], [0.22, 0.82], [0.12, 0.9], [0.2, 0.98], [0.1, 1.02]], '#F5D77A', { z: 1 });
+    r.ret(0.16, 0.42, 0.52, 0.6, C.cafe, { z: 1, r: 0.04 });
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) r.ret(0.2 + i * 0.25, 0.46 + j * 0.19, 0.2, 0.15, '#7A4E36', { z: 2, r: 0.03 });
+    r.ret(-0.5, 0.62, 0.48, 0.2, C.ipe, { z: 2, r: 0.05 });
+    return r.montar({ borda: 0.05, corBorda: C.tinta });
+  }
+  function balaoFala(txt, cor = '#FFFFFF') {
+    const t = rotulo(txt, 0.4, { cor: C.tinta });
+    const W = t.userData.larg + 0.5, H = 0.72, r = new Rec();
+    r.ret(-W / 2, 0.25, W, H, cor, { r: 0.32 });
+    r.poly([[-0.2, 0.3], [0.15, 0.3], [-0.32, -0.05]], cor);
+    const g = r.montar({ borda: 0.05, corBorda: C.tinta });
+    t.position.set(0, 0.25 + H / 2, zTopo(1)); g.add(t); return g;
+  }
+
+  /* ---------- prédios e cidade ---------- */
+  function supermercado() {
+    const r = new Rec();
+    r.ret(-2.5, -0.4, 5.0, 2.75, '#E7E0CC');
+    r.ret(-2.65, 2.2, 5.3, 0.82, C.terra, { r: 0.08, z: 1 });
+    for (let i = 0; i < 10; i++) { const x = -2.5 + i * 0.5; r.poly([[x, 2.22], [x + 0.5, 2.22], [x + 0.5, 1.92], [x + 0.25, 1.82], [x, 1.92]], i % 2 ? C.papel : C.ipe, { z: 2 }); }
+    for (const x0 of [-2.2, 0.55]) {
+      r.ret(x0, 0.2, 1.65, 1.45, C.vidro, { z: 1 });
+      for (let s = 0; s < 3; s++) {
+        r.ret(x0 + 0.08, 0.32 + s * 0.45, 1.5, 0.05, C.tinta2, { z: 2 });
+        for (let p = 0; p < 6; p++) r.ret(x0 + 0.14 + p * 0.24, 0.37 + s * 0.45, 0.16, 0.2 + ((p * 7 + s * 3) % 3) * 0.04, [C.terra, C.ipe, C.mata, C.rio, C.cafe, '#E07A5F'][(p + s * 2) % 6], { z: 2 });
+      }
+    }
+    r.ret(-0.45, -0.4, 0.9, 1.78, '#7FB6D6', { z: 1 }); r.ret(-0.025, -0.4, 0.05, 1.78, C.tinta2, { z: 2 });
+    const g = r.montar({ borda: 0.07 });
+    const t = rotulo('Supermercado', 0.44, { cor: C.papel }); t.position.set(0, 2.62, zTopo(2)); g.add(t);
+    return g;
+  }
+  function loja() {
+    const r = new Rec();
+    r.ret(-1.4, -0.4, 2.8, 2.5, '#9CC3D9');
+    r.ret(-1.55, 1.95, 3.1, 0.62, C.mata, { r: 0.08, z: 1 });
+    for (let i = 0; i < 6; i++) { const x = -1.4 + i * 0.467; r.poly([[x, 1.96], [x + 0.467, 1.96], [x + 0.467, 1.68], [x, 1.68]], i % 2 ? C.papel : C.terra, { z: 2 }); }
+    r.ret(-1.15, 0.25, 1.2, 1.2, C.vidro, { z: 1 }); r.ret(-1.0, 0.35, 0.3, 0.5, C.ipe, { z: 2, r: 0.05 }); r.ret(-0.6, 0.35, 0.35, 0.7, C.terra, { z: 2, r: 0.05 });
+    r.ret(0.35, -0.4, 0.75, 1.6, C.madeira, { z: 1 }); r.circ(0.95, 0.4, 0.05, C.ipe, { z: 2 });
+    const g = r.montar({ borda: 0.07 });
+    const t = rotulo('Loja', 0.42, { cor: C.papel }); t.position.set(0, 2.26, zTopo(2)); g.add(t);
+    return g;
+  }
+  function casa(cor, telhado, larg = 1.8, alt = 1.3, seed = 1) {
+    const r = new Rec(), rr1 = rng(seed);
+    r.ret(-larg / 2, -0.4, larg, alt + 0.4, cor);
+    r.poly([[-larg / 2 - 0.2, alt], [larg / 2 + 0.2, alt], [0.15 * (rr1() - 0.5), alt + larg * 0.48]], telhado, { z: 1 });
+    r.ret(-larg / 2 + 0.25, alt * 0.35, 0.42, 0.42, C.vidro, { z: 1 }); r.ret(-larg / 2 + 0.25, alt * 0.35 + 0.19, 0.42, 0.04, C.tinta2, { z: 2 });
+    r.ret(larg / 2 - 0.65, -0.4, 0.42, 0.4 + alt * 0.62, C.madeira, { z: 1 });
+    return r.montar({ borda: 0.06 });
+  }
+  function casebre(seed) {
+    const r = new Rec(), rr1 = rng(seed);
+    r.ret(-0.95, -0.4, 1.9, 1.5, '#F1E9D8');
+    r.poly([[-1.15, 1.05], [1.15, 1.05], [0.9, 1.75], [-0.9, 1.75]], C.terra, { z: 1 });
+    for (let i = 0; i < 6; i++) r.ret(-1.05 + i * 0.37, 1.07, 0.03, 0.62, C.terra2, { z: 2 });
+    r.ret(-0.7, 0.25, 0.45, 0.42, '#6E4A2A', { z: 1 }); r.ret(0.2, -0.4, 0.45, 1.15, C.madeira, { z: 1 });
+    if (rr1() < 0.5) r.ret(-0.95, -0.4, 1.9, 0.45, '#D8CDB5', { z: 1 });
+    return r.montar({ borda: 0.06 });
+  }
+  function predio(seed, alt) {
+    const r = new Rec(), rr1 = rng(seed), w = 1.1 + rr1() * 0.9, cor = ['#D9D2C3', '#B9C4CC', '#E3B98E', '#C9B3A0', '#A9B8A0', '#E2D6B8'][Math.floor(rr1() * 6)];
+    r.ret(-w / 2, -0.4, w, alt + 0.4, cor);
+    r.ret(-w / 2 - 0.06, alt - 0.05, w + 0.12, 0.14, C.tinta2, { z: 1 });
+    const nc = Math.max(2, Math.floor(w / 0.38)), nr = Math.floor((alt - 0.4) / 0.48);
+    for (let i = 0; i < nc; i++) for (let j = 0; j < nr; j++) r.ret(-w / 2 + 0.16 + i * ((w - 0.32) / nc), 0.3 + j * 0.48, (w - 0.32) / nc - 0.1, 0.28, rr1() < 0.2 ? C.ipe : C.vidro, { z: 1 });
+    return r.montar({ borda: 0.06 });
+  }
+  function caixas() {
+    const r = new Rec();
+    r.ret(-0.75, -0.3, 0.75, 0.9, C.kraft); r.ret(0.05, -0.3, 0.7, 0.75, C.kraft2, { z: 1 }); r.ret(-0.4, 0.6, 0.72, 0.6, '#D4AE76', { z: 2 });
+    r.ret(-0.42, 0.0, 0.08, 0.6, '#E6D3A6', { z: 1 }); r.ret(0.36, 0.0, 0.08, 0.45, '#E6D3A6', { z: 2 }); r.ret(-0.08, 0.6, 0.08, 0.6, '#E6D3A6', { z: 3 });
+    r.ret(-0.25, 0.78, 0.4, 0.22, C.cafe, { z: 3, r: 0.04 });
+    return r.montar({ borda: 0.05 });
+  }
+  function pessoa(seed) {
+    const r = new Rec(), rr1 = rng(seed);
+    const roupa = [C.rio, C.terra, C.mata, C.ipe, '#7E5A9B', '#E07A5F'][Math.floor(rr1() * 6)], pele = ['#E9B78C', '#C98F64', '#8D5A3B', '#F1C9A5'][Math.floor(rr1() * 4)];
+    const alt = 1.5 + rr1() * 0.35;
+    r.ret(-0.16, -0.3, 0.13, alt * 0.48 + 0.3, C.tinta2, { r: 0.05 }); r.ret(0.03, -0.3, 0.13, alt * 0.48 + 0.3, C.tinta2, { r: 0.05 });
+    r.poly([[-0.25, alt * 0.42], [0.25, alt * 0.42], [0.2, alt * 0.8], [-0.2, alt * 0.8]], roupa, { z: 1 });
+    r.circ(0, alt * 0.8 + 0.2, 0.2, pele, { z: 2 }); r.elip(-0.03, alt * 0.8 + 0.33, 0.21, 0.11, ['#2A1D14', '#4A3222', '#1F2340', '#6E4A2A'][Math.floor(rr1() * 4)], { z: 3 });
+    return r.montar({ borda: 0.05 });
+  }
+
+  /* ---------- natureza ---------- */
+  function arvore(seed, tipo = 'redonda', esc = 1) {
+    const r = new Rec(), rr1 = rng(seed);
+    const verdes = { redonda: ['#4F9150', '#5FA35A', '#3F7F48'], escura: ['#2F6E47', '#245E3D', '#3C7F52'], cerrado: ['#7E9A45', '#93A44E', '#6E8C40'], amazonia: ['#1F6B45', '#2F7D4F', '#18603E'] }[tipo === 'ipe' ? 'redonda' : tipo] || ['#4F9150'];
+    const h = (1.3 + rr1() * 0.9) * esc;
+    if (tipo === 'cerrado') {
+      r.linha([[0, -0.3], [0.05, h * 0.5], [-0.1, h * 0.8]], 0.12, '#6B4A2E');
+      r.linha([[0.05, h * 0.5], [0.35, h * 0.85]], 0.08, '#6B4A2E');
+      for (let i = 0; i < 4; i++) r.elip(-0.4 + i * 0.28, h * (0.85 + (i % 2) * 0.12), 0.32, 0.2, verdes[i % 3], { z: 1 });
+      return r.montar({ borda: 0.05 });
+    }
+    if (tipo === 'amazonia') {
+      const hh = h * 1.6;
+      r.poly([[-0.35, -0.3], [0.35, -0.3], [0.1, 0.3], [0.08, hh], [-0.08, hh], [-0.1, 0.3]], '#6B4A2E');
+      for (let i = 0; i < 5; i++) r.elip((i - 2) * 0.38, hh + 0.05 + (i % 2) * 0.18, 0.52, 0.32, verdes[i % 3], { z: 1 });
+      r.elip(0, hh + 0.42, 0.6, 0.3, verdes[1], { z: 2 });
+      return r.montar({ borda: 0.05 });
+    }
+    r.ret(-0.08, -0.3, 0.16, h * 0.55 + 0.3, '#6B4A2E');
+    const cor = tipo === 'ipe' ? ['#F2B630', '#F5C44E', '#E5A520'] : verdes;
+    const blobs = [[0, h * 0.75, 0.55], [-0.35, h * 0.62, 0.38], [0.36, h * 0.6, 0.4], [0.05, h * 1.02, 0.4]];
+    blobs.forEach(([x, y, s], i) => r.circ(x * esc, y, s * esc * (0.9 + rr1() * 0.2), cor[i % cor.length], { z: 1 + (i === 3 ? 1 : 0), n: 18 }));
+    return r.montar({ borda: 0.05 });
+  }
+  function palmeira(seed, esc = 1) {
+    const r = new Rec(), rr1 = rng(seed), h = (2.2 + rr1() * 0.7) * esc, lean = (rr1() - 0.5) * 0.5;
+    r.linha([[0, -0.3], [lean * 0.4, h * 0.5], [lean, h]], 0.13, '#8A6A45', { redondo: true });
+    for (let i = 0; i < 6; i++) {
+      const a = -0.2 + i / 5 * (Math.PI + 0.4), l = 0.85 * esc;
+      const ex = lean + Math.cos(a) * l, ey = h + Math.sin(a) * l * 0.45 - (Math.abs(Math.cos(a)) * 0.35);
+      r.poly([[lean, h], [lean + (ex - lean) * 0.5 + 0.07, h + (ey - h) * 0.5 + 0.12], [ex, ey], [lean + (ex - lean) * 0.5 - 0.07, h + (ey - h) * 0.5 - 0.02]], i % 2 ? '#3F8F5A' : '#2F7D4F', { z: 1 });
+    }
+    return r.montar({ borda: 0.045 });
+  }
+  function acai(seed) {
+    const r = new Rec(), rr1 = rng(seed), h = 2.6 + rr1() * 0.8;
+    r.linha([[0, -0.3], [0.05, h]], 0.07, '#7A6A55');
+    for (let i = 0; i < 7; i++) { const a = Math.PI * (0.05 + i / 6 * 0.9); r.linha([[0.05, h], [0.05 + Math.cos(a) * 0.5, h + Math.sin(a) * 0.35], [0.05 + Math.cos(a) * 0.85, h + Math.sin(a) * 0.1 - 0.25]], 0.07, i % 2 ? '#2F7D4F' : '#3F8F5A', { z: 1 }); }
+    r.elip(0.12, h - 0.28, 0.1, 0.18, '#4A2B4F', { z: 2 });
+    return r.montar({ borda: 0.04 });
+  }
+  function arbusto(seed, cor) {
+    const r = new Rec(), rr1 = rng(seed), cs = cor || ['#4F9150', '#5FA35A', '#3F7F48'];
+    const n = 3 + Math.floor(rr1() * 2);
+    for (let i = 0; i < n; i++) r.circ((i - (n - 1) / 2) * 0.28, 0.12 + rr1() * 0.18, 0.24 + rr1() * 0.1, cs[i % cs.length], { z: i % 2, n: 14 });
+    r.ret(-0.45, -0.3, 0.9, 0.35, cs[0], { z: 0 });
+    return r.montar({ borda: 0.045 });
+  }
+  function capim(seed, cor = '#7FA457') {
+    const r = new Rec(), rr1 = rng(seed);
+    for (let i = 0; i < 5; i++) { const x = (i - 2) * 0.09, h = 0.25 + rr1() * 0.3; r.poly([[x - 0.05, -0.2], [x + 0.05, -0.2], [x + (rr1() - 0.5) * 0.2, h]], i % 2 ? cor : '#93B865', { z: i % 2 }); }
+    return r.montar({ borda: 0.035 });
+  }
+  function flores(seed) {
+    const r = new Rec(), rr1 = rng(seed);
+    for (let i = 0; i < 3; i++) { const x = (i - 1) * 0.22, h = 0.3 + rr1() * 0.25; r.ret(x - 0.015, -0.2, 0.03, h + 0.2, '#4F9150'); r.circ(x, h, 0.08, [C.ipe, C.terra, '#F4F1EA', '#E07A5F'][Math.floor(rr1() * 4)], { z: 1, n: 10 }); }
+    return r.montar({ borda: 0.035 });
+  }
+  function pedra(seed, cor = '#9A968C') {
+    const r = new Rec(), rr1 = rng(seed), w = 0.3 + rr1() * 0.35;
+    r.poly([[-w, -0.2], [w, -0.2], [w * 0.7, w * 0.5], [0, w * 0.75], [-w * 0.8, w * 0.4]], cor);
+    r.poly([[-w * 0.2, w * 0.6], [w * 0.5, w * 0.45], [w * 0.2, w * 0.2]], '#B8B4AA', { z: 1 });
+    return r.montar({ borda: 0.04 });
+  }
+  function cerca(larg = 2.4) {
+    const r = new Rec(), n = Math.round(larg / 0.6);
+    for (let i = 0; i <= n; i++) r.ret(-larg / 2 + i * (larg / n) - 0.05, -0.3, 0.1, 1.0, C.madeira);
+    r.ret(-larg / 2, 0.35, larg, 0.08, C.madeira2, { z: 1 }); r.ret(-larg / 2, 0.58, larg, 0.08, C.madeira2, { z: 1 });
+    return r.montar({ borda: 0.04 });
+  }
+  function nuvem(seed, esc = 1) {
+    const r = new Rec(), rr1 = rng(seed), n = 4 + Math.floor(rr1() * 2);
+    for (let i = 0; i < n; i++) r.circ((i - (n - 1) / 2) * 0.55 * esc, (Math.sin(i * 1.7) * 0.12 + 0.2 + (i > 0 && i < n - 1 ? 0.22 : 0)) * esc, (0.42 + rr1() * 0.25) * esc, '#FFFFFF', { n: 22 });
+    r.ret(-(n - 1) / 2 * 0.55 * esc, -0.15 * esc, (n - 1) * 0.55 * esc, 0.4 * esc, '#FFFFFF', { r: 0.18 * esc });
+    const g = r.montar({ borda: 0.06, corBorda: '#E4EAF0', sombra: false });
+    g.children[0].material = matNuvem; return g;
+  }
+  function ondas(larg = 6, cor1 = C.rio, cor2 = '#5D9ACB') {
+    const r = new Rec(), pts1 = [[-larg / 2, -0.4]], pts2 = [[-larg / 2, -0.4]];
+    for (let i = 0; i <= 24; i++) { const x = -larg / 2 + larg * i / 24; pts1.push([x, 0.75 + Math.sin(i * 1.3) * 0.12]); pts2.push([x, 0.42 + Math.sin(i * 1.3 + 1.5) * 0.1]); }
+    pts1.push([larg / 2, -0.4]); pts2.push([larg / 2, -0.4]);
+    r.poly(pts1, cor2); r.poly(pts2, cor1, { z: 1 });
+    for (let i = 0; i < 6; i++) r.ret(-larg / 2 + 0.4 + i * larg / 6, 0.25 + (i % 2) * 0.15, 0.45, 0.05, C.rio2, { z: 2, r: 0.025 });
+    return r.montar({ borda: 0.05 });
+  }
+  function montanha(seed, larg, alt, estrada) {
+    const r = new Rec(), rr1 = rng(seed);
+    r.poly([[-larg / 2, -0.4], [-larg * 0.18, alt * 0.85], [0, alt], [larg * 0.22, alt * 0.8], [larg / 2, -0.4]], '#3C7F52');
+    r.poly([[-larg * 0.18, alt * 0.85], [0, alt], [larg * 0.22, alt * 0.8], [larg * 0.08, alt * 0.62], [-larg * 0.05, alt * 0.7]], '#8D8A7F', { z: 1 });
+    r.poly([[-larg / 2, -0.4], [-larg * 0.3, alt * 0.35], [-larg * 0.05, alt * 0.12], [larg * 0.15, alt * 0.3], [larg / 2, -0.4]], '#2F6E47', { z: 1 });
+    if (estrada) {
+      const pts = []; const n = 6;
+      for (let i = 0; i <= n; i++) pts.push([(i % 2 ? 1 : -1) * larg * (0.28 - i * 0.035), -0.1 + i / n * alt * 0.78]);
+      r.linha(pts, 0.11, '#D8D3C6', { z: 2, redondo: true });
+    }
+    for (let i = 0; i < 5; i++) r.circ((rr1() - 0.5) * larg * 0.8, rr1() * alt * 0.4, 0.22, '#245E3D', { z: 2, n: 12 });
+    return r.montar({ borda: 0.07 });
+  }
+
+  /* ---------- animais e carroças ---------- */
+  function fazBurro() {
+    const g = new THREE.Group();
+    const pernas = [];
+    const perna = (x, esc) => { const r = new Rec(); r.ret(-0.06, -0.72, 0.12, 0.75, esc ? '#6E6052' : '#8C7B6B', { r: 0.04 }); r.ret(-0.07, -0.8, 0.14, 0.1, C.tinta2, { z: 1 }); const p = new THREE.Group(); p.add(r.montar({ borda: 0.035 })); p.position.set(x, 0.8, esc ? -0.12 : 0.02); g.add(p); pernas.push(p); };
+    perna(-0.5, true); perna(0.5, true); perna(-0.38, false); perna(0.62, false);
+    const r = new Rec();
+    r.elip(0, 0.98, 0.8, 0.33, '#8C7B6B');
+    r.poly([[0.55, 0.95], [0.72, 1.05], [1.0, 1.55], [0.86, 1.62], [0.5, 1.2]], '#8C7B6B');
+    r.elip(1.05, 1.45, 0.24, 0.17, '#8C7B6B', { z: 1 }); r.elip(1.22, 1.4, 0.1, 0.1, '#BFB3A3', { z: 2 });
+    r.poly([[0.86, 1.6], [0.8, 2.05], [0.95, 1.62]], '#7A6A5B', { z: 1 }); r.poly([[0.95, 1.6], [1.02, 2.02], [1.04, 1.58]], '#8C7B6B', { z: 2 });
+    r.circ(1.05, 1.52, 0.03, C.tinta, { z: 3 });
+    r.poly([[0.7, 1.05], [0.9, 1.6], [0.84, 1.62], [0.62, 1.12]], C.tinta2, { z: 1 });
+    r.linha([[-0.78, 1.05], [-0.95, 0.7]], 0.06, '#6E6052', { z: 0 }); r.circ(-0.95, 0.66, 0.06, C.tinta2);
+    r.elip(0, 0.82, 0.55, 0.12, '#BFB3A3', { z: 1 });
+    // cangalha com bolsas
+    r.ret(-0.45, 1.18, 0.9, 0.16, C.madeira, { z: 2, r: 0.04 });
+    r.ret(-0.5, 0.62, 0.42, 0.56, C.kraft, { z: 3, r: 0.08 }); r.ret(0.08, 0.62, 0.42, 0.56, '#B98B57', { z: 3, r: 0.08 });
+    r.ret(-0.2, 1.33, 0.4, 0.3, '#D4AE76', { z: 3, r: 0.06 });
+    const m = r.montar({ borda: 0.05 }); m.position.z = 0.0; g.add(m);
+    return { g, pernas };
+  }
+  function animarPernas(pernas, d, amp, passo = 1.4) {
+    const f = d / passo * Math.PI * 2;
+    pernas.forEach((p, i) => { p.rotation.z = Math.sin(f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI * 0.5 : 0)) * 0.38 * amp; });
+  }
+  function fazCavaleiro(seed) {
+    const g = new THREE.Group(), pernas = [];
+    const perna = (x, esc) => { const r = new Rec(); r.ret(-0.07, -0.85, 0.14, 0.9, esc ? '#5E3A22' : '#7A4A2B', { r: 0.05 }); r.ret(-0.08, -0.92, 0.16, 0.1, C.tinta, { z: 1 }); const p = new THREE.Group(); p.add(r.montar({ borda: 0.035 })); p.position.set(x, 0.92, esc ? -0.12 : 0.02); g.add(p); pernas.push(p); };
+    perna(-0.55, true); perna(0.55, true); perna(-0.42, false); perna(0.68, false);
+    const r = new Rec();
+    r.elip(0, 1.12, 0.85, 0.36, '#7A4A2B');
+    r.poly([[0.55, 1.1], [0.78, 1.25], [1.05, 1.85], [0.88, 1.95], [0.5, 1.35]], '#7A4A2B');
+    r.elip(1.1, 1.78, 0.28, 0.17, '#7A4A2B', { z: 1 }); r.poly([[0.9, 1.92], [0.86, 2.15], [0.98, 1.95]], '#5E3A22', { z: 1 });
+    r.poly([[0.72, 1.2], [0.95, 1.95], [0.85, 1.98], [0.62, 1.3]], '#2A1D14', { z: 1 });
+    r.linha([[-0.82, 1.2], [-1.05, 0.75]], 0.1, '#2A1D14');
+    r.circ(1.12, 1.84, 0.03, C.tinta, { z: 2 });
+    // cavaleiro
+    r.ret(-0.25, 1.35, 0.4, 0.15, C.terra2, { z: 2 });
+    r.poly([[-0.2, 1.45], [0.2, 1.45], [0.15, 2.15], [-0.2, 2.15]], C.rio, { z: 3 });
+    r.ret(-0.08, 1.0, 0.16, 0.55, C.tinta2, { z: 4, r: 0.05 });
+    r.circ(0.0, 2.38, 0.19, C.pele2, { z: 3 });
+    r.ret(-0.32, 2.48, 0.64, 0.06, C.kraft2, { z: 4 }); r.ret(-0.16, 2.5, 0.32, 0.2, C.kraft2, { z: 4, r: 0.05 });
+    g.add(r.montar({ borda: 0.05 }));
+    return { g, pernas };
+  }
+  function fazCarroDeBoi() {
+    const g = new THREE.Group(), pernas = [];
+    const boi = (x0, zz, esc) => {
+      const bp = [];
+      for (const [x, e2] of [[-0.4, true], [0.4, true], [-0.3, false], [0.5, false]]) { const r = new Rec(); r.ret(-0.08, -0.62, 0.16, 0.66, esc ? '#BDAE90' : '#D9C9A8', { r: 0.05 }); r.ret(-0.09, -0.7, 0.18, 0.1, C.tinta2, { z: 1 }); const p = new THREE.Group(); p.add(r.montar({ borda: 0.035 })); p.position.set(x0 + x, 0.7, zz + (e2 ? -0.1 : 0.02)); g.add(p); bp.push(p); }
+      const r = new Rec();
+      r.elip(0, 0.92, 0.66, 0.34, esc ? '#CDBE9F' : '#E3D5B6');
+      r.elip(0.7, 1.02, 0.24, 0.2, esc ? '#CDBE9F' : '#E3D5B6', { z: 1 }); r.poly([[0.62, 1.2], [0.5, 1.48], [0.7, 1.22]], '#F4EEDC', { z: 2 }); r.poly([[0.76, 1.2], [0.92, 1.46], [0.82, 1.18]], '#F4EEDC', { z: 2 });
+      r.poly([[-0.2, 1.22], [0.1, 1.36], [0.3, 1.2]], esc ? '#BDAE90' : '#D9C9A8', { z: 1 });
+      r.circ(0.78, 1.05, 0.03, C.tinta, { z: 2 });
+      const m = r.montar({ borda: 0.045 }); m.position.set(x0, 0, zz); g.add(m);
+      return bp;
+    };
+    pernas.push(...boi(0.9, -0.18, true), ...boi(1.05, 0.12, false));
+    const r = new Rec();
+    r.ret(-1.55, 0.5, 1.75, 0.5, C.madeira); r.ret(-1.55, 0.95, 1.75, 0.1, C.madeira2, { z: 1 });
+    r.linha([[0.1, 0.7], [1.6, 1.1]], 0.1, C.madeira2, { z: 1 });
+    for (let i = 0; i < 3; i++) r.ret(-1.45 + i * 0.55, 1.0, 0.5, 0.42, i % 2 ? C.kraft : '#B98B57', { z: 2, r: 0.1 });
+    const m = r.montar({ borda: 0.05 }); m.position.z = 0.25; g.add(m);
+    const rodas = comRodas(g, [[-0.7, 0.55]], 0.55, () => roda(0.55, { aro: C.madeira2, miolo: C.madeira, raio: C.madeira2, cubo: C.tinta2, raios: 4 }));
+    rodas[0].w.position.z = 0.4;
+    return { g, pernas, rodas };
+  }
+  function fazCanoa() {
+    const r = new Rec();
+    r.poly([[-1.0, 0.25], [1.0, 0.25], [0.75, -0.05], [-0.75, -0.05]], C.madeira);
+    r.ret(-0.95, 0.2, 1.9, 0.08, C.madeira2, { z: 1 });
+    r.poly([[-0.2, 0.25], [0.2, 0.25], [0.15, 0.8], [-0.15, 0.8]], C.ipe, { z: 1 }); r.circ(0, 0.98, 0.16, C.pele2, { z: 2 });
+    r.linha([[0.45, 1.05], [-0.3, -0.25]], 0.05, C.madeira2, { z: 2 }); r.elip(-0.33, -0.3, 0.07, 0.14, C.madeira2, { z: 2 });
+    return r.montar({ borda: 0.045 });
+  }
+  function fazVeleiro() {
+    const r = new Rec();
+    r.poly([[-1.1, 0.35], [1.25, 0.35], [0.9, -0.1], [-0.9, -0.1]], C.madeira);
+    r.ret(-1.05, 0.3, 2.25, 0.1, C.terra, { z: 1 });
+    r.ret(-0.04, 0.35, 0.08, 2.0, C.madeira2, { z: 1 });
+    r.poly([[0.06, 0.55], [0.06, 2.25], [1.05, 0.55]], C.papel, { z: 2 }); r.poly([[-0.06, 0.6], [-0.06, 2.0], [-0.85, 0.6]], '#F1E6CC', { z: 2 });
+    r.poly([[0, 2.3], [0.38, 2.2], [0, 2.1]], C.terra, { z: 2 });
+    return r.montar({ borda: 0.05 });
+  }
+
+  /* ---------- trens ---------- */
+  function fazLocoVapor(o = {}) {
+    const g = new THREE.Group(), tras = new Rec(), frente = new Rec();
+    const caldeira = o.cor || C.verdeV;
+    tras.ret(-1.45, 0.55, 1.1, 1.75, '#3B2A20');
+    tras.circ(-0.6, 1.0, 0.12, '#F28C28', { z: 1, n: 12 });
+    frente.ret(-1.5, 0.3, 4.1, 0.24, C.tinta);
+    frente.ret(-0.3, 0.55, 2.3, 0.86, caldeira, { r: 0.1, z: 1 });
+    for (const x of [0.25, 0.95, 1.6]) frente.ret(x, 0.55, 0.09, 0.86, C.ipe, { z: 2 });
+    frente.ret(1.9, 0.5, 0.4, 0.98, C.tinta, { r: 0.08, z: 1 });
+    frente.poly([[1.42, 1.38], [1.72, 1.38], [1.98, 2.25], [1.16, 2.25]], C.tinta, { z: 1 });
+    frente.ret(1.1, 2.2, 0.94, 0.13, C.ipe, { z: 2, r: 0.04 });
+    frente.elip(0.75, 1.42, 0.24, 0.22, C.ipe, { z: 0 });
+    frente.ret(2.08, 1.36, 0.28, 0.28, C.ipe2, { z: 2, r: 0.04 }); frente.circ(2.3, 1.5, 0.08, '#FFF6C9', { z: 3, n: 12 });
+    frente.poly([[2.0, 0.06], [2.85, 0.06], [2.3, 0.56], [2.0, 0.56]], C.terra, { z: 1 });
+    for (let i = 0; i < 3; i++) frente.linha([[2.05 + i * 0.22, 0.1], [2.05 + i * 0.12, 0.5]], 0.04, C.terra2, { z: 2 });
+    // cabine com janela
+    const cab = rr(-1.5, 0.5, 1.2, 1.8, 0.04);
+    frente.add(cab, caldeira, { z: 1, furos: [rr(-1.33, 1.26, 0.84, 0.86, 0.08)] });
+    frente.ret(-1.65, 2.26, 1.48, 0.15, C.tinta, { z: 2, r: 0.05 });
+    frente.ret(-1.33, 1.18, 0.84, 0.06, C.ipe, { z: 2 });
+    const mt = tras.montar({ borda: 0.06 }); mt.position.z = -0.34; g.add(mt);
+    const mf = frente.montar({ borda: 0.07 }); mf.position.z = 0.2; g.add(mf);
+    const rodas = comRodas(g, [[-0.55, 0.44], [0.55, 0.44]], 0.44, () => roda(0.44, { miolo: C.terra }));
+    rodas.push(...comRodas(g, [[1.6, 0.27]], 0.27, () => roda(0.27, { miolo: C.terra, raios: 4 })));
+    rodas.forEach(({ w }) => w.position.z = 0.38);
+    const biela = new Rec(); biela.ret(-0.6, -0.04, 1.2, 0.08, '#C9CED3', { r: 0.03 }); biela.circ(-0.6, 0, 0.06, C.ipe); biela.circ(0.6, 0, 0.06, C.ipe);
+    const bm = biela.montar({ borda: 0.025 }); bm.position.set(0, 0.44, 0.48); g.add(bm);
+    return { g, rodas, biela: bm, assento: { x: -0.9, y: -0.16 }, chamine: [1.57, 2.32] };
+  }
+  function fazTender() {
+    const g = new THREE.Group(), r = new Rec();
+    r.ret(-0.95, 0.3, 1.9, 0.2, C.tinta);
+    r.ret(-0.9, 0.48, 1.8, 0.72, C.verdeV, { z: 1, r: 0.06 }); r.ret(-0.9, 1.12, 1.8, 0.08, C.ipe, { z: 2 });
+    for (let i = 0; i < 7; i++) r.circ(-0.75 + i * 0.25, 1.2 + (i % 3) * 0.05, 0.17 + (i % 2) * 0.05, i % 2 ? '#2A2C34' : '#3A3D47', { z: 0, n: 10 });
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-0.5, 0.28], [0.5, 0.28]], 0.28, () => roda(0.28, { raios: 4 }));
+    rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+  function fazVagaoPassageiro(o = {}) {
+    const g = new THREE.Group(), r = new Rec(), cor = o.cor || C.terra, larg = o.larg || 2.9;
+    r.ret(-larg / 2, 0.3, larg, 0.2, C.tinta);
+    r.ret(-larg / 2 + 0.05, 0.48, larg - 0.1, 1.25, cor, { z: 1, r: 0.06 });
+    r.poly([[-larg / 2 - 0.05, 1.7], [larg / 2 + 0.05, 1.7], [larg / 2 - 0.1, 1.95], [-larg / 2 + 0.1, 1.95]], o.teto || C.tinta2, { z: 2 });
+    const nj = Math.round(larg / 0.68), rr1 = rng(o.seed || 3);
+    for (let i = 0; i < nj; i++) {
+      const x = -larg / 2 + 0.25 + i * (larg - 0.5) / nj;
+      r.ret(x, 1.0, (larg - 0.5) / nj - 0.14, 0.5, o.vidro || '#F3E7C4', { z: 2, r: 0.04 });
+      if (rr1() < 0.75) { const pele = ['#E9B78C', '#C98F64', '#8D5A3B'][Math.floor(rr1() * 3)]; r.circ(x + 0.2, 1.22, 0.11, pele, { z: 3, n: 12 }); r.ret(x + 0.08, 1.0, 0.24, 0.12, [C.rio, C.mata, C.ipe][Math.floor(rr1() * 3)], { z: 3, r: 0.04 }); }
+    }
+    if (o.faixa) r.ret(-larg / 2 + 0.05, 0.78, larg - 0.1, 0.1, o.faixa, { z: 2 });
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-larg / 2 + 0.5, 0.28], [larg / 2 - 0.5, 0.28]], 0.28, () => roda(0.28, { raios: 4 }));
+    rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+  function fazVagaoCafe(seed) {
+    const g = new THREE.Group(), r = new Rec(), rr1 = rng(seed);
+    r.ret(-1.3, 0.3, 2.6, 0.2, C.tinta);
+    for (let row = 0; row < 2; row++) for (let i = 0; i < 4; i++) {
+      const x = -1.05 + i * 0.6 + row * 0.25, y = 0.98 + row * 0.38;
+      if (row === 1 && i === 3) continue;
+      r.ret(x - 0.27, y - 0.2, 0.54, 0.44, rr1() < 0.5 ? '#C9A06A' : '#B98F5A', { z: row, r: 0.12 });
+      r.elip(x, y + 0.02, 0.09, 0.06, C.cafe, { z: row + 1, n: 10 }); r.ret(x - 0.006, y - 0.04, 0.012, 0.12, '#C9A06A', { z: row + 2 });
+    }
+    r.ret(-1.25, 0.48, 2.5, 0.62, C.madeira, { z: 3, r: 0.04 });
+    for (let i = 0; i < 5; i++) r.ret(-1.2 + i * 0.6, 0.5, 0.06, 0.58, C.madeira2, { z: 4 });
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-0.8, 0.28], [0.8, 0.28]], 0.28, () => roda(0.28, { raios: 4 }));
+    rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+  function fazLocoDiesel(o = {}) {
+    const g = new THREE.Group(), tras = new Rec(), f = new Rec();
+    const cor = o.cor || C.tinta2, faixa = o.faixa || C.ipe;
+    tras.ret(0.55, 0.6, 1.3, 1.55, '#2B2E3F');
+    f.ret(-1.95, 0.42, 3.95, 0.22, C.tinta);
+    f.ret(-1.85, 0.62, 2.45, 1.08, cor, { z: 1, r: 0.08 });
+    for (let i = 0; i < 6; i++) f.ret(-1.7 + i * 0.38, 0.85, 0.22, 0.62, '#2B2E3F', { z: 2, r: 0.03 });
+    f.add(rr(0.5, 0.62, 1.5, 1.6, 0.12), cor, { z: 1, furos: [rr(0.82, 1.4, 0.95, 0.62, 0.08)] });
+    f.ret(-1.85, 0.62, 3.85, 0.16, faixa, { z: 2 }); f.ret(0.5, 2.15, 1.5, 0.12, faixa, { z: 2, r: 0.04 });
+    f.ret(-1.6, 1.68, 0.5, 0.18, C.tinta, { z: 2, r: 0.04 }); f.circ(1.95, 0.95, 0.09, '#FFF6C9', { z: 2, n: 12 });
+    if (o.pantografo) { f.linha([[-0.9, 2.2], [-0.4, 2.62], [0.1, 2.2]], 0.05, C.tinta, { z: 0 }); f.linha([[-0.9, 2.62], [0.1, 2.62]], 0.05, C.tinta, { z: 0 }); f.ret(-1.3, 1.68, 1.8, 0.1, C.tinta2, { z: 0 }); f.linha([[-0.4, 2.62], [-0.4, 1.75]], 0.04, C.tinta, { z: 0 }); }
+    const mt = tras.montar({ borda: 0.06 }); mt.position.z = -0.34; g.add(mt);
+    const mf = f.montar({ borda: 0.07 }); mf.position.z = 0.2; g.add(mf);
+    const rodas = comRodas(g, [[-1.45, 0.24], [-1.0, 0.24], [0.9, 0.24], [1.35, 0.24]], 0.24, () => rodaCarro(0.24));
+    rodas.forEach(({ w }) => w.position.z = 0.3);
+    return { g, rodas, assento: { x: 1.25, y: -0.22 } };
+  }
+  function fazVagaoMinerio(seed) {
+    const g = new THREE.Group(), r = new Rec(), rr1 = rng(seed);
+    r.ret(-1.25, 0.38, 2.5, 0.18, C.tinta);
+    for (let i = 0; i < 6; i++) r.circ(-0.9 + i * 0.36, 1.32 + rr1() * 0.1, 0.24 + rr1() * 0.08, i % 2 ? '#8E3B2C' : '#A24A33', { z: 0, n: 12 });
+    r.ret(-1.18, 0.55, 2.36, 0.85, '#5A4A44', { z: 1, r: 0.04 });
+    for (let i = 0; i < 4; i++) r.ret(-1.1 + i * 0.73, 0.58, 0.07, 0.8, '#463A35', { z: 2 });
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-0.85, 0.24], [-0.45, 0.24], [0.45, 0.24], [0.85, 0.24]], 0.24, () => rodaCarro(0.24));
+    rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+  function fazVagaoCaixa(cor, seed, conteiner) {
+    const g = new THREE.Group(), r = new Rec();
+    r.ret(-1.25, 0.38, 2.5, 0.18, C.tinta);
+    r.ret(-1.18, 0.55, 2.36, 1.15, cor, { z: 1, r: conteiner ? 0.02 : 0.06 });
+    if (conteiner) { for (let i = 0; i < 9; i++) r.ret(-1.08 + i * 0.26, 0.62, 0.06, 1.0, new THREE.Color(cor).multiplyScalar(0.8).getStyle(), { z: 2 }); }
+    else { r.ret(-0.45, 0.62, 0.9, 1.0, new THREE.Color(cor).multiplyScalar(0.85).getStyle(), { z: 2 }); r.ret(-0.03, 0.62, 0.06, 1.0, C.tinta2, { z: 3 }); }
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-0.85, 0.24], [-0.45, 0.24], [0.45, 0.24], [0.85, 0.24]], 0.24, () => rodaCarro(0.24));
+    rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+
+  /* ---------- carros e caminhões ---------- */
+  function fazCarro1928() {
+    const g = new THREE.Group(), tras = new Rec(), f = new Rec();
+    tras.ret(-1.15, 0.6, 1.4, 1.1, '#2B2E3F');
+    f.ret(-1.3, 0.38, 2.75, 0.48, '#2D3A6B', { r: 0.08 });
+    f.ret(0.35, 0.8, 1.05, 0.48, '#2D3A6B', { z: 1, r: 0.06 });
+    f.ret(1.32, 0.42, 0.14, 0.86, '#C9CED3', { z: 2, r: 0.04 });
+    f.add(rr(-1.3, 0.62, 1.7, 1.25, 0.1), '#2D3A6B', { z: 1, furos: [rr(-1.1, 1.08, 1.3, 0.64, 0.12)] });
+    f.ret(-1.42, 1.78, 1.9, 0.18, C.kraft, { z: 2, r: 0.08 });
+    f.circ(1.42, 1.16, 0.12, '#FFF6C9', { z: 2, n: 12 }); f.anel(1.42, 1.16, 0.14, 0.11, '#C9CED3', { z: 3 });
+    f.poly([[-1.35, 0.42], [-0.6, 0.42], [-0.75, 0.82], [-1.25, 0.82]], C.tinta, { z: 2 }); f.poly([[0.55, 0.42], [1.35, 0.42], [1.25, 0.82], [0.7, 0.82]], C.tinta, { z: 2 });
+    f.ret(-0.6, 0.38, 1.15, 0.08, C.tinta, { z: 2 });
+    const mt = tras.montar({ borda: 0.05 }); mt.position.z = -0.34; g.add(mt);
+    const mf = f.montar({ borda: 0.07 }); mf.position.z = 0.2; g.add(mf);
+    const rodas = comRodas(g, [[-0.95, 0.36], [0.95, 0.36]], 0.36, () => rodaCarro(0.36, { raios: true, calota: '#E8D9B0' }));
+    rodas.forEach(({ w }) => w.position.z = 0.38);
+    return { g, rodas, assento: { x: -0.5, y: -0.52 } };
+  }
+  function fazCarro1960(cor = C.rio, teto = C.papel, seed = 1) {
+    const g = new THREE.Group(), tras = new Rec(), f = new Rec();
+    tras.ret(-0.9, 0.75, 1.6, 0.7, '#2B2E3F');
+    const corpo = [[-1.55, 0.3], [1.6, 0.3], [1.62, 0.72], [1.2, 0.9], [0.7, 0.95], [0.4, 1.5], [-0.95, 1.5], [-1.3, 0.98], [-1.6, 0.85]];
+    f.add(corpo, cor, { furos: [[[-0.98, 0.9], [0.34, 0.9], [0.16, 1.42], [-0.84, 1.42]]] });
+    f.poly([[0.4, 1.5], [-0.95, 1.5], [-0.9, 1.56], [0.35, 1.56]], teto, { z: 1 });
+    f.ret(-1.6, 0.3, 3.25, 0.14, '#C9CED3', { z: 1, r: 0.06 });
+    f.ret(-1.4, 0.7, 2.9, 0.06, teto, { z: 1 });
+    f.circ(1.5, 0.75, 0.09, '#FFF6C9', { z: 2, n: 12 }); f.ret(-1.6, 0.62, 0.12, 0.14, C.terra, { z: 2 });
+    const mt = tras.montar({ borda: 0.05 }); mt.position.z = -0.34; g.add(mt);
+    const mf = f.montar({ borda: 0.07 }); mf.position.z = 0.2; g.add(mf);
+    const rodas = comRodas(g, [[-0.95, 0.3], [0.95, 0.3]], 0.3, () => rodaCarro(0.3));
+    rodas.forEach(({ w }) => w.position.z = 0.38);
+    return { g, rodas, assento: { x: -0.36, y: -0.72 } };
+  }
+  function fazOnibus() {
+    const g = new THREE.Group(), r = new Rec();
+    r.ret(-2.0, 0.3, 4.0, 1.75, C.ipe, { r: 0.18 });
+    r.ret(-2.0, 0.55, 4.0, 0.15, C.terra, { z: 1 });
+    for (let i = 0; i < 5; i++) r.ret(-1.8 + i * 0.68, 1.15, 0.55, 0.6, C.vidro, { z: 1, r: 0.05 });
+    r.ret(1.55, 0.75, 0.35, 1.0, C.vidro, { z: 1, r: 0.05 });
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-1.3, 0.32], [1.2, 0.32]], 0.32, () => rodaCarro(0.32)); rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+  function fazCaminhao60(cor = C.mata) {
+    const g = new THREE.Group(), r = new Rec();
+    r.ret(-1.6, 0.42, 2.1, 1.3, C.kraft, { r: 0.04 }); for (let i = 0; i < 4; i++) r.ret(-1.5 + i * 0.52, 0.5, 0.06, 1.15, C.kraft2, { z: 1 });
+    r.poly([[0.55, 0.35], [1.7, 0.35], [1.72, 0.85], [1.25, 0.95], [1.1, 1.55], [0.55, 1.55]], cor, { z: 1 });
+    r.ret(0.7, 1.05, 0.38, 0.38, C.vidro, { z: 2, r: 0.04 });
+    g.add(r.montar({ borda: 0.06 }));
+    const rodas = comRodas(g, [[-1.1, 0.32], [1.15, 0.32]], 0.32, () => rodaCarro(0.32)); rodas.forEach(({ w }) => w.position.z = 0.25);
+    return { g, rodas };
+  }
+  function fazCaminhao() {
+    const g = new THREE.Group(), tras = new Rec(), f = new Rec();
+    tras.ret(1.05, 0.9, 1.0, 0.9, '#2B2E3F');
+    f.ret(-2.3, 0.45, 4.6, 0.2, C.tinta);
+    f.ret(-2.25, 0.62, 3.1, 1.7, C.papel, { z: 1, r: 0.05 });
+    f.ret(-2.25, 0.85, 3.1, 0.18, C.ipe, { z: 2 }); f.ret(-2.25, 1.05, 3.1, 0.07, C.terra, { z: 2 });
+    f.ret(-1.65, 1.35, 0.6, 0.55, C.cafe, { z: 2, r: 0.06 }); for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) f.ret(-1.6 + i * 0.28, 1.4 + j * 0.25, 0.22, 0.2, '#7A4E36', { z: 3, r: 0.03 });
+    f.add([[0.9, 0.55], [2.35, 0.55], [2.35, 1.35], [2.15, 1.95], [0.9, 2.0]], C.terra, { z: 1, furos: [[[1.15, 1.25], [2.02, 1.25], [2.12, 1.82], [1.15, 1.85]]] });
+    f.ret(2.2, 0.62, 0.18, 0.3, '#C9CED3', { z: 2, r: 0.04 }); f.circ(2.28, 1.05, 0.08, '#FFF6C9', { z: 2, n: 12 });
+    const mt = tras.montar({ borda: 0.05 }); mt.position.z = -0.34; g.add(mt);
+    const mf = f.montar({ borda: 0.07 }); mf.position.z = 0.2; g.add(mf);
+    const rodas = comRodas(g, [[-1.6, 0.36], [-0.9, 0.36], [1.7, 0.36]], 0.36, () => rodaCarro(0.36)); rodas.forEach(({ w }) => w.position.z = 0.38);
+    return { g, rodas, assento: { x: 1.52, y: -0.38 } };
+  }
+
+  /* ---------- construções da história ---------- */
+  function estacaoMaua() {
+    const r = new Rec();
+    r.ret(-2.8, -0.4, 5.6, 0.62, '#B8AE9A');
+    r.ret(-2.4, 0.2, 4.8, 1.9, '#E9D8B4', { z: 1 });
+    r.poly([[-2.8, 2.05], [2.8, 2.05], [2.3, 2.6], [-2.3, 2.6]], C.terra, { z: 2 });
+    for (let i = 0; i < 4; i++) { const x = -2.0 + i * 1.12; r.add([[x, 0.55], [x + 0.62, 0.55]].concat(el(x + 0.31, 1.45, 0.31, 0.31, 12, 0, Math.PI)), '#7FA7B8', { z: 2 }); r.ret(x + 0.29, 0.55, 0.04, 1.1, '#E9D8B4', { z: 3 }); }
+    r.ret(-2.9, 2.6, 5.8, 0.12, C.tinta2, { z: 3 });
+    r.circ(0, 2.95, 0.3, C.papel, { z: 3 }); r.anel(0, 2.95, 0.3, 0.25, C.tinta, { z: 4 }); r.ret(-0.015, 2.95, 0.03, 0.2, C.tinta, { z: 4 }); r.ret(-0.015, 2.935, 0.15, 0.03, C.tinta, { z: 4 });
+    // placa alta
+    r.ret(-2.5, 3.3, 0.1, 0.45, C.madeira, { z: 2 }); r.ret(2.4, 3.3, 0.1, 0.45, C.madeira, { z: 2 });
+    r.ret(-2.75, 3.62, 5.5, 0.82, C.tinta, { z: 3, r: 0.1 }); r.ret(-2.68, 3.69, 5.36, 0.68, C.papel, { z: 4, r: 0.07 });
+    // bandeirinhas de inauguração
+    const fl = []; for (let i = 0; i <= 12; i++) fl.push([-2.8 + i * 5.6 / 12, 2.0 - Math.sin(i / 12 * Math.PI) * 0.35]);
+    r.linha(fl, 0.03, C.tinta2, { z: 3 });
+    for (let i = 0; i < 12; i++) { const [x, y] = fl[i], [x2, y2] = fl[i + 1]; r.poly([[x + 0.05, y], [x2 - 0.05, y2], [(x + x2) / 2, (y + y2) / 2 - 0.3]], [C.ipe, C.mata, C.terra, C.rio][i % 4], { z: 4 }); }
+    const g = r.montar({ borda: 0.08 });
+    const t = rotulo('Estrada de Ferro Mauá', 0.42); t.position.set(0, 4.03, zTopo(5)); g.add(t);
+    return g;
+  }
+  function bandeirinhas(larg = 5.2) {
+    const r = new Rec(), n = 14;
+    r.ret(-larg / 2 - 0.06, -0.4, 0.12, 3.45, C.madeira); r.ret(larg / 2 - 0.06, -0.4, 0.12, 3.45, C.madeira);
+    const fl = []; for (let i = 0; i <= n; i++) fl.push([-larg / 2 + i * larg / n, 2.95 - Math.sin(i / n * Math.PI) * 0.5]);
+    r.linha(fl, 0.035, C.tinta2, { z: 1 });
+    for (let i = 0; i < n; i++) { const [x, y] = fl[i], [x2, y2] = fl[i + 1]; r.poly([[x + 0.04, y], [x2 - 0.04, y2], [(x + x2) / 2, (y + y2) / 2 - 0.36]], [C.ipe, C.mata, C.terra, C.rio][i % 4], { z: 2 }); }
+    return r.montar({ borda: 0.05 });
+  }
+  function iconeCoroa(r, x, y) {
+    r.poly([[x - 0.3, y - 0.18], [x + 0.3, y - 0.18], [x + 0.34, y + 0.2], [x + 0.15, y + 0.02], [x, y + 0.26], [x - 0.15, y + 0.02], [x - 0.34, y + 0.2]], C.ipe, { z: 3 });
+    r.circ(x, y - 0.06, 0.05, C.terra, { z: 4, n: 10 }); r.circ(x - 0.17, y - 0.08, 0.035, C.rio, { z: 4, n: 8 }); r.circ(x + 0.17, y - 0.08, 0.035, C.rio, { z: 4, n: 8 });
+  }
+  function iconeCartola(r, x, y) {
+    r.ret(x - 0.32, y - 0.2, 0.64, 0.08, C.tinta, { z: 3, r: 0.03 }); r.ret(x - 0.2, y - 0.14, 0.4, 0.42, C.tinta, { z: 3, r: 0.03 }); r.ret(x - 0.2, y - 0.08, 0.4, 0.07, C.terra, { z: 4 });
+  }
+  function iconeCafe(r, x, y) { r.elip(x, y, 0.2, 0.27, C.cafe, { z: 3 }); r.linha([[x, y - 0.22], [x + 0.04, y], [x, y + 0.22]], 0.04, '#C9A06A', { z: 4 }); }
+  function montePedras(cor1, cor2, seed, larg = 1.6) {
+    const r = new Rec(), rr1 = rng(seed);
+    r.poly([[-larg / 2, -0.3], [larg / 2, -0.3], [larg * 0.3, 0.45], [0, 0.62], [-larg * 0.3, 0.42]], cor1);
+    for (let i = 0; i < 7; i++) r.circ((rr1() - 0.5) * larg * 0.7, rr1() * 0.45, 0.1 + rr1() * 0.08, i % 2 ? cor2 : cor1, { z: 1, n: 8 });
+    return r.montar({ borda: 0.05 });
+  }
+  function cafeeiro(seed) {
+    const r = new Rec(), rr1 = rng(seed);
+    r.ret(-0.05, -0.3, 0.1, 0.45, '#6B4A2E');
+    r.elip(0, 0.6, 0.42, 0.5, '#2F6E3E', { n: 18 }); r.elip(-0.12, 0.75, 0.28, 0.32, '#3F8045', { z: 1, n: 14 });
+    for (let i = 0; i < 7; i++) r.circ((rr1() - 0.5) * 0.6, 0.3 + rr1() * 0.6, 0.045, rr1() < 0.7 ? '#C0392B' : '#E2A13A', { z: 2, n: 8 });
+    return r.montar({ borda: 0.045 });
+  }
+  function canaMilho(seed) {
+    const r = new Rec(), rr1 = rng(seed);
+    for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.2, h = 1.2 + rr1() * 0.4; r.ret(x - 0.03, -0.3, 0.06, h + 0.3, '#7FA457', { z: i % 2 }); r.poly([[x, h * 0.6], [x + 0.35, h * 0.75], [x, h * 0.7]], '#93B865', { z: 1 }); r.poly([[x, h * 0.8], [x - 0.35, h * 0.95], [x, h * 0.9]], '#93B865', { z: 1 }); if (i % 2) r.elip(x + 0.08, h * 0.5, 0.06, 0.16, C.ipe, { z: 2, n: 10 }); }
+    return r.montar({ borda: 0.04 });
+  }
+  function navio() {
+    const r = new Rec();
+    r.poly([[-2.6, 0.95], [2.9, 0.95], [2.4, -0.1], [-2.3, -0.1]], C.tinta);
+    r.ret(-2.5, 0.75, 5.2, 0.15, C.terra, { z: 1 });
+    r.ret(-1.2, 0.95, 2.4, 0.65, C.papel, { z: 1, r: 0.04 }); for (let i = 0; i < 5; i++) r.circ(-0.95 + i * 0.47, 1.28, 0.08, C.rio, { z: 2, n: 10 });
+    r.ret(-0.3, 1.6, 0.55, 0.9, C.terra, { z: 1 }); r.ret(-0.3, 2.3, 0.55, 0.16, C.tinta, { z: 2 });
+    r.ret(-2.1, 0.95, 0.06, 1.5, C.madeira2, { z: 1 }); r.ret(2.0, 0.95, 0.06, 1.4, C.madeira2, { z: 1 });
+    for (let i = 0; i < 3; i++) r.ret(1.2 + i * 0.4 - 0.15, 0.95, 0.32, 0.28, '#C9A06A', { z: 1, r: 0.07 });
+    return r.montar({ borda: 0.06 });
+  }
+  function guindaste() {
+    const r = new Rec();
+    r.ret(-0.8, -0.4, 1.6, 0.55, C.madeira2);
+    r.ret(-0.12, 0.1, 0.24, 3.2, C.ipe, { z: 1 });
+    for (let i = 0; i < 6; i++) r.linha([[-0.12, 0.2 + i * 0.5], [0.12, 0.45 + i * 0.5]], 0.04, C.ipe2, { z: 2 });
+    r.linha([[0, 3.2], [2.3, 2.6]], 0.14, C.ipe, { z: 1 }); r.linha([[0, 3.6], [2.3, 2.6]], 0.04, C.tinta2, { z: 1 }); r.ret(-0.06, 3.2, 0.12, 0.45, C.ipe2, { z: 1 });
+    r.linha([[2.2, 2.6], [2.2, 1.55]], 0.03, C.tinta, { z: 2 });
+    r.ret(1.95, 1.05, 0.5, 0.5, '#C9A06A', { z: 3, r: 0.1 }); r.elip(2.2, 1.3, 0.08, 0.05, C.cafe, { z: 4 });
+    return r.montar({ borda: 0.06 });
+  }
+  function armazem() {
+    const r = new Rec();
+    r.ret(-1.9, -0.4, 3.8, 2.2, '#D7C39B');
+    r.poly([[-2.1, 1.75], [2.1, 1.75], [0, 2.6]], C.terra2, { z: 1 });
+    r.ret(-0.6, -0.4, 1.2, 1.5, C.madeira, { z: 1 }); for (let i = 0; i < 4; i++) r.ret(-0.6, -0.3 + i * 0.37, 1.2, 0.04, C.madeira2, { z: 2 });
+    for (let i = 0; i < 4; i++) r.ret(-1.7 + (i % 2) * 0.45, -0.4 + Math.floor(i / 2) * 0.4, 0.42, 0.38, '#C9A06A', { z: 1, r: 0.08 });
+    const g = r.montar({ borda: 0.07 });
+    const t = rotulo('Porto', 0.4); t.position.set(0, 1.92, zTopo(2)); g.add(t);
+    return g;
+  }
+  function paraChoque() {
+    const r = new Rec();
+    r.ret(-0.12, -0.3, 0.1, 1.0, C.tinta2); r.ret(0.15, -0.3, 0.1, 1.0, C.tinta2, { z: 0 });
+    r.linha([[-0.12, 0.1], [0.3, 0.6]], 0.08, C.tinta2);
+    r.ret(-0.3, 0.55, 0.6, 0.32, C.papel, { z: 1, r: 0.04 }); for (let i = 0; i < 3; i++) r.poly([[-0.25 + i * 0.2, 0.57], [-0.15 + i * 0.2, 0.57], [-0.05 + i * 0.2, 0.85], [-0.15 + i * 0.2, 0.85]], C.terra, { z: 2 });
+    return r.montar({ borda: 0.05 });
+  }
+  function quadroPlano() {
+    const W = 3.6, H = 2.4, c = document.createElement('canvas'); c.width = 720; c.height = 480;
+    const g2 = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const cidades = [[150, 150], [300, 120], [470, 170], [600, 230], [560, 360], [420, 330], [260, 300], [130, 330], [350, 220]];
+    const rodov = [[0, 8], [8, 2], [2, 3], [8, 5], [5, 4], [6, 8], [7, 6]], ferro = [[1, 8], [8, 6], [6, 5], [5, 3], [0, 7]];
+    let ult = '';
+    function pintar(pr, pf) {
+      const k = pr.toFixed(2) + pf.toFixed(2); if (k === ult) return; ult = k;
+      g2.fillStyle = '#FBF5E4'; g2.fillRect(0, 0, 720, 480);
+      g2.strokeStyle = '#1F2340'; g2.lineWidth = 10; g2.strokeRect(5, 5, 710, 470);
+      g2.fillStyle = '#1F2340'; g2.font = '800 46px Grandstander, system-ui, sans-serif'; g2.textAlign = 'center'; g2.fillText('Plano Geral de Viação', 360, 66);
+      g2.font = '800 38px Grandstander, system-ui, sans-serif'; g2.fillStyle = '#B4442F'; g2.fillText('1934', 360, 110);
+      g2.fillStyle = 'rgba(47,125,79,.14)'; g2.beginPath(); g2.ellipse(370, 255, 290, 150, -0.08, 0, 7); g2.fill();
+      const traco = (lista, p, cor, larg, tr) => {
+        g2.strokeStyle = cor; g2.lineWidth = larg; g2.lineCap = 'round'; g2.setLineDash(tr);
+        const n = lista.length * p;
+        lista.forEach(([a, b], i) => { const f = clamp(n - i); if (f <= 0) return; const [x1, y1] = cidades[a], [x2, y2] = cidades[b]; g2.beginPath(); g2.moveTo(x1, y1); g2.lineTo(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f); g2.stroke(); });
+        g2.setLineDash([]);
+      };
+      traco(rodov, pr, '#B4442F', 9, []);
+      traco(ferro, pf, '#1F2340', 8, [16, 10]);
+      cidades.forEach(([x, y]) => { g2.fillStyle = '#1F2340'; g2.beginPath(); g2.arc(x, y, 10, 0, 7); g2.fill(); g2.fillStyle = '#F2B630'; g2.beginPath(); g2.arc(x, y, 5, 0, 7); g2.fill(); });
+      g2.font = '600 26px Grandstander, system-ui, sans-serif'; g2.textAlign = 'left';
+      g2.strokeStyle = '#B4442F'; g2.lineWidth = 9; g2.beginPath(); g2.moveTo(40, 440); g2.lineTo(96, 440); g2.stroke(); g2.fillStyle = '#1F2340'; g2.fillText('rodovias', 108, 449);
+      g2.strokeStyle = '#1F2340'; g2.setLineDash([16, 10]); g2.lineWidth = 8; g2.beginPath(); g2.moveTo(300, 440); g2.lineTo(356, 440); g2.stroke(); g2.setLineDash([]); g2.fillText('ferrovias', 368, 449);
+      tex.needsUpdate = true;
+    }
+    pintar(0, 0);
+    const r = new Rec();
+    r.ret(-1.5, -0.4, 0.14, 2.2, C.madeira); r.ret(1.36, -0.4, 0.14, 2.2, C.madeira);
+    r.ret(-W / 2 - 0.08, 1.52, W + 0.16, H + 0.16, C.madeira2, { z: 1, r: 0.05 });
+    const g = r.montar({ borda: 0.07 });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0 }));
+    m.position.set(0, 1.6 + H / 2, zTopo(2)); m.receiveShadow = true; g.add(m);
+    return { g, pintar };
+  }
+  function fabrica() {
+    const r = new Rec();
+    r.ret(-2.6, -0.4, 5.2, 1.9, '#C9B3A0');
+    for (let i = 0; i < 5; i++) r.poly([[-2.6 + i * 1.04, 1.5], [-2.6 + (i + 1) * 1.04, 1.5], [-2.6 + (i + 1) * 1.04, 2.2]], '#8E8A82', { z: 1 });
+    for (let i = 0; i < 5; i++) r.poly([[-2.6 + (i + 1) * 1.04 - 0.08, 1.55], [-2.6 + (i + 1) * 1.04 - 0.08, 2.1], [-2.6 + (i + 1) * 1.04 - 0.4, 1.7]], C.vidro, { z: 2 });
+    r.ret(1.6, 1.5, 0.4, 1.6, C.terra2, { z: 0 }); r.ret(1.6, 2.95, 0.4, 0.12, C.tinta2, { z: 1 });
+    r.ret(-2.2, -0.4, 1.3, 1.2, '#8E8A82', { z: 1 }); for (let i = 0; i < 4; i++) r.ret(-2.2, -0.3 + i * 0.28, 1.3, 0.04, '#6E6A63', { z: 2 });
+    for (let i = 0; i < 4; i++) r.ret(-0.5 + i * 0.6, 0.55, 0.42, 0.45, C.vidro, { z: 1 });
+    r.ret(-0.8, 1.05, 2.4, 0.38, C.tinta, { z: 1, r: 0.05 });
+    const g = r.montar({ borda: 0.07 });
+    const t = rotulo('Fábrica', 0.32, { cor: C.papel }); t.position.set(0.4, 1.24, zTopo(2)); g.add(t);
+    return g;
+  }
+  function congresso() {
+    const r = new Rec(), cor = '#E9EDF0', som = '#C3CDD5';
+    r.ret(-3.0, -0.4, 6.0, 0.95, som);
+    r.ret(-3.0, 0.45, 6.0, 0.16, cor, { z: 1 });
+    r.ret(-0.55, 0.6, 0.42, 3.4, cor, { z: 1 }); r.ret(0.13, 0.6, 0.42, 3.4, cor, { z: 1 });
+    r.ret(-0.13, 2.6, 0.26, 0.28, som, { z: 2 });
+    for (let i = 0; i < 9; i++) { r.ret(-0.5, 0.75 + i * 0.36, 0.32, 0.05, som, { z: 2 }); r.ret(0.18, 0.75 + i * 0.36, 0.32, 0.05, som, { z: 2 }); }
+    r.add(el(-1.9, 0.62, 0.95, 0.5, 20, 0, Math.PI), cor, { z: 2 });                       // cúpula
+    r.add(el(1.9, 1.25, 1.05, 0.55, 20, Math.PI, Math.PI * 2), cor, { z: 2 }); r.ret(1.75, 0.6, 0.3, 0.2, som, { z: 2 }); // cuia
+    r.ret(1.55, 0.6, 0.7, 0.3, som, { z: 1 }); r.ret(-2.2, 0.6, 0.6, 0.1, som, { z: 1 });
+    return r.montar({ borda: 0.08 });
+  }
+  function mina() {
+    const r = new Rec();
+    r.poly([[-3.0, -0.4], [3.0, -0.4], [2.6, 0.3], [2.0, 0.3], [1.6, 0.85], [0.9, 0.85], [0.5, 1.4], [-0.6, 1.4], [-1.0, 0.85], [-1.7, 0.85], [-2.1, 0.3], [-2.6, 0.3]], '#A24A33');
+    r.poly([[-2.6, 0.3], [2.6, 0.3], [2.4, 0.18], [-2.4, 0.18]], '#C76A45', { z: 1 }); r.poly([[-1.7, 0.85], [1.6, 0.85], [1.45, 0.72], [-1.55, 0.72]], '#C76A45', { z: 1 }); r.poly([[-0.6, 1.4], [0.5, 1.4], [0.4, 1.28], [-0.5, 1.28]], '#C76A45', { z: 1 });
+    // escavadeira
+    r.ret(0.9, 0.9, 0.7, 0.4, C.ipe, { z: 2, r: 0.05 }); r.ret(1.15, 1.3, 0.35, 0.32, C.ipe, { z: 2 }); r.ret(1.2, 1.38, 0.22, 0.18, C.vidro, { z: 3 });
+    r.linha([[0.95, 1.2], [0.4, 1.7], [0.15, 1.25]], 0.09, C.ipe2, { z: 2 }); r.poly([[0.05, 1.3], [0.35, 1.3], [0.2, 1.08]], C.tinta2, { z: 3 });
+    r.ret(0.85, 0.82, 0.8, 0.12, C.tinta, { z: 3, r: 0.05 });
+    return r.montar({ borda: 0.07 });
+  }
+  function posteCatenaria() {
+    const r = new Rec();
+    r.ret(-0.07, -0.4, 0.14, 3.5, '#7D8188');
+    r.linha([[0, 2.95], [1.2, 2.95]], 0.07, '#7D8188'); r.linha([[0, 2.6], [1.0, 2.95]], 0.04, '#7D8188');
+    r.ret(1.1, 2.8, 0.06, 0.18, C.tinta, { z: 1 });
+    return r.montar({ borda: 0.04 });
+  }
+  function portico() {
+    const r = new Rec();
+    r.ret(-2.5, -0.4, 0.28, 4.3, C.ipe); r.ret(2.22, -0.4, 0.28, 4.3, C.ipe);
+    r.ret(-2.7, 3.55, 5.4, 0.3, C.ipe, { z: 1 });
+    for (let i = 0; i < 8; i++) r.linha([[-2.4 + i * 0.6, 3.55], [-2.1 + i * 0.6, 3.85]], 0.05, C.ipe2, { z: 2 });
+    r.ret(-0.9, 2.7, 1.8, 0.85, '#7D8188', { z: 1 }); r.ret(-0.6, 3.25, 1.2, 0.28, C.vidro, { z: 2 });
+    r.linha([[0, 2.7], [0, 2.1]], 0.04, C.tinta, { z: 2 });
+    r.ret(-0.6, 1.55, 1.2, 0.55, C.terra, { z: 2 }); r.ret(-0.6, 1.78, 1.2, 0.05, C.terra2, { z: 3 });
+    return r.montar({ borda: 0.07 });
+  }
+  function pilhaConteiner(seed) {
+    const r = new Rec(), rr1 = rng(seed), cores = [C.rio, C.terra, C.mata, C.ipe, '#7D8188'];
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 2; i++) { if (j === 2 && rr1() < 0.5) continue; const cor = cores[Math.floor(rr1() * 5)]; r.ret(-1.3 + i * 1.32, -0.4 + j * 0.62 + (j === 0 ? 0 : 0.4), 1.26, 0.58, cor, { z: j }); for (let k = 0; k < 5; k++) r.ret(-1.2 + i * 1.32 + k * 0.24, -0.32 + j * 0.62 + (j === 0 ? 0 : 0.4), 0.05, 0.42, new THREE.Color(cor).multiplyScalar(0.8).getStyle(), { z: j + 0.5 }); }
+    return r.montar({ borda: 0.06 });
+  }
+
+  /* ======================================================================
+     A HISTÓRIA NO GLOBO
+     ====================================================================== */
+  const rnd2 = rng(99);
+  function espalhar(S0, S1, passo, z, fazer, o = {}) {
+    const a0 = A(S0), a1 = A(S1);
+    for (let a = a0 + (o.desloc || 0) / R; a < a1; a += (passo * (0.7 + rnd2() * 0.6)) / R) {
+      const g = fazer(Math.floor(rnd2() * 1e6));
+      if (g) porA(a, z + (o.jz ? (rnd2() - 0.5) * o.jz : 0), g, o);
+    }
+  }
+  const verde = ['#4F9150', '#5FA35A', '#3F7F48'];
+
+  // ---- faixas do chão ----
+  // f0: calçada e rua da cidade
+  faixa(-14, L(0, 12.2), 0.25, 1.75, 0.045, '#D9D2C3');
+  for (let a = A(-14); a < A(L(0, 12.2)); a += 0.9 / R) prim(a, a + 0.04 / R, 0.25, 1.75, 0.05, '#B9B1A1');
+  faixa(-14, L(0, 11.4), 1.9, 3.3, 0.045, '#5B5F69');
+  for (let a = A(-14); a < A(L(0, 11.4)); a += 1.4 / R) prim(a, a + 0.7 / R, 2.55, 2.65, 0.055, '#F2E9D0');
+  // f0: estrada de terra
+  faixa(L(0, 11.9), L(1, 0.2), 0.2, 1.8, 0.045, '#B98B57');
+  { const r = rng(4); for (let a = A(L(0, 12.5)); a < A(L(1, 0.2)); a += (0.8 + r() * 1.4) / R) { const z = 0.35 + r() * 1.1; prim(a, a + (0.25 + r() * 0.35) / R, z, z + 0.14 + r() * 0.12, 0.055, r() < 0.5 ? '#8E6A3C' : '#A47A47'); } }
+  // f0: rio na frente
+  faixa(L(0, 23.6), L(1, 0.6), 3.7, 5.0, 0.04, C.rio);
+  { const r = rng(5); for (let a = A(L(0, 23.8)); a < A(L(1, 0.4)); a += (0.6 + r() * 0.8) / R) { const z = 3.85 + r() * 0.95; prim(a, a + 0.35 / R, z, z + 0.06, 0.05, C.rio2); } }
+  // trilhos 1854 → café (até o fim da linha)
+  const S_PARA_F2 = L(2, 19.5);
+  const A_FIMTRILHO = A(S_PARA_F2) + 4.0 / R;
+  function trilhos(a0, a1, zc, larg = 0.95, lastro = true) {
+    if (lastro) prim(a0, a1, zc - 0.72, zc + 0.72, 0.04, '#A89C86');
+    for (let a = a0; a < a1 - 0.1 / R; a += 0.42 / R) prim(a, a + 0.16 / R, zc - 0.6, zc + 0.6, 0.06, '#6B4A2E');
+    prim(a0, a1, zc - larg / 2 - 0.04, zc - larg / 2 + 0.04, 0.12, '#5B5F6B', 0.07);
+    prim(a0, a1, zc + larg / 2 - 0.04, zc + larg / 2 + 0.04, 0.12, '#5B5F6B', 0.07);
+  }
+  trilhos(A(L(0, 27.0)), A_FIMTRILHO, Z.pista);
+  // trilhos de trás (as ferrovias cresceram)
+  trilhos(A(L(1, 17.0)), A(L(2, 5.4)), Z.lado + 0.05, 0.8, false);
+  // r3: estrada asfaltada (Rio–Petrópolis)
+  const A_ESTRADA3 = A(S_PARA_F2) - 3.0 / R;
+  prim(A_ESTRADA3, A(L(4, 0.6)), 0.2, 1.8, 0.05, '#4A4E58');
+  prim(A_ESTRADA3, A(L(4, 0.6)), 0.14, 0.24, 0.06, '#C9C2B2');
+  prim(A_ESTRADA3, A(L(4, 0.6)), 1.76, 1.86, 0.06, '#C9C2B2');
+  // r4: rodovia de duas faixas
+  prim(A(L(3, 19.0)), A(L(5, 0.4)), 0.2, 3.1, 0.05, '#3E434D');
+  for (let a = A(L(3, 19.0)); a < A(L(5, 0.4)); a += 1.2 / R) prim(a, a + 0.6 / R, 1.6, 1.7, 0.06, '#F2E9D0');
+  prim(A(L(3, 19.0)), A(L(5, 0.4)), 3.0, 3.1, 0.06, '#F2E9D0');
+  // r5 + f6: trilhos de Carajás e de hoje
+  trilhos(A(L(4, 23.0)), A(L(6, 24.0)), Z.pista);
+  // f6: estrada do caminhão (faixa da frente)
+  prim(A(L(6, 6.5)), A(S_FIM + 20) + 0.6, 1.85, 3.15, 0.05, '#3E434D');
+  for (let a = A(L(6, 6.5)); a < A(S_FIM + 20) + 0.6; a += 1.2 / R) prim(a, a + 0.6 / R, 3.0, 3.07, 0.06, '#F2E9D0');
+  // calçada do fim
+  prim(A(L(6, 22.0)), A(S_FIM + 20) + 0.6, 0.2, 1.8, 0.045, '#D9D2C3');
+
+  // ---- itens: capítulo 0 (o chocolate e o antigamente) ----
+  por(1.2, Z.meio, supermercado(), { du: -1.3 });
+  por(-6, Z.fundo, predio(1, 3.2)); por(-3.5, Z.fundo, predio(2, 2.6)); por(3.4, Z.fundo, predio(3, 3.0));
+  por(6.2, Z.meio, casa('#E3B98E', C.terra, 2.0, 1.4, 3)); por(8.2, Z.fundo, predio(4, 2.4));
+  por(-5, Z.meio, casa('#9CC3D9', C.terra2, 1.8, 1.3, 5));
+  por(7.6, Z.frente, caixas(), {});
+  por(8.6, -0.1, pessoa(11)); por(9.3, -0.3, pessoa(12)); por(10.0, -0.1, pessoa(13));
+  espalhar(-14, 11, 2.4, Z.beira, (s) => arbusto(s), { jz: 0.6 });
+  espalhar(-14, 10.6, 3.6, Z.fundo - 0.4, (s) => arvore(s, 'redonda', 1.1), { desloc: 1 });
+  por(4.8, Z.lado + 0.25, arvore(21, 'ipe', 0.9));
+  // a costura do tempo: daqui para trás é "antigamente"
+  espalhar(L(0, 12.4), L(0, 28.4), 2.6, Z.fundo, (s) => rnd2() < 0.75 ? arvore(s, 'redonda', 1.0 + rnd2() * 0.4) : palmeira(s, 0.9));
+  espalhar(L(0, 12.0), L(0, 23.2), 1.5, Z.frente, (s) => rnd2() < 0.6 ? capim(s, '#9A9A52') : pedra(s), { jz: 0.6 });
+  espalhar(L(0, 12.0), L(1, 0), 1.7, Z.beira, (s) => rnd2() < 0.7 ? capim(s, '#8E9A4E') : flores(s), { jz: 0.8 });
+  por(L(0, 14.6), Z.meio, casebre(31)); por(L(0, 15.6), Z.lado + 0.2, cerca(2.6));
+  por(L(0, 16.6), Z.placa, placa('Estrada', { letra: 0.34, fundo: '#E9D7B0', poste: 0.35 }));
+  por(L(0, 18.6), Z.meio, casebre(32), { du: 1.5 });
+  const cavaleiro = fazCavaleiro(1);
+  por(L(0, 22.2), Z.meio, cavaleiro.g, { vel: -0.5, flip: true, anima: (c) => animarPernas(cavaleiro.pernas, c.dOwn, 1, 1.6) });
+  const boi = fazCarroDeBoi();
+  por(L(0, 24.6), Z.meio - 0.2, boi.g, { vel: -0.3, flip: true, anima: (c) => { animarPernas(boi.pernas, c.dOwn, 0.8, 1.3); girarRodas(boi.rodas, c.dOwn); } });
+  const canoa = fazCanoa();
+  por(L(0, 26.6), Z.rio, canoa, { vel: 0.35, anima: (c) => { canoa.position.y = Math.sin(c.S * 2.1) * 0.04; canoa.rotation.z = Math.sin(c.S * 1.7) * 0.04; } });
+  for (let i = 0; i < 4; i++) por(L(0, 26.0) + i * 0.0, Z.fundo, ondas(5.0), { du: i * 4.6 - 3 });
+  const veleiro = fazVeleiro();
+  por(L(0, 27.6), Z.fundo - 0.4, veleiro, { vel: 0.25, anima: (c) => { veleiro.rotation.z = Math.sin(c.S * 1.3) * 0.05; } });
+
+  // ---- capítulo 1: 1854, Estrada de Ferro Mauá ----
+  espalhar(L(0, 28.8), L(2, 4.0), 2.4, Z.fundo, (s) => rnd2() < 0.8 ? arvore(s, 'redonda', 1.1 + rnd2() * 0.5) : palmeira(s, 1.0));
+  espalhar(L(1, 0), L(2, 5.0), 1.6, Z.beira, (s) => rnd2() < 0.6 ? arbusto(s) : capim(s), { jz: 0.8 });
+  espalhar(L(1, 0), L(1, 7.0), 1.8, Z.frente, (s) => rnd2() < 0.5 ? arbusto(s) : flores(s), { jz: 0.5 });
+  por(L(1, 4.2), Z.placa, placa('D. Pedro II', { icone: iconeCoroa, fundo: '#F6EBD0' }));
+  por(L(1, 9.3), Z.meio, estacaoMaua());
+  por(L(1, 8.4), -0.05, pessoa(41)); por(L(1, 8.9), -0.2, pessoa(42)); por(L(1, 10.6), -0.05, pessoa(43));
+  por(L(1, 11.6), Z.placa, placa('Rio de Janeiro', { fundo: '#E2ECD3' }));
+  por(L(1, 14.6), Z.placa, placa('Barão de Mauá', { icone: iconeCartola, fundo: '#F6EBD0' }));
+  por(L(1, 18.4), Z.frente, montePedras('#2A2C34', '#4A4D57', 3, 1.8));
+  por(L(1, 17.6), Z.frente + 1.0, placa('carvão', { letra: 0.34, poste: 0.2 }), { du: -0.4 });
+  espalhar(L(1, 11.8), L(1, 17.2), 1.7, Z.frente, (s) => arbusto(s), { jz: 0.4 });
+
+  // ---- capítulo 2: ferrovias crescem, café, porto, fim dos trilhos ----
+  const tremTras = new THREE.Group();
+  { const l = fazLocoVapor({ cor: '#6E2F2A' }), v1 = fazVagaoCafe(9), v2 = fazVagaoCafe(10); v1.g.position.x = -3.4; v2.g.position.x = -6.1; tremTras.add(l.g, v1.g, v2.g); tremTras.scale.setScalar(0.8);
+    por(L(2, 2.6), Z.lado + 0.05, tremTras, { vel: -1.7, flip: true, anima: (c) => { girarRodas([...l.rodas, ...v1.rodas, ...v2.rodas], -c.dOwn / 0.8); } }); }
+  espalhar(L(2, 6.0), L(2, 12.6), 1.25, Z.frente + 0.5, (s) => { const g = cafeeiro(s); g.scale.setScalar(0.72); return g; }, { jz: 0.3 });
+  espalhar(L(2, 6.0), L(2, 12.6), 1.5, Z.beira, (s) => { const g = cafeeiro(s); g.scale.setScalar(0.8); return g; }, { jz: 0.5 });
+  espalhar(L(2, 5.6), L(2, 12.0), 1.1, Z.fundo + 0.5, (s) => cafeeiro(s));
+  por(L(2, 8.9), Z.placa, placa('Café', { icone: iconeCafe, icLarg: 0.5, fundo: '#F6EBD0' }));
+  por(L(2, 11.0), Z.meio, canaMilho(3)); por(L(2, 11.3), Z.meio, canaMilho(4));
+  por(L(2, 12.2), Z.frente, montePedras('#7D8188', '#C9CED3', 5, 1.5));
+  espalhar(L(2, 12.6), L(2, 17.0), 3.0, Z.fundo - 0.3, (s) => palmeira(s, 1.0));
+  for (let i = 0; i < 5; i++) por(L(2, 15.0), Z.fundo, ondas(5.0), { du: i * 4.6 - 9 });
+  por(L(2, 15.6), Z.fundo - 0.5, navio(), { du: 1.2 });
+  por(L(2, 15.2), Z.meio, guindaste(), { du: -2.2 });
+  por(L(2, 14.6), Z.meio, armazem(), { du: -1.2 });
+  por(L(2, 15.4), Z.frente, caixas(), { du: 0.6 });
+  // fim da linha
+  porA(A_FIMTRILHO - 0.15 / R, Z.pista, paraChoque());
+  espalhar(L(2, 16.8), L(3, 0), 1.4, Z.frente, (s) => capim(s, '#8FA35A'), { jz: 0.6 });
+  for (let i = 0; i < 9; i++) porA(A_FIMTRILHO + (0.4 + i * 1.1) / R, Z.lado + (rnd2() - 0.5) * 0.5, capim(500 + i, '#8FA35A'));
+  for (let i = 0; i < 5; i++) porA(A_FIMTRILHO + (1.5 + i * 2.3) / R, Z.fundo + rnd2() * 0.6, arvore(600 + i, 'redonda', 1.0 + rnd2() * 0.4));
+
+  // ---- capítulo 3: Rio–Petrópolis, 1934 ----
+  porA(A(L(3, 0)) + 2.6 / R, Z.placa, placa('Rio–Petrópolis\n1928', { letra: 0.3, fundo: '#E2ECD3' }), { de: L(3, 0.3) });
+  por(L(3, 4.0), Z.meio + 0.2, bandeirinhas(5.6), { de: L(3, 0.2) });
+  por(L(3, 7.0), Z.fundo - 0.5, montanha(1, 7, 4.2, true), { de: L(3, 0.5) });
+  por(L(3, 9.8), Z.fundo - 0.9, montanha(2, 6, 3.6, false), { du: 2.2, de: L(3, 0.7) });
+  por(L(3, 4.2), Z.fundo - 0.2, montanha(3, 5, 3.0, false), { du: -1.5, de: L(3, 0.35) });
+  espalhar(L(3, 1.0), L(3, 20), 1.9, Z.fundo + 0.4, (s) => arvore(s, 'escura', 1.0 + rnd2() * 0.4), { de: L(3, 0.6) });
+  espalhar(L(3, 1.0), L(3, 20), 1.6, Z.beira, (s) => rnd2() < 0.6 ? arbusto(s, ['#2F6E47', '#3C7F52']) : capim(s, '#4A8A5A'), { jz: 0.8 });
+  espalhar(L(3, 1.0), L(3, 12), 1.7, Z.frente, (s) => rnd2() < 0.6 ? arbusto(s, ['#2F6E47', '#3C7F52']) : pedra(s), { jz: 0.4 });
+  por(L(3, 12.6), Z.placa, placa('Getúlio Vargas', { fundo: '#F6EBD0' }));
+  const plano = quadroPlano();
+  por(L(3, 18.4), Z.meio, plano.g, { du: 1.3 });
+
+  // ---- capítulo 4: JK, fábricas, Brasília, paradigma do automóvel ----
+  espalhar(L(3, 20), L(4, 15), 2.2, Z.fundo, (s) => arvore(s, 'cerrado', 1.0 + rnd2() * 0.3));
+  espalhar(L(3, 20), L(4, 15), 1.6, Z.beira, (s) => rnd2() < 0.5 ? capim(s, '#B9A04E') : arbusto(s, ['#7E9A45', '#93A44E']), { jz: 0.8 });
+  por(L(4, 3.2), Z.placa, placa('JK', { fundo: '#F6EBD0', letra: 0.42 }));
+  por(L(4, 10.0), Z.fundo + 0.2, fabrica());
+  { const cs = [[C.terra, C.papel], [C.ipe, C.tinta], ['#7FB6D6', C.papel]]; cs.forEach(([a, b], i) => { const k = fazCarro1960(a, b, i); k.g.scale.setScalar(0.6); por(L(4, 9.3), Z.meio + 0.2, k.g, { du: -1.2 + i * 1.6 }); }); }
+  { const k = fazCaminhao60(C.mata); k.g.scale.setScalar(0.7); por(L(4, 10.6), Z.meio + 0.3, k.g, { du: 1.0 }); }
+  por(L(4, 12.9), Z.fundo, congresso());
+  por(L(4, 12.2), Z.placa, placa('Brasília', { fundo: '#F6EBD0' }));
+  por(L(4, 14.3), Z.placa, placa('← Brasília   outras regiões →', { fundo: C.mata, tinta: C.papel, borda: C.papel, letra: 0.3 }));
+  prim(A(L(4, 12.4)), A(L(4, 16.4)), Z.meio - 0.5, Z.meio + 0.3, 0.05, '#4A4E58');
+  // cidade: o paradigma do automóvel
+  { const a0 = A(L(4, 17.2)); for (let i = 0; i < 13; i++) { const x = -3.4 + i * 1.3 + (rnd2() - 0.5) * 0.4; porA(a0 + x / R, Z.fundo - (i % 2) * 0.5, predio(300 + i, 2.2 + rnd2() * 2.4), { de: L(4, 16.5) + Math.abs(x) * 0.07, ate: L(4, 23.3) + i * 0.04 }); } }
+  // viaduto e postes
+  espalhar(L(4, 13), L(4, 24), 2.6, Z.beira, (s) => arbusto(s, ['#6E9A57', '#7FA463']), { jz: 0.8 });
+
+  // ---- capítulo 5: Carajás ----
+  espalhar(L(4, 23.4), L(6, 0.4), 1.5, Z.fundo, (s) => { const q = rnd2(); return q < 0.5 ? arvore(s, 'amazonia', 1.0 + rnd2() * 0.5) : q < 0.8 ? acai(s) : arvore(s, 'escura', 1.3); });
+  espalhar(L(4, 23.4), L(6, 0.4), 1.3, Z.beira + 0.4, (s) => arbusto(s, ['#1F6B45', '#2F7D4F', '#28734A']), { jz: 0.6 });
+  espalhar(L(5, 0.0), L(5, 5.0), 1.6, Z.frente, (s) => arbusto(s, ['#1F6B45', '#2F7D4F', '#28734A']), { jz: 0.4 });
+  por(L(5, 5.2), Z.meio + 0.2, bandeirinhas(6.0));
+  por(L(5, 5.0), Z.placa, placa('Estrada de Ferro Carajás', { fundo: '#F6EBD0' }));
+  por(L(5, 7.6), Z.fundo + 0.3, mina());
+  por(L(5, 8.6), Z.placa, placa('Carajás (Pará)', { fundo: '#E2ECD3' }));
+  por(L(5, 10.7), Z.placa, placa('Maranhão', { fundo: '#E2ECD3' }));
+  por(L(5, 12.6), Z.meio, montePedras('#8E3B2C', '#A24A33', 8, 2.4));
+  espalhar(L(5, 9.0), L(5, 16), 1.7, Z.frente, (s) => arbusto(s, ['#1F6B45', '#2F7D4F']), { jz: 0.4 });
+
+  // ---- capítulo 6: hoje ----
+  espalhar(L(6, 0.0), L(6, 17), 2.4, Z.fundo, (s) => rnd2() < 0.7 ? arvore(s, 'redonda', 1.0 + rnd2() * 0.4) : arvore(s, 'ipe', 1.0));
+  espalhar(L(6, 0.0), L(6, 6), 1.5, Z.beira, (s) => rnd2() < 0.6 ? arbusto(s) : flores(s), { jz: 0.6 });
+  espalhar(L(6, 4.2), L(6, 19.6), 4.2, Z.meio + 0.25, () => posteCatenaria());
+  prim(A(L(6, 4.2)), A(L(6, 21)), Z.pista + 0.48, Z.pista + 0.5, 2.98, '#3A3F4A', 0.05);
+  porA(A(L(6, 20.4)) - 0.4 / R, Z.fundo + 0.3, portico());
+  porA(A(L(6, 20.4)) - 4.3 / R, Z.fundo, pilhaConteiner(1)); porA(A(L(6, 20.4)) + 3.1 / R, Z.fundo, pilhaConteiner(2));
+  porA(A(L(6, 20.4)) + 6.0 / R, Z.meio, pilhaConteiner(3));
+  { const aF = A(L(6, 25.9)); por(L(6, 25.9), Z.meio, supermercado(), { A: aF + 2.5 / R }); porA(aF - 4.4 / R, Z.meio, loja()); porA(aF - 8.4 / R, Z.fundo, predio(700, 2.6));
+    porA(aF + 6.5 / R, Z.fundo, predio(701, 3.0)); porA(aF + 9.0 / R, Z.meio, casa('#E3B98E', C.terra, 2.0, 1.4, 9)); porA(aF - 6.5 / R, Z.fundo - 0.4, arvore(702, 'ipe', 1.1));
+    porA(aF + 4.6 / R, Z.fundo - 0.4, arvore(703, 'redonda', 1.2)); porA(aF + 12 / R, Z.fundo, predio(704, 2.4));
+    for (let i = 0; i < 8; i++) porA(aF + (-10 + i * 3.1) / R, Z.beira + (rnd2() - 0.5) * 0.6, rnd2() < 0.5 ? arbusto(800 + i) : flores(800 + i)); }
+
+  montarPedacos();
+
+  /* ---------- veículos de cada capítulo ---------- */
+  const T0 = L(0, 29.15), T1 = L(1, 19.35), T2 = L(2, 20.9), T3 = L(3, 19.9), T4 = L(4, 24.0), T5 = L(5, 16.0);
+  // f0: burro de carga (anda ao lado)
+  const burro = fazBurro();
+  carro(L(0, 20.25), T0 - 0.55, -1.7, Z.pista + 0.25, burro.g, { anima: (c) => animarPernas(burro.pernas, c.d, c.amp, 1.3) });
+  // r1: trem de 1854
+  const trem1 = (de, ate, cor) => {
+    const lo = fazLocoVapor({ cor }), te = fazTender(), va = fazVagaoPassageiro({ cor: C.terra, seed: 5 });
+    const x0 = 0.9;
+    const cl = carro(de, ate, x0, Z.pista, lo.g, { assento: lo.assento, chamine: lo.chamine, anima: (c) => { girarRodas(lo.rodas, c.d); const a = -c.d / 0.44; lo.biela.position.set(Math.cos(a) * 0.2, 0.44 + Math.sin(a) * 0.2, 0.48); } });
+    carro(de + 0.12, ate, x0 - 2.75, Z.pista, te.g, { anima: (c) => girarRodas(te.rodas, c.d) });
+    carro(de + 0.24, ate, x0 - 5.35, Z.pista, va.g, { anima: (c) => girarRodas(va.rodas, c.d) });
+    return cl;
+  };
+  const locoA = trem1(T0, T1 - 0.45, C.verdeV);
+  // f2: trem do café
+  const lo2 = fazLocoVapor({ cor: '#6E2F2A' });
+  const locoB = carro(T1, T2 - 0.45, 0.9, Z.pista, lo2.g, { assento: lo2.assento, chamine: lo2.chamine, anima: (c) => { girarRodas(lo2.rodas, c.d); const a = -c.d / 0.44; lo2.biela.position.set(Math.cos(a) * 0.2, 0.44 + Math.sin(a) * 0.2, 0.48); } });
+  for (let i = 0; i < 3; i++) { const v = fazVagaoCafe(20 + i); carro(T1 + 0.12 * (i + 1), T2 - 0.45, 0.9 - 3.1 - i * 2.75, Z.pista, v.g, { anima: (c) => girarRodas(v.rodas, c.d) }); }
+  // r3: carro de 1928
+  const c28 = fazCarro1928();
+  const carro28 = carro(T2, T3 - 0.4, 0.5, Z.pista, c28.g, { assento: c28.assento, anima: (c) => { girarRodas(c28.rodas, c.d); c28.g.position.y = Math.abs(Math.sin(c.d * 2.3)) * 0.035 * c.amp; } });
+  // r4: carro dos anos 60
+  const c60 = fazCarro1960(C.rio, C.papel, 7);
+  const carro60 = carro(T3, T4 - 0.4, 0.36, Z.pista, c60.g, { assento: c60.assento, anima: (c) => { girarRodas(c60.rodas, c.d); c60.g.position.y = Math.abs(Math.sin(c.d * 1.7)) * 0.015 * c.amp; } });
+  // r4: engarrafamento (carros que aparecem em volta)
+  const jam = [
+    [L(4, 16.7), 4.4, Z.pista, () => fazCarro1960(C.terra, C.papel, 1)], [L(4, 16.9), -4.0, Z.pista, () => fazCarro1960(C.ipe, C.tinta2, 2)],
+    [L(4, 17.1), 4.2, Z.lado + 0.15, () => fazOnibus()], [L(4, 17.3), -3.7, Z.lado + 0.15, () => fazCaminhao60('#7FB6D6')],
+    [L(4, 17.5), 8.0, Z.lado + 0.15, () => fazCarro1960(C.mata, C.papel, 3)], [L(4, 17.7), -7.6, Z.lado + 0.15, () => fazCarro1960('#E07A5F', C.papel, 4)],
+    [L(4, 17.9), 8.1, Z.pista, () => fazCarro1960('#7E5A9B', C.papel, 5)], [L(4, 18.1), -7.7, Z.pista, () => fazCarro1960(C.rio, C.ipe, 6)],
+  ];
+  for (const [de, x, z, f] of jam) { const k = f(); carro(de, T4 - 0.9, x, z, k.g, { anima: (c) => girarRodas(k.rodas, c.d) }); }
+  const buzinas = [[L(4, 17.6), 4.4, 'Bi-bi!'], [L(4, 18.5), -3.9, 'Fom-fom!'], [L(4, 19.6), 3.6, 'Biii!'], [L(4, 20.8), -4.4, 'Fom!'], [L(4, 21.7), 4.6, 'Bi-bi!']];
+  for (const [de, x, txt] of buzinas) carro(de, de + 2.2, x + 0.6, Z.lado + 0.4, (() => { const b = balaoFala(txt); b.position.y = 2.2; return b; })());
+  // r5: trem de minério de Carajás
+  const ld = fazLocoDiesel({ cor: C.tinta2, faixa: C.ipe });
+  const locoC = carro(T4, T5 - 0.45, -0.3, Z.pista, ld.g, { assento: ld.assento, anima: (c) => girarRodas(ld.rodas, c.d) });
+  const comp5 = [];
+  for (let i = 0; i < 5; i++) {
+    const x = -0.3 - 3.35 - i * 2.65;
+    if (i === 0) {
+      const v = fazVagaoMinerio(30); carro(T4 + 0.12, L(5, 13.9), x, Z.pista, v.g, { anima: (c) => girarRodas(v.rodas, c.d) });
+      const p = fazVagaoPassageiro({ cor: '#C9CED3', teto: '#7D8188', faixa: C.rio, vidro: '#DDEFF7', larg: 2.5, seed: 9 }); carro(L(5, 14.15), T5 - 0.45, x, Z.pista, p.g, { anima: (c) => girarRodas(p.rodas, c.d) });
+    } else if (i === 2) { const v = fazVagaoCaixa(C.rio, 31, false); carro(T4 + 0.12 * (i + 1), T5 - 0.45, x, Z.pista, v.g, { anima: (c) => girarRodas(v.rodas, c.d) }); }
+    else { const v = fazVagaoMinerio(30 + i); carro(T4 + 0.12 * (i + 1), T5 - 0.45, x, Z.pista, v.g, { anima: (c) => girarRodas(v.rodas, c.d) }); }
+  }
+  // f6: vapor → elétrico, depois o caminhão; o trem segue até o terminal
+  const lo3 = fazLocoVapor({ cor: C.verdeV });
+  const locoD = carro(T5, L(6, 3.3), 0.9, Z.pista, lo3.g, { assento: lo3.assento, chamine: lo3.chamine, anima: (c) => { girarRodas(lo3.rodas, c.d); const a = -c.d / 0.44; lo3.biela.position.set(Math.cos(a) * 0.2, 0.44 + Math.sin(a) * 0.2, 0.48); } });
+  const S_SOLTA = L(6, 19.3), soltar = freio(S_SOLTA, 2.4), adianta = (S) => 3.5 * sstep(L(6, 9.7), L(6, 12.2), S);
+  const le = fazLocoDiesel({ cor: C.rio, faixa: C.papel, pantografo: true });
+  const locoE = carro(L(6, 3.5), S_FIM + 60, -1.25, Z.pista, le.g, { assento: le.assento, solta: soltar, mov: adianta, anima: (c) => girarRodas(le.rodas, c.d) });
+  for (let i = 0; i < 4; i++) { const v = fazVagaoCaixa([C.terra, C.ipe, C.mata, '#7FB6D6'][i], 40 + i, true); carro(L(6, 3.6) + i * 0.12, S_FIM + 60, -1.25 - 3.35 - i * 2.65, Z.pista, v.g, { solta: soltar, mov: adianta, anima: (c) => girarRodas(v.rodas, c.d) }); }
+  const cam = fazCaminhao();
+  const caminhao = carro(L(6, 8.9), S_FIM + 60, -1.52, Z.lado + 0.15, cam.g, { assento: cam.assento, anima: (c) => girarRodas(cam.rodas, c.d) });
+  const entrega = caixas(); carro(L(6, 25.2), S_FIM + 60, 2.6, Z.frente + 0.2, entrega);
+  // fumaça
+  const fumantes = [locoA, locoB, locoD];
+  const puffs = [];
+  for (let i = 0; i < 12; i++) {
+    const n = nuvem(900 + i, 0.32); const mat = matNuvem.clone(); mat.emissiveIntensity = 0.2; mat.transparent = true; mat.depthWrite = false;
+    n.traverse((o) => { if (o.isMesh) { o.material = mat; o.castShadow = false; } }); n.visible = false; mundo.add(n); puffs.push({ g: n, mat });
+  }
+
+  /* ---------- Cronos e suas poses ---------- */
+  const cronos = fazCronos();
+  const cPiv = new THREE.Group(); cPiv.position.set(0, -R, 0); const cSeg = new THREE.Group(); cPiv.add(cSeg); cSeg.add(cronos.raiz); mundo.add(cPiv);
+  const POSES = [
+    { S: -99, anda: true, x: 0.15, z: Z.pista + 0.05 },
+    { S: L(0, 20.2), anda: true, x: 0.35, z: Z.pista + 0.0 },
+    { S: T0 + 0.35, car: locoA }, { S: T1 + 0.35, car: locoB }, { S: T2 + 0.35, car: carro28 }, { S: T3 + 0.35, car: carro60 },
+    { S: T4 + 0.35, car: locoC }, { S: T5 + 0.35, car: locoD }, { S: L(6, 3.75), car: locoE }, { S: L(6, 9.3), car: caminhao },
+  ];
+  const balao = balaoChocolate(); cSeg.add(balao); balao.visible = false;
+
+  function poseEm(p) {
+    if (p.anda) return { w: 0, x: p.x, y: Math.sqrt(R * R - p.z * p.z), z: p.z, anda: true };
+    const c = p.car, ys = Math.sqrt(R * R - c.z * c.z);
+    return { w: c.w0, x: c.assento.x, y: ys + c.assento.y, z: c.z - 0.02, anda: false };
+  }
+
+  /* ---------- céu: nuvens, sol, morros distantes ---------- */
+  const ceuG = new THREE.Group(); scene.add(ceuG);
+  const nuvens = [];
+  for (let i = 0; i < 9; i++) { const n = nuvem(70 + i, 0.9 + rnd2() * 0.9); const p = new THREE.Group(); p.position.set(0, -R, -9 - rnd2() * 3); const s = new THREE.Group(); s.position.y = R + 4.5 + rnd2() * 7; s.add(n); p.add(s); ceuG.add(p); nuvens.push({ p, a: i * 0.72 + rnd2() * 0.4, k: 0.18 + rnd2() * 0.12 }); }
+  const morros = (() => {
+    const pts = [], n = 260, Rm = R + 0.3;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; const h = 0.9 + Math.sin(a * 9) * 0.45 + Math.sin(a * 23 + 1) * 0.3 + Math.sin(a * 41 + 2) * 0.15; pts.push([Math.sin(a) * (Rm + h), Math.cos(a) * (Rm + h)]); }
+    const r = new Rec(); r.add(pts, '#FFFFFF');
+    const g = r.montar({ borda: 0, sombra: false });
+    const m = g.children[0]; m.material = new THREE.MeshStandardMaterial({ vertexColors: true, map: papelTex, roughness: 1, metalness: 0, color: 0xffffff });
+    const p = new THREE.Group(); p.position.set(0, -R, -6.5); p.add(g); scene.add(p); return { p, m };
+  })();
+  const solG = (() => {
+    const r = new Rec(); r.circ(0, 0, 0.95, C.ipe, { n: 32 }); r.circ(0, 0, 0.72, '#F7C955', { z: 1, n: 32 });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; r.poly([[Math.cos(a - 0.11) * 1.08, Math.sin(a - 0.11) * 1.08], [Math.cos(a) * 1.6, Math.sin(a) * 1.6], [Math.cos(a + 0.11) * 1.08, Math.sin(a + 0.11) * 1.08]], C.ipe, { z: 0 }); }
+    const g = r.montar({ borda: 0.07, sombra: false }); scene.add(g); return g;
+  })();
+
+  /* ---------- paleta do céu ---------- */
+  const CEU = [
+    [L(0, 0), ['#7FC1E6', '#BFE1F0', '#F3EBD2']],
+    [L(0, 11.0), ['#D7AE76', '#EBCF9C', '#F7E7C4']],
+    [L(1, 0), ['#93C4DE', '#CFE3E6', '#F4EAD0']],
+    [L(2, 0), ['#76B6DF', '#B9DDEE', '#EEF2DE']],
+    [L(3, 0), ['#8DBFD4', '#CBE0E0', '#EAF0E4']],
+    [L(4, 0), ['#64ACE2', '#A9D4EE', '#E8F1EC']],
+    [L(4, 16.0), ['#8FAFC4', '#C3D3DA', '#E9E6DA']],
+    [L(5, 0), ['#86C1C0', '#C3E0D2', '#EEF0D8']],
+    [L(6, 0), ['#7DBBE3', '#BCDDEF', '#F3EDD6']],
+    [L(6, 16.0), ['#E9A56C', '#F4C891', '#FBE6BE']],
+  ];
+  const ceuEl = document.getElementById('ceu'), tmpA = new THREE.Color(), tmpB = new THREE.Color();
+  let ceuUlt = '';
+  function corCeu(S) {
+    let i = 0; for (let k = 0; k < CEU.length; k++) if (S >= CEU[k][0]) i = k;
+    const t = i > 0 ? sstep(CEU[i][0], CEU[i][0] + 2.4, S) : 1, ant = CEU[Math.max(0, i - 1)][1], at = CEU[i][1];
+    return at.map((h, j) => { tmpA.set(ant[j]); tmpB.set(h); return '#' + tmpA.lerp(tmpB, t).getHexString(); });
+  }
+
+  /* ---------- enquadramento ---------- */
+  const VFOV = 32, ELEV = 12 * Math.PI / 180;
+  let pxu = 36;
+  function enquadrar() {
+    const W = innerWidth, H = innerHeight, asp = W / H;
+    renderer.setSize(W, H, false);
+    camera.aspect = asp;
+    const hw = asp <= 0.5 ? 4.7 : asp >= 1.78 ? 8.6 : lerp(4.7, 8.6, (asp - 0.5) / 1.28);
+    const tf = Math.tan(VFOV / 2 * Math.PI / 180), d = hw / (tf * asp);
+    pxu = H / (2 * d * tf);
+    const topoPainel = innerHeight - painel.offsetHeight;
+    const retrato = asp < 1;
+    let yAlvo = topoPainel - (retrato ? 3.1 : 2.25) * pxu;
+    yAlvo = clamp(yAlvo, H * 0.42, H * 0.7);
+    const ndcAlvo = 1 - 2 * yAlvo / H;
+    const T = new THREE.Vector3(0, 0, Z.pista), base = new THREE.Vector3(0, 0, Z.pista), v = new THREE.Vector3();
+    for (let i = 0; i < 4; i++) {
+      camera.position.set(T.x, T.y + d * Math.sin(ELEV), T.z + d * Math.cos(ELEV));
+      camera.lookAt(T); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      v.copy(base).project(camera);
+      T.y += (v.y - ndcAlvo) * d * tf / Math.cos(ELEV);
+    }
+    camera.position.set(T.x, T.y + d * Math.sin(ELEV), T.z + d * Math.cos(ELEV)); camera.lookAt(T); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    // beira visível do globo
+    const ndcPainel = 1 - 2 * topoPainel / H;
+    borda = 1.2;
+    for (let a = 0.05; a < 1.4; a += 0.01) {
+      v.set(R * Math.sin(a), R * Math.cos(a) - R + 0.7, Z.pista).project(camera);
+      if (v.x > 1.0 || v.y < ndcPainel) { borda = a - 0.02; break; }
+    }
+    // sol no canto de cima à esquerda
+    const sp = new THREE.Vector3(retrato ? -0.5 : -0.62, retrato ? 0.66 : 0.6, 0.5).unproject(camera).sub(camera.position).normalize();
+    const dist = (camera.position.z + 14) / -sp.z;
+    solG.position.copy(camera.position).addScaledVector(sp, dist);
+    solG.scale.setScalar(retrato ? 1.0 : 0.85);
+    // carimbo
+    const raiz = document.documentElement.style;
+    if (retrato) {
+      const sb = solG.position.clone().add(new THREE.Vector3(0, -1.7, 0)).project(camera), solBaixo = (1 - sb.y) / 2 * H;
+      const topoObj = yAlvo - 4.6 * pxu, cy = Math.max(solBaixo + 52, (88 + topoObj) / 2);
+      raiz.setProperty('--carimbo-y', cy + 'px'); raiz.setProperty('--carimbo-tam', clamp(W * 0.12, 34, 58) + 'px');
+      raiz.setProperty('--cartaz-top', Math.max(84, solBaixo + 2) + 'px');
+    } else {
+      raiz.setProperty('--carimbo-y', '58px'); raiz.setProperty('--carimbo-tam', clamp(H * 0.065, 30, 50) + 'px');
+      raiz.setProperty('--cartaz-top', '14px');
+    }
+    ultS = null;
+  }
+
+  /* ---------- desenho de um instante S ---------- */
+  let ultS = null;
+  const ctx = { S: 0, d: 0, amp: 1, dOwn: 0 };
+  function desenhar(S, dt, rodando) {
+    if (S === ultS && !rodando) return;
+    ultS = S;
+    const fi = phi(S), d = fi * R, v = vAt(S), amp = clamp(v / 0.45);
+    centro.rotation.z = fi % (Math.PI * 2);
+    pintarGlobo(fi);
+    // subida da serra
+    mundo.rotation.z = REDUZ ? 0 : 0.085 * (sstep(L(3, 4.4), L(3, 6.2), S) - sstep(L(3, 9.4), L(3, 11.2), S));
+    // faixas
+    for (const p of pedacosM) { const w0 = p.a0 - fi; const vis = w0 < borda + 0.5 && w0 + PEDACO > -borda - 0.5; p.piv.visible = vis; if (vis) p.piv.rotation.z = -w0; }
+    // itens
+    for (const it of itens) {
+      const w = it.A - fi + (it.vel ? it.vel * (S - it.S) / R : 0);
+      if (w > borda + 0.4 || w < -borda - 0.4) { it.piv.visible = false; continue; }
+      let p = popAng(w);
+      if (it.de !== undefined) p = Math.min(p, popTempo(S, it.de, it.ate ?? 1e9, 0.5, 0.4));
+      if (p <= 0.001) { it.piv.visible = false; continue; }
+      it.piv.visible = true; it.piv.rotation.z = -w;
+      it.dobra.rotation.x = -Math.PI / 2 * (1 - (it.de !== undefined ? p : volta(p)));
+      if (it.anima) { ctx.S = S; ctx.dOwn = it.vel * S; it.anima(ctx); }
+    }
+    plano.pintar(sstep(L(3, 16.6), L(3, 17.9), S), sstep(L(3, 17.9), L(3, 19.0), S));
+    // veículos
+    for (const c of carros) {
+      const p = popTempo(S, c.de, c.ate);
+      if (p <= 0.001) { c.piv.visible = false; continue; }
+      c.piv.visible = true;
+      const solto = c.solta ? c.solta(S) : 0;
+      c.w = c.w0 - solto + (c.mov ? c.mov(S) / R : 0);
+      c.piv.rotation.z = -c.w;
+      c.dobra.rotation.x = -Math.PI / 2 * (1 - p);
+      if (c.anima) { ctx.S = S; ctx.d = d - solto * R; ctx.amp = c.solta && S > S_SOLTA + 2.4 ? 0 : amp; c.anima(ctx); }
+    }
+    // fumaça (determinística em S)
+    let pi = 0;
+    for (const c of fumantes) {
+      if (!c.piv.visible || S < c.de + 0.5 || S > c.ate + 0.3) continue;
+      const base = Math.floor((S - c.de) / 0.34);
+      for (let k = base; k > base - 8 && pi < puffs.length; k--) {
+        const s0 = c.de + k * 0.34, age = S - s0; if (age < 0 || age > 2.6 || k < 0) continue;
+        const u = age / 2.6, pf = puffs[pi++];
+        const cx = c.cham[0], cy = c.cham[1];
+        const ang = -c.w, r0 = Math.sqrt(R * R - c.z * c.z);
+        const lx = cx - age * (0.5 + v * 0.3) + Math.sin(k * 2.3) * 0.15, ly = cy + age * 0.5 + u * u * 0.25;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        pf.g.position.set(lx * ca - (r0 + ly) * sa, -R + lx * sa + (r0 + ly) * ca, c.z - 0.25 - u * 0.3);
+        pf.g.rotation.z = ang + k * 0.7;
+        pf.g.scale.setScalar(0.45 + 1.1 * (1 - Math.pow(1 - u, 2)));
+        pf.mat.opacity = (1 - u * u) * 0.92;
+        pf.g.visible = true;
+      }
+    }
+    for (; pi < puffs.length; pi++) puffs[pi].g.visible = false;
+    // Cronos
+    let i = 0; for (let k = 0; k < POSES.length; k++) if (S >= POSES[k].S) i = k;
+    const atual = poseEm(POSES[i]), ant = poseEm(POSES[Math.max(0, i - 1)]);
+    const u = i > 0 ? clamp((S - POSES[i].S) / 0.7) : 1, ue = u * u * (3 - 2 * u);
+    const solto = POSES[i].car && POSES[i].car.solta ? POSES[i].car.solta(S) : 0;
+    const w = lerp(ant.w, atual.w, ue) - solto * ue;
+    cPiv.rotation.z = -w;
+    const arco = ant.anda && atual.anda ? 0 : 1.05;
+    cSeg.position.set(lerp(ant.x, atual.x, ue), lerp(ant.y, atual.y, ue) + Math.sin(Math.PI * u) * arco, lerp(ant.z, atual.z, ue));
+    cronos.raiz.scale.z = lerp(ant.anda ? 1 : 0.5, atual.anda ? 1 : 0.5, ue);
+    const andando = atual.anda && (u >= 1 || ant.anda), pulando = u < 1 && !(ant.anda && atual.anda);
+    cronos.pT.visible = cronos.pF.visible = andando || pulando;
+    const f = d / 1.45 * Math.PI * 2, a2 = andando ? amp : 0;
+    cronos.pF.rotation.z = Math.sin(f) * 0.42 * a2; cronos.pT.rotation.z = -Math.sin(f) * 0.42 * a2;
+    cronos.bF.rotation.z = -Math.sin(f) * 0.32 * a2 + (pulando ? 0.9 : 0); cronos.bT.rotation.z = Math.sin(f) * 0.3 * a2 + (pulando ? -0.5 : 0);
+    cronos.corpo.position.y = andando ? Math.abs(Math.sin(f)) * 0.045 * a2 : 0;
+    // balão do chocolate (começo e fim)
+    const pb = Math.max(popTempo(S, 0.35, 6.3, 0.5, 0.4), popTempo(S, L(6, 26.0), S_FIM + 99, 0.5, 0.4));
+    const fimB = S > L(6, 20);
+    balao.visible = pb > 0.01; balao.scale.setScalar(1.05 * Math.max(0.001, pb)); if (fimB) balao.scale.x *= -1;
+    balao.position.set(fimB ? -0.95 : (atual.anda ? 1.05 : 1.2), 2.55, 0.3);
+    // céu
+    const cs = corCeu(S), k = cs.join();
+    if (k !== ceuUlt) { ceuUlt = k; ceuEl.style.background = `linear-gradient(180deg, ${cs[0]} 0%, ${cs[1]} 58%, ${cs[2]} 100%)`; tmpA.set(cs[2]).lerp(tmpB.set('#7FA58A'), 0.5); morros.m.material.color.copy(tmpA); hemi.color.set(cs[1]).lerp(tmpB.set('#FFF4E0'), 0.6); }
+    morros.p.rotation.z = fi * 0.45;
+    for (const n of nuvens) n.p.rotation.z = -(n.a - fi * n.k - S * 0.004);
+    solG.rotation.z = -S * 0.05;
+    renderer.render(scene, camera);
+  }
+
+  return { desenhar, enquadrar, info: () => ({ ...renderer.info.render, geometrias: renderer.info.memory.geometries, itens: itens.length, carros: carros.length }) };
+}
+</script>
+</body>
+</html>
