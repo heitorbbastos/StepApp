@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Piloto do StepQuest 2027: o capítulo Pirâmides em treze momentos curtos, com a pirâmide de papel que se abre na planificação.">
+<meta name="theme-color" content="#256D69">
+<meta name="robots" content="noindex">
+<title>Pirâmides · piloto StepQuest 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================================
+   STEPQUEST 2027 — CAMADA GERAL (identidade): tokens + moldura. Vale para TODO capítulo.
+   O que é do assunto (cor e material do palco, controles próprios) mora no CSS do capítulo,
+   que só redefine os tokens --palco-* e acrescenta os controles dele. Ver docs/IDENTIDADE-VISUAL-2027.md
+   ===================================================================================== */
+:root{
+  /* cor: base do caderno (fixa) */
+  --papel:#FBF4E2; --cartao:#FFFDF7; --linha:#E6D9B8; --tinta:#27304A; --tinta2:#6A6F85;
+  /* cor: funcionais (fixas) */
+  --ouro:#F2B134; --ouro-fundo:#B67F12; --ok:#2F8F57; --ok-suave:#DDF1E3; --erro:#C9523F; --erro-suave:#FBE3DD; --pedido:#FFF1C9; --pedido-borda:#EFD184;
+  /* cor: a matéria (cada matéria redefine estas três) */
+  --mat:#2F8FDB; --mat-forte:#1B6DB3; --mat-suave:#DCEEFB;
+  /* cor: o palco (cada ASSUNTO redefine estas três) */
+  --palco:#256D69; --palco-fundo:#0A2826; --palco-vidro:rgba(15,55,52,.62);
+  /* tipo */
+  --f-titulo:'Grandstander', system-ui, sans-serif; --f-texto:'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  --f-leg:clamp(16px, 1.55vw, 23px); --f-ui:clamp(13.5px, 1.1vw, 17px);
+  /* espaço, raio, sombra */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px;
+  --raio-p:6px; --raio-m:12px; --raio:16px; --raio-pilula:99px;
+  --degrau:0 3px 0;                       /* a "sombra de papel": um degrau duro, nunca borrão cinza */
+  /* movimento */
+  --dur-rapida:.12s; --dur:.25s; --dur-media:.35s; --dur-lenta:.6s;
+  --curva:cubic-bezier(.2,.8,.2,1); --curva-pulo:cubic-bezier(.3,1.6,.5,1);
+  /* moldura */
+  --coluna:clamp(300px, 32vw, 470px); --barra:46px;
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .15  0 0 0 0 .12  0 0 0 0 .08  0 0 0 .07 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ height:100%; margin:0; }
+body{ background:var(--papel) var(--grao); color:var(--tinta); overflow:hidden; overscroll-behavior:none;
+  font:400 var(--f-ui)/1.4 var(--f-texto); -webkit-font-smoothing:antialiased; }
+button,input,textarea{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline:3px solid var(--mat); outline-offset:2px; }
+[hidden]{ display:none !important; }
+
+#app{ position:fixed; inset:0; height:100dvh; display:grid; grid-template-columns:minmax(0,1fr) var(--coluna); grid-template-rows:minmax(0,1fr) var(--barra);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+/* ---------------- palco ---------------- */
+#palco{ position:relative; margin:10px 0 6px 10px; border-radius:var(--raio); overflow:hidden; background:var(--palco);
+  box-shadow:0 1px 0 #fff inset, 0 10px 24px -12px rgba(39,48,74,.55), 0 0 0 1px rgba(39,48,74,.18); touch-action:none; user-select:none; -webkit-user-select:none; }
+#palco canvas, #palco svg.p2d{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+#palco::after{ content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(10,40,38,.34) 100%); }
+#rotulos{ position:absolute; inset:0; pointer-events:none; z-index:2; }
+.rot{ position:absolute; left:0; top:0; transform:translate(-50%,-50%); white-space:nowrap; font:800 clamp(12px,1.15vw,17px)/1 var(--f-titulo);
+  background:var(--cartao); color:var(--tinta); padding:.42em .62em .36em; border-radius:6px; box-shadow:0 2px 0 rgba(39,48,74,.28); opacity:0; transition:opacity var(--dur); }
+.rot.on{ opacity:1; }
+.rot.num{ background:var(--ouro); border-radius:50%; min-width:1.9em; height:1.9em; padding:0; display:grid; place-items:center; box-shadow:0 2px 0 var(--ouro-fundo); }
+.rot.atras{ opacity:.5; transform:translate(-50%,-50%) scale(.82); }
+.rot.fino{ background:rgba(255,253,247,.92); font-weight:600; font-size:clamp(11px,1vw,14.5px); }
+
+#nome{ position:absolute; z-index:3; left:50%; top:clamp(10px,3%,26px); transform:translateX(-50%) rotate(-1.2deg); margin:0; pointer-events:none;
+  font:800 clamp(17px,2.1vw,30px)/1 var(--f-titulo); background:var(--cartao); padding:.42em .7em .34em; border-radius:5px;
+  box-shadow:0 3px 0 rgba(39,48,74,.3); white-space:nowrap; }
+#nome::before{ content:''; position:absolute; top:-.42em; left:50%; width:3em; height:.8em; margin-left:-1.5em; background:rgba(242,177,52,.7); transform:rotate(3deg); }
+#contador{ position:absolute; z-index:3; left:clamp(10px,2%,22px); top:clamp(10px,3%,22px); display:flex; align-items:baseline; gap:.35em; pointer-events:none;
+  font:800 clamp(14px,1.3vw,19px)/1 var(--f-titulo); color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+#contador b{ font-size:2.6em; color:var(--ouro); display:inline-block; }
+#contador b.pulo{ animation:pulo var(--dur-media) var(--curva-pulo); }
+@keyframes pulo{ 40%{ transform:scale(1.35) translateY(-3px); } }
+#fonte{ position:absolute; z-index:3; left:14px; bottom:10px; margin:0; font-size:clamp(10px,.82vw,12.5px); color:rgba(255,255,255,.86); max-width:70%; pointer-events:none; text-shadow:0 1px 0 rgba(0,0,0,.3); }
+#dica-gire{ position:absolute; z-index:3; right:14px; top:clamp(10px,3%,22px); font-size:clamp(11px,.9vw,13.5px); font-weight:700; color:#fff; background:rgba(15,55,52,.55); padding:.35em .7em; border-radius:var(--raio-pilula); pointer-events:none; transition:opacity .4s; }
+#dica-gire.some{ opacity:0; }
+
+#controles{ position:absolute; z-index:4; left:0; right:0; bottom:clamp(8px,2.4%,20px); display:flex; justify-content:center; align-items:center; gap:clamp(8px,1.4vw,22px); flex-wrap:wrap; padding:0 12px; pointer-events:none; }
+#controles > *{ pointer-events:auto; }
+
+.cesto{ position:absolute; z-index:3; top:22%; bottom:24%; width:clamp(92px,17%,190px); border:3px dashed rgba(255,255,255,.75); border-radius:18px; background:rgba(15,55,52,.3);
+  color:#fff; font:800 clamp(14px,1.5vw,22px)/1.15 var(--f-titulo); display:grid; place-items:center; text-align:center; padding:8px; transition:background .15s, transform .15s; }
+.cesto.esq{ left:2.5%; } .cesto.dir{ right:2.5%; }
+.cesto.alvo{ background:rgba(242,177,52,.5); transform:scale(1.04); }
+.cesto.sim{ background:rgba(47,143,87,.75); border-style:solid; } .cesto.nao{ background:rgba(201,82,63,.7); }
+
+/* folha de papel sobre o palco (ligar, escolha, caderno) */
+#folha{ position:absolute; z-index:5; --mf:clamp(10px,4%,44px); left:clamp(12px,6%,90px); right:clamp(12px,6%,90px); top:50%; max-height:calc(100% - 2 * var(--mf)); display:flex; flex-direction:column; background:var(--cartao) var(--grao); border-radius:8px; padding:clamp(12px,2vw,28px);
+  box-shadow:0 2px 0 rgba(39,48,74,.25), 0 22px 40px -18px rgba(0,0,0,.55); transform:translateY(-50%) rotate(-.5deg); overflow:hidden; }
+#folha h2{ margin:0 0 .5em; font:800 clamp(17px,1.9vw,27px)/1.1 var(--f-titulo); }
+#folha .corpo{ flex:1; min-height:0; position:relative; }
+.ligar{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1.4vw,16px) clamp(60px,14vw,220px); align-content:center; }
+.ligar button{ display:flex; align-items:center; justify-content:center; gap:.6em; border:2px solid var(--linha); background:#fff; border-radius:var(--raio-m); min-height:clamp(46px,8vh,76px); font-weight:700; font-size:clamp(14px,1.35vw,20px); box-shadow:0 3px 0 var(--linha); position:relative; z-index:1; }
+.ligar button svg{ width:2em; height:2em; fill:var(--mat-suave); stroke:var(--tinta); stroke-width:2.2; stroke-linejoin:round; }
+.ligar button.sel{ border-color:var(--mat); box-shadow:0 3px 0 var(--mat); background:var(--mat-suave); }
+.ligar button.feito{ border-color:var(--ok); box-shadow:0 3px 0 var(--ok); background:var(--ok-suave); }
+.ligar button.treme, .opc.treme, .lac.treme{ animation:treme var(--dur-media); }
+@keyframes treme{ 25%{ transform:translateX(-6px); } 75%{ transform:translateX(6px); } }
+#fios{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#fios line{ stroke:var(--ok); stroke-width:4; stroke-linecap:round; }
+.opcoes{ display:grid; gap:clamp(7px,1.2vh,14px); align-content:center; }
+.opc{ text-align:left; border:2px solid var(--linha); background:#fff; border-radius:var(--raio-m); padding:.7em .9em; font-size:clamp(13.5px,1.3vw,19px); line-height:1.3; box-shadow:0 3px 0 var(--linha); display:flex; gap:.7em; align-items:flex-start; }
+.opc i{ font:800 1em/1.3 var(--f-titulo); font-style:normal; color:var(--mat); }
+.opc.certa{ border-color:var(--ok); background:var(--ok-suave); box-shadow:0 3px 0 var(--ok); }
+.opc.errada{ border-color:var(--erro); background:var(--erro-suave); box-shadow:0 3px 0 var(--erro); opacity:.85; }
+
+/* ---------------- coluna ---------------- */
+#coluna{ display:flex; flex-direction:column; min-height:0; padding:12px 14px 6px 16px; gap:10px; }
+.prof{ display:flex; align-items:center; gap:10px; }
+.prof .rosto{ color:#fff; width:clamp(34px,3.2vw,46px); aspect-ratio:1; border-radius:50%; background:var(--mat); display:grid; place-items:center; flex:none; box-shadow:0 2px 0 rgba(39,48,74,.3); }
+.prof .rosto svg{ width:62%; height:62%; }
+.prof .quem{ flex:1; min-width:0; line-height:1.15; }
+.prof .quem b{ font:800 1.05em/1 var(--f-titulo); display:block; white-space:nowrap; }
+.prof .quem span{ color:var(--tinta2); font-size:.9em; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chave{ border:1.5px solid var(--linha); background:var(--cartao); border-radius:var(--raio-pilula); padding:.3em .6em; font-size:.8em; font-weight:700; display:flex; align-items:center; gap:.35em; white-space:nowrap; }
+.chave[aria-pressed=true]{ background:var(--tinta); color:var(--cartao); border-color:var(--tinta); }
+.chave svg{ width:1.1em; height:1.1em; }
+
+#legenda{ flex:0 1 auto; min-height:0; max-height:60%; overflow:hidden; font-size:var(--f-leg); line-height:1.42; position:relative; scroll-behavior:smooth; }
+#legenda p{ margin:0; }
+#legenda .w{ color:#767B92; transition:color var(--dur-rapida); border-radius:4px; cursor:pointer; }
+#legenda .w.dito{ color:var(--tinta); }
+#legenda .w.k{ font-weight:700; }
+#legenda .w.k.dito{ color:var(--mat-forte); }
+#legenda .w.vez{ background:linear-gradient(transparent 58%, rgba(242,177,52,.75) 58%); color:var(--tinta); }
+#legenda.ler .w{ color:var(--tinta); } #legenda.ler .w.k{ color:var(--mat-forte); }
+#legenda .revendo{ display:inline-block; font:800 .72em/1 var(--f-titulo); background:var(--ouro); padding:.35em .6em .3em; border-radius:5px; margin-bottom:.5em; }
+#legenda .lac{ display:inline-block; min-width:5.2em; margin:0 .12em .12em; text-align:center; border:0; border-bottom:3px solid var(--mat); background:var(--mat-suave); border-radius:6px 6px 0 0; padding:0 .3em; font-weight:700; line-height:1.3; }
+#legenda .lac.cheia{ background:#fff; } #legenda .lac.certa{ background:var(--ok-suave); border-color:var(--ok); } #legenda .lac.vez{ outline:2px dashed var(--mat); outline-offset:2px; }
+
+#acao{ flex:0 0 auto; display:flex; flex-direction:column; gap:8px; }
+.pedido{ background:var(--pedido); border:1.5px solid var(--pedido-borda); border-radius:var(--raio-m); padding:.6em .8em; font-weight:700; line-height:1.3; }
+.pedido small{ display:block; font-weight:400; margin-top:.3em; }
+.pergunta{ font-weight:700; line-height:1.3; font-size:1.06em; }
+.campo{ display:flex; gap:8px; }
+.campo input, .campo textarea{ flex:1; min-width:0; border:2px solid var(--tinta); border-radius:10px; background:#fff; padding:.5em .7em; font-size:1.1em; resize:none; }
+.campo input.num{ max-width:6.5em; font:800 1.5em/1 var(--f-titulo); text-align:center; }
+.bt{ border:0; border-radius:10px; background:var(--tinta); color:var(--cartao); font-weight:700; padding:.6em 1.05em; box-shadow:0 3px 0 #10162A; white-space:nowrap; }
+.bt:active{ transform:translateY(2px); box-shadow:0 1px 0 #10162A; }
+.bt.claro{ background:var(--cartao); color:var(--tinta); box-shadow:0 3px 0 var(--linha); border:1.5px solid var(--linha); }
+.bt.ouro{ background:var(--ouro); color:var(--tinta); box-shadow:0 3px 0 var(--ouro-fundo); }
+.bt:disabled{ opacity:.45; cursor:default; }
+.botoes{ display:flex; gap:8px; flex-wrap:wrap; }
+.retorno{ border-radius:var(--raio-m); padding:.6em .8em; line-height:1.32; background:var(--cartao); border:1.5px solid var(--linha); }
+.retorno.ok{ background:var(--ok-suave); border-color:#A9D9B9; } .retorno.nao{ background:var(--erro-suave); border-color:#EDB7AC; }
+.retorno b{ font-weight:700; } .retorno small{ display:block; margin-top:.35em; color:var(--tinta2); }
+.banco{ display:flex; flex-wrap:wrap; gap:7px; }
+.banco button{ border:2px solid var(--linha); background:#fff; border-radius:9px; padding:.35em .75em; font-weight:700; box-shadow:0 3px 0 var(--linha); }
+.banco button:disabled{ opacity:.3; box-shadow:none; }
+.ganho{ font:800 1em/1 var(--f-titulo); color:#9A6A05; }
+
+/* ---------------- barra ---------------- */
+#barra{ grid-column:1 / -1; display:flex; align-items:center; gap:clamp(8px,1.4vw,20px); padding:0 14px 4px; min-width:0; }
+#trilho{ display:flex; align-items:center; margin:0; padding:0; list-style:none; flex:0 1 auto; min-width:0; }
+#trilho li{ display:flex; align-items:center; }
+#trilho li + li::before{ content:''; width:clamp(6px,1.3vw,20px); height:3px; background:var(--linha); }
+#trilho li.feito + li::before, #trilho li.feito + li.agora::before{ background:var(--mat); }
+#trilho button{ width:clamp(13px,1.35vw,18px); aspect-ratio:1; border-radius:50%; border:2.5px solid var(--linha); background:var(--cartao); padding:0; position:relative; }
+#trilho button::after{ content:''; position:absolute; inset:-9px -3px; }
+#trilho li.feito button{ background:var(--mat); border-color:var(--mat); }
+#trilho li.agora button{ border-color:var(--tinta); box-shadow:0 0 0 3px var(--ouro); transform:scale(1.15); }
+#onde{ color:var(--tinta2); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 0; min-width:0; }
+#placar{ display:flex; align-items:center; gap:.55em; font-weight:700; white-space:nowrap; }
+#placar .mat{ display:flex; align-items:center; gap:.35em; color:var(--mat-forte); }
+#placar svg{ width:1.15em; height:1.15em; }
+#placar .xp{ display:flex; align-items:center; gap:.25em; background:var(--cartao); border:1.5px solid var(--linha); border-radius:var(--raio-pilula); padding:.22em .7em .18em .5em; font-family:var(--f-titulo); font-weight:800; }
+#placar .xp b{ font-size:1.15em; display:inline-block; min-width:1.6em; text-align:right; }
+#placar .xp.sobe{ animation:sobe var(--dur-lenta); }
+@keyframes sobe{ 30%{ transform:scale(1.14); background:var(--ouro); } }
+#placar .xp span{ color:var(--tinta2); font-weight:600; }
+
+/* ---------------- capa ---------------- */
+#capa{ position:absolute; z-index:6; inset:0; display:grid; place-items:end start; padding:clamp(16px,5%,56px); background:linear-gradient(200deg, transparent 35%, rgba(12,48,46,.7) 100%); }
+#capa > div{ color:#fff; max-width:34em; }
+#capa h1{ margin:0; font:800 clamp(40px,7.4vw,112px)/.88 var(--f-titulo); letter-spacing:-.01em; text-shadow:0 4px 0 rgba(0,0,0,.22); }
+#capa p{ margin:.7em 0 1em; font-size:clamp(14px,1.45vw,21px); line-height:1.35; max-width:27em; }
+#capa .bt{ font-size:clamp(16px,1.5vw,22px); padding:.65em 1.3em; }
+#capa .bt.claro{ background:transparent; color:#fff; border-color:rgba(255,255,255,.6); box-shadow:none; }
+
+/* ---------------- em pé: gire o aparelho ---------------- */
+#gire{ position:fixed; inset:0; z-index:50; display:none; background:var(--palco) ; color:#fff; text-align:center; place-items:center; padding:28px; }
+#gire svg{ width:132px; height:132px; animation:gira 2.6s ease-in-out infinite; }
+@keyframes gira{ 0%,18%{ transform:rotate(0); } 55%,100%{ transform:rotate(-90deg); } }
+#gire h2{ font:800 30px/1.05 var(--f-titulo); margin:22px 0 10px; }
+#gire p{ margin:0 auto; max-width:17em; font-size:17px; line-height:1.4; opacity:.92; }
+#gire .pts{ margin-top:22px; font:800 17px/1 var(--f-titulo); background:rgba(0,0,0,.2); display:inline-block; padding:.6em 1em; border-radius:var(--raio-pilula); }
+@media (orientation:portrait) and (max-width:820px){ #gire{ display:grid; } #app{ visibility:hidden; } }
+
+/* ---------------- celular deitado ---------------- */
+/* ---------------- quadro do capítulo: ficha ao vivo do que está no palco + o que a criança já descobriu ----------------
+   Fica no pé da coluna do professor. Só mostra o que ela já conquistou: nada aqui entrega resposta. */
+#quadro{ margin-top:auto; flex:0 0 auto; display:grid; gap:var(--e3); padding-top:var(--e3); border-top:2px solid var(--tinta); }
+#ficha b{ display:block; font:800 clamp(15px,1.25vw,20px)/1.1 var(--f-titulo); margin-bottom:var(--e2); }
+#ficha dl{ margin:0; display:grid; grid-template-columns:repeat(3,1fr); }
+#ficha dl > div{ padding:0 var(--e3); border-left:1.5px solid var(--linha); }
+#ficha dl > div:first-child{ padding-left:0; border-left:0; }
+#ficha dd{ margin:0; font:800 clamp(30px,3vw,48px)/.95 var(--f-titulo); color:var(--mat-forte); font-variant-numeric:tabular-nums; }
+#ficha dd.q{ color:var(--linha); }
+#ficha dd.muda{ animation:fichaMuda var(--dur-media) var(--curva-pulo); }
+#ficha dt{ font-size:.88em; color:var(--tinta2); margin-top:.15em; }
+@keyframes fichaMuda{ from{ transform:translateY(.25em); opacity:.2; } }
+#ficha:not([hidden]) + #achados{ border-top:1.5px solid var(--linha); padding-top:var(--e3); }
+#achados h3{ margin:0 0 var(--e2); font:800 clamp(13.5px,1.05vw,16.5px)/1.1 var(--f-titulo); display:flex; justify-content:space-between; align-items:baseline; gap:var(--e3); }
+#achados h3 span{ font:400 .88em/1 var(--f-texto); color:var(--tinta2); }
+#descobertas{ list-style:none; margin:0; padding:0; display:grid; gap:var(--e2); font-size:clamp(13px,1vw,15.5px); line-height:1.32; }
+#descobertas li{ display:grid; grid-template-columns:1.25em 1fr; gap:var(--e2); align-items:start; }
+#descobertas li::before{ content:''; width:1.05em; height:1.05em; margin-top:.12em; border-radius:50%; border:1.5px dashed var(--linha); }
+#descobertas li.feita::before{ border:0; background:var(--ok) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center/78% no-repeat; }
+#descobertas li.falta i{ display:block; height:.5em; margin-top:.42em; border-radius:var(--raio-pilula); background:var(--linha); opacity:.55; }
+#descobertas li.falta:nth-child(odd) i{ width:72%; } #descobertas li.falta:nth-child(even) i{ width:54%; }
+#descobertas li.nova{ animation:achou var(--dur-lenta) var(--curva-pulo); }
+@keyframes achou{ from{ transform:translateX(-10px); opacity:0; } }
+#quadro.aperto #achados{ display:none; } #quadro.some{ display:none; }
+
+@media (max-height:520px){
+  #quadro{ display:none; }
+  :root{ --coluna:clamp(270px, 38vw, 360px); --barra:30px; --f-leg:clamp(14.5px, 2vw, 17px); --f-ui:13.5px; --raio:12px; }
+  #palco{ margin:6px 0 4px 6px; } #coluna{ padding:6px 10px 2px 12px; gap:6px; }
+  .prof .rosto{ color:#fff; width:28px; } .prof .quem span{ display:none; } .chave svg + span{ display:none; } .chave{ padding:.4em .55em; }
+  #placar .mat span{ display:none; } #onde{ font-size:12px; } #barra{ padding:0 10px 2px; }
+  #legenda .lac{ min-width:4.3em; }
+  #folha{ --mf:8px; left:14px; right:14px; padding:10px 14px; } .bt{ padding:.5em .85em; } #legenda{ line-height:1.36; }
+  .pedido,.retorno{ padding:.45em .65em; } #capa p{ margin:.4em 0 .7em; }
+}
+/* teclado aberto no celular deitado: some a barra, o palco vira miniatura e a coluna fica só com a pergunta e o campo */
+body.teclado #app{ grid-template-columns:26% minmax(0,1fr); grid-template-rows:minmax(0,1fr) 0; }
+body.teclado #barra, body.teclado .prof, body.teclado #legenda{ display:none; }
+body.teclado #acao{ max-height:none; }
+
+@media (prefers-reduced-motion:reduce){ *{ animation-duration:.01s !important; } }
+
+/* ===== Assunto: PIRÂMIDES — "mesa de dobradura" =====
+   Um estilo só do começo ao fim: base de corte verde com malha de 1 em 1, cartolina fosca colorida,
+   vinco escuro em toda aresta, rótulos em etiqueta de papel, a mesma luz de janela em todos os momentos. */
+:root{ --palco:#256D69; --palco-fundo:#0A2826; --palco-vidro:rgba(15,55,52,.62); }
+.bases{ display:flex; gap:6px; background:var(--palco-vidro); padding:6px; border-radius:14px; }
+.bases button{ display:flex; align-items:center; gap:.45em; border:0; border-radius:9px; background:transparent; color:#fff; font-weight:700; padding:.45em .7em; min-height:40px; }
+.bases button svg{ width:1.5em; height:1.5em; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linejoin:round; }
+.bases button[aria-pressed=true]{ background:var(--cartao); color:var(--tinta); box-shadow:0 2px 0 rgba(39,48,74,.35); }
+.dobra{ display:flex; align-items:center; gap:.6em; background:var(--palco-vidro); color:#fff; font-weight:700; padding:6px 14px; border-radius:14px; min-height:52px; }
+.dobra.pede{ animation:chama 1.3s ease-in-out infinite; }
+@keyframes chama{ 50%{ box-shadow:0 0 0 6px rgba(242,177,52,.45); } }
+.dobra input{ -webkit-appearance:none; appearance:none; width:clamp(150px,24vw,360px); height:40px; background:transparent; margin:0; cursor:grab; }
+.dobra input::-webkit-slider-runnable-track{ height:10px; border-radius:6px; background:linear-gradient(90deg,var(--ouro) var(--v,0%),rgba(255,255,255,.3) var(--v,0%)); }
+.dobra input::-moz-range-track{ height:10px; border-radius:6px; background:rgba(255,255,255,.3); }
+.dobra input::-moz-range-progress{ height:10px; border-radius:6px; background:var(--ouro); }
+.dobra input::-webkit-slider-thumb{ -webkit-appearance:none; width:34px; height:34px; margin-top:-12px; border-radius:50%; background:var(--cartao); border:4px solid var(--ouro); box-shadow:0 3px 0 rgba(0,0,0,.3); }
+.dobra input::-moz-range-thumb{ width:28px; height:28px; border-radius:50%; background:var(--cartao); border:4px solid var(--ouro); }
+.caderno{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(8px,1.6vw,22px); font-size:clamp(12.5px,1.15vw,17px); }
+.caderno > div{ display:flex; flex-direction:column; gap:clamp(5px,1vh,12px); min-height:0; }
+.caderno .nota{ background:#fff; border:1.5px solid var(--linha); border-radius:10px; padding:.5em .7em; }
+.caderno .nota small{ display:block; color:var(--tinta2); font-weight:700; margin-bottom:.15em; }
+.caderno .nota q{ quotes:none; font-style:italic; }
+.caderno .palp{ display:flex; align-items:center; gap:.6em; }
+.caderno .palp b{ font:800 1.9em/1 var(--f-titulo); }
+.caderno .palp b + span{ color:var(--tinta2); }
+.caderno img{ width:100%; aspect-ratio:16/10; max-height:38vh; min-height:0; object-fit:cover; border-radius:10px; border:1.5px solid var(--linha); background:var(--palco); }
+.caderno ul{ margin:0; padding-left:1.1em; }
+@media (max-height:520px){ .bases button{ min-height:34px; padding:.3em .55em; } .bases button span{ display:none; } .dobra{ min-height:42px; padding:3px 10px; } }
+
+</style>
+</head>
+<body>
+<!-- StepQuest 2027 · moldura geral (app/sq27/moldura.html). Gerado por scripts/montar_capitulo27.py: não edite o HTML final. -->
+<div id="app">
+  <main id="palco" aria-label="Palco: a pirâmide de papel">
+    <div id="rotulos"></div>
+    <p id="nome" hidden></p>
+    <div id="contador" hidden><b>0</b><span></span></div>
+    <div id="dica-gire" class="some">arraste para girar</div>
+    <p id="fonte" hidden></p>
+    <button class="cesto esq" id="cestoNao" type="button" hidden>Não é pirâmide</button>
+    <button class="cesto dir" id="cestoSim" type="button" hidden>É pirâmide</button>
+    <div id="controles">
+      <div class="bases" id="bases" role="group" aria-label="Base da pirâmide" hidden>
+        <button type="button" data-n="3" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></svg><span>triângulo</span></button>
+        <button type="button" data-n="4" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4.5 4.5h15v15h-15z"/></svg><span>quadrado</span></button>
+        <button type="button" data-n="5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 21.5 10 18 21H6L2.5 10z"/></svg><span>pentágono</span></button>
+      </div>
+      <label class="dobra" id="dobra" hidden><span>fechada</span><input type="range" id="abrir" min="0" max="100" value="0" step="1" aria-label="Abrir a pirâmide"><span>aberta</span></label>
+    </div>
+    <section id="folha" hidden><h2 id="folhaTit"></h2><div class="corpo" id="folhaCorpo"></div></section>
+    <div id="capa">
+      <div>
+        <h1>Pirâmides</h1>
+        <p>Uma parada de Matemática em treze momentos curtos. Você vai girar, pintar, abrir e fechar uma pirâmide de papel, e escrever o que descobriu.</p>
+        <div class="botoes"><button class="bt ouro" id="btComecar" type="button">Começar</button><button class="bt claro" id="btRetomar" type="button" hidden>Continuar de onde parei</button></div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="coluna" aria-label="Professor, legenda e resposta">
+    <header class="prof">
+      <div class="rosto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 3 19l9 2 9-2z"/><path d="M12 3v18"/></svg></div>
+      <div class="quem"><b>Prof. Ábaco</b><span id="momTit">Matemática</span></div>
+      <button class="chave" id="btVoz" type="button" title="Trocar a voz da narração" hidden><span></span></button>
+      <button class="chave" id="btLer" type="button" aria-pressed="false" title="Ler o texto antes de ouvir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1v13c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v13c3-2 6-2 9-1z"/></svg><span>Ler primeiro</span></button>
+      <button class="chave" id="btSom" type="button" aria-pressed="true" title="Ligar ou desligar a voz" aria-label="Ligar ou desligar a voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1.5 1.7 1.5 4.3 0 6"/></svg></button>
+    </header>
+    <div id="legenda" aria-live="polite"></div>
+    <div id="acao"></div>
+    <section id="quadro" aria-label="O que você já descobriu" hidden>
+      <div id="ficha" hidden></div>
+      <div id="achados">
+        <h3>O que você já descobriu <span id="descN"></span></h3>
+        <ol id="descobertas"></ol>
+      </div>
+    </section>
+  </aside>
+
+  <footer id="barra">
+    <ol id="trilho" aria-label="Momentos do capítulo"></ol>
+    <span id="onde"></span>
+    <div id="placar" aria-label="Sua pontuação em Matemática">
+      <span class="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 3 19l9 2 9-2z"/><path d="M12 3v18"/></svg><span>Matemática</span></span>
+      <span class="xp" id="xp"><svg viewBox="0 0 24 24" fill="#F2B134" stroke="#B67F12" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><b id="xpV">0</b><span>de <span id="xpN">0</span></span></span>
+    </div>
+  </footer>
+</div>
+
+<div id="gire" role="alert">
+  <div>
+    <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="31" y="12" width="38" height="76" rx="7"/><path d="M45 80h10"/></svg>
+    <h2>Gire o aparelho</h2>
+    <p>Este capítulo usa a tela deitada: o palco fica de um lado e a legenda do outro.</p>
+    <div class="pts" id="girePts"></div>
+  </div>
+</div>
+<audio id="voz" preload="auto"></audio>
+
+<script src="lib/gsap.min.js"></script>
+<script type="module">
+const SQ_FALAS = {"n1":[{"t":"Você"},{"t":"sabia?"},{"t":"A"},{"t":"construção"},{"t":"das"},{"t":"pirâmides","k":1},{"t":"do","k":1},{"t":"Egito","k":1},{"t":"exigiu"},{"t":"conhecimentos"},{"t":"avançados"},{"t":"de"},{"t":"matemática","k":1},{"t":"e"},{"t":"muitas"},{"t":"pedras."},{"t":"Das"},{"t":"cem"},{"t":"pirâmides"},{"t":"conhecidas"},{"t":"no"},{"t":"Egito,"},{"t":"a"},{"t":"maior"},{"t":"e"},{"t":"mais"},{"t":"famosa"},{"t":"é"},{"t":"a"},{"t":"de"},{"t":"Quéops,","k":1},{"t":"a"},{"t":"única"},{"t":"das"},{"t":"sete"},{"t":"maravilhas"},{"t":"antigas"},{"t":"que"},{"t":"resiste"},{"t":"ao"},{"t":"tempo."},{"t":"Hoje","c":"forma"},{"t":"vamos"},{"t":"descobrir"},{"t":"o"},{"t":"que"},{"t":"faz"},{"t":"um"},{"t":"sólido"},{"t":"ser"},{"t":"uma"},{"t":"pirâmide."}],"p2":[{"t":"Primeiro,"},{"t":"um"},{"t":"palpite."},{"t":"Contando"},{"t":"o"},{"t":"de"},{"t":"baixo,"},{"t":"quantos"},{"t":"lados"},{"t":"você"},{"t":"acha"},{"t":"que"},{"t":"esta"},{"t":"pirâmide"},{"t":"tem?"},{"t":"Escreva"},{"t":"um"},{"t":"número."}],"f3":[{"t":"Agora"},{"t":"a"},{"t":"pirâmide"},{"t":"veio"},{"t":"para"},{"t":"a"},{"t":"sua"},{"t":"mão."},{"t":"Gire"},{"t":"com"},{"t":"o"},{"t":"dedo"},{"t":"e"},{"t":"toque"},{"t":"em"},{"t":"cada"},{"t":"lado"},{"t":"para"},{"t":"pintar."},{"t":"Não"},{"t":"esqueça"},{"t":"o"},{"t":"de"},{"t":"baixo!"}],"d3":[{"t":"Falta"},{"t":"algum"},{"t":"lado."},{"t":"Gire"},{"t":"a"},{"t":"pirâmide"},{"t":"para"},{"t":"ver"},{"t":"embaixo"},{"t":"dela."}],"r3":[{"t":"Cinco!","k":1},{"t":"Um"},{"t":"quadrado"},{"t":"embaixo"},{"t":"e"},{"t":"quatro"},{"t":"triângulos"},{"t":"em"},{"t":"volta."},{"t":"Cada"},{"t":"lado"},{"t":"do"},{"t":"sólido"},{"t":"se"},{"t":"chama"},{"t":"face.","k":1}],"n4":[{"t":"A"},{"t":"pirâmide","k":1},{"t":"é"},{"t":"um"},{"t":"sólido"},{"t":"geométrico."},{"t":"Ela","c":"base"},{"t":"tem"},{"t":"uma"},{"t":"base,","k":1},{"t":"que"},{"t":"pode"},{"t":"ser"},{"t":"qualquer"},{"t":"figura"},{"t":"plana,"},{"t":"e","c":"lados"},{"t":"lados"},{"t":"em"},{"t":"forma"},{"t":"de"},{"t":"triângulos.","k":1},{"t":"Esses","c":"vert"},{"t":"triângulos"},{"t":"se"},{"t":"encontram"},{"t":"em"},{"t":"um"},{"t":"ponto,"},{"t":"que"},{"t":"podemos"},{"t":"chamar"},{"t":"de"},{"t":"vértice.","k":1}],"f4":[{"t":"Agora"},{"t":"complete"},{"t":"a"},{"t":"frase"},{"t":"com"},{"t":"as"},{"t":"palavras"},{"t":"certas."}],"r4":[{"t":"Isso"},{"t":"mesmo!"},{"t":"Uma"},{"t":"base,"},{"t":"lados"},{"t":"em"},{"t":"forma"},{"t":"de"},{"t":"triângulos"},{"t":"e"},{"t":"o"},{"t":"vértice."}],"f5a":[{"t":"O"},{"t":"nome"},{"t":"da"},{"t":"pirâmide"},{"t":"vem"},{"t":"da"},{"t":"base.","k":1},{"t":"Esta"},{"t":"tem"},{"t":"um"},{"t":"quadrado"},{"t":"como"},{"t":"base:"},{"t":"é"},{"t":"uma"},{"t":"pirâmide","k":1},{"t":"quadrangular.","k":1},{"t":"Agora"},{"t":"troque"},{"t":"a"},{"t":"base"},{"t":"para"},{"t":"um"},{"t":"triângulo."}],"d5":[{"t":"Os"},{"t":"botões"},{"t":"das"},{"t":"bases"},{"t":"ficam"},{"t":"embaixo"},{"t":"da"},{"t":"pirâmide."}],"r5a":[{"t":"Base"},{"t":"de"},{"t":"triângulo:"},{"t":"pirâmide","k":1},{"t":"triangular.","k":1},{"t":"Repare:"},{"t":"três"},{"t":"lados"},{"t":"na"},{"t":"base,"},{"t":"três"},{"t":"triângulos"},{"t":"em"},{"t":"volta."}],"f5b":[{"t":"Agora"},{"t":"escolha"},{"t":"o"},{"t":"pentágono,"},{"t":"a"},{"t":"figura"},{"t":"de"},{"t":"cinco"},{"t":"lados."}],"r5b":[{"t":"Pirâmide","k":1},{"t":"pentagonal:","k":1},{"t":"um"},{"t":"pentágono"},{"t":"como"},{"t":"base"},{"t":"e"},{"t":"cinco"},{"t":"triângulos"},{"t":"em"},{"t":"volta."},{"t":"Há"},{"t":"sempre"},{"t":"um"},{"t":"triângulo"},{"t":"para"},{"t":"cada"},{"t":"lado"},{"t":"da"},{"t":"base."}],"f6":[{"t":"Ligue"},{"t":"cada"},{"t":"base"},{"t":"ao"},{"t":"nome"},{"t":"da"},{"t":"pirâmide."}],"r6":[{"t":"Isso!"},{"t":"O"},{"t":"nome"},{"t":"da"},{"t":"pirâmide"},{"t":"sempre"},{"t":"vem"},{"t":"da"},{"t":"base."}],"n7":[{"t":"Imagine"},{"t":"que"},{"t":"a"},{"t":"pirâmide"},{"t":"é"},{"t":"feita"},{"t":"de"},{"t":"papel."},{"t":"Se","c":"abre"},{"t":"a"},{"t":"gente"},{"t":"soltar"},{"t":"os"},{"t":"lados"},{"t":"e"},{"t":"abrir"},{"t":"tudo"},{"t":"sobre"},{"t":"a"},{"t":"mesa,"},{"t":"ela"},{"t":"fica"},{"t":"plana."},{"t":"Essa","c":"plana"},{"t":"é"},{"t":"a"},{"t":"forma","k":1},{"t":"planificada","k":1},{"t":"da"},{"t":"pirâmide."},{"t":"Agora","c":"fecha"},{"t":"é"},{"t":"com"},{"t":"você:"},{"t":"arraste"},{"t":"o"},{"t":"controle"},{"t":"e"},{"t":"abra"},{"t":"a"},{"t":"pirâmide"},{"t":"até"},{"t":"o"},{"t":"fim."}],"d7":[{"t":"Arraste"},{"t":"o"},{"t":"controle"},{"t":"que"},{"t":"fica"},{"t":"embaixo"},{"t":"da"},{"t":"pirâmide,"},{"t":"de"},{"t":"fechada"},{"t":"até"},{"t":"aberta."}],"r7a":[{"t":"Esta"},{"t":"é"},{"t":"a"},{"t":"planificação"},{"t":"da"},{"t":"pirâmide","k":1},{"t":"quadrangular:","k":1},{"t":"um","c":"q"},{"t":"quadrado"},{"t":"no"},{"t":"meio"},{"t":"e","c":"t"},{"t":"quatro"},{"t":"triângulos"},{"t":"em"},{"t":"volta."}],"f7b":[{"t":"Agora"},{"t":"feche"},{"t":"devagar"},{"t":"e"},{"t":"veja"},{"t":"os"},{"t":"triângulos"},{"t":"subirem"},{"t":"até"},{"t":"se"},{"t":"encontrarem"},{"t":"no"},{"t":"vértice."}],"r7b":[{"t":"Fechou!"},{"t":"Forma"},{"t":"espacial"},{"t":"e"},{"t":"forma"},{"t":"planificada:"},{"t":"é"},{"t":"a"},{"t":"mesma"},{"t":"pirâmide."}],"f7c":[{"t":"Troque"},{"t":"a"},{"t":"base"},{"t":"para"},{"t":"o"},{"t":"pentágono"},{"t":"e"},{"t":"abra"},{"t":"outra"},{"t":"vez."}],"r7c":[{"t":"Um"},{"t":"pentágono"},{"t":"e"},{"t":"cinco"},{"t":"triângulos."}],"f7d":[{"t":"Falta"},{"t":"a"},{"t":"triangular."},{"t":"Troque"},{"t":"a"},{"t":"base"},{"t":"para"},{"t":"o"},{"t":"triângulo"},{"t":"e"},{"t":"abra."}],"r7d":[{"t":"Na"},{"t":"pirâmide"},{"t":"triangular"},{"t":"tudo"},{"t":"é"},{"t":"triângulo:"},{"t":"a"},{"t":"base"},{"t":"e"},{"t":"os"},{"t":"três"},{"t":"lados."},{"t":"São"},{"t":"quatro"},{"t":"triângulos."}],"n8":[{"t":"Um"},{"t":"sólido"},{"t":"como"},{"t":"este"},{"t":"tem"},{"t":"três"},{"t":"elementos."},{"t":"As","c":"faces"},{"t":"faces","k":1},{"t":"são"},{"t":"os"},{"t":"lados"},{"t":"do"},{"t":"sólido."},{"t":"As","c":"arestas"},{"t":"arestas","k":1},{"t":"são"},{"t":"as"},{"t":"linhas"},{"t":"que"},{"t":"unem"},{"t":"os"},{"t":"lados."},{"t":"E","c":"vertices"},{"t":"os"},{"t":"vértices","k":1},{"t":"são"},{"t":"os"},{"t":"pontos"},{"t":"onde"},{"t":"as"},{"t":"arestas"},{"t":"se"},{"t":"juntam."},{"t":"Toque","c":"toque"},{"t":"em"},{"t":"cada"},{"t":"vértice"},{"t":"para"},{"t":"contar"},{"t":"e"},{"t":"escreva"},{"t":"o"},{"t":"número."}],"r8a":[{"t":"Cinco"},{"t":"vértices:"},{"t":"quatro"},{"t":"na"},{"t":"base"},{"t":"e"},{"t":"um"},{"t":"lá"},{"t":"no"},{"t":"alto."}],"f8b":[{"t":"Agora"},{"t":"as"},{"t":"arestas."},{"t":"Toque"},{"t":"em"},{"t":"cada"},{"t":"linha"},{"t":"para"},{"t":"contar."}],"r8b":[{"t":"Oito"},{"t":"arestas:"},{"t":"quatro"},{"t":"na"},{"t":"base"},{"t":"e"},{"t":"quatro"},{"t":"que"},{"t":"sobem"},{"t":"até"},{"t":"o"},{"t":"vértice."}],"n9":[{"t":"Cuidado"},{"t":"para"},{"t":"não"},{"t":"confundir."},{"t":"O","c":"prisma"},{"t":"sólido"},{"t":"que"},{"t":"tem"},{"t":"duas"},{"t":"bases"},{"t":"iguais"},{"t":"e"},{"t":"lados"},{"t":"em"},{"t":"forma"},{"t":"de"},{"t":"quadriláteros"},{"t":"não"},{"t":"é"},{"t":"pirâmide:"},{"t":"é"},{"t":"um"},{"t":"prisma.","k":1},{"t":"E","c":"redondos"},{"t":"os"},{"t":"corpos","k":1},{"t":"redondos,","k":1},{"t":"como"},{"t":"a"},{"t":"bola"},{"t":"e"},{"t":"o"},{"t":"cilindro,"},{"t":"também"},{"t":"não"},{"t":"são"},{"t":"pirâmides."}],"f10":[{"t":"Agora"},{"t":"separe"},{"t":"os"},{"t":"sólidos."},{"t":"Arraste"},{"t":"cada"},{"t":"um"},{"t":"para"},{"t":"o"},{"t":"lado"},{"t":"certo:"},{"t":"é"},{"t":"pirâmide"},{"t":"ou"},{"t":"não"},{"t":"é?"}],"r10":[{"t":"Pronto!"},{"t":"Pirâmide"},{"t":"tem"},{"t":"uma"},{"t":"base"},{"t":"só"},{"t":"e"},{"t":"lados"},{"t":"em"},{"t":"forma"},{"t":"de"},{"t":"triângulos."}],"f11":[{"t":"Qual"},{"t":"destas"},{"t":"é"},{"t":"a"},{"t":"melhor"},{"t":"definição"},{"t":"de"},{"t":"pirâmide?"},{"t":"Leia"},{"t":"com"},{"t":"calma"},{"t":"e"},{"t":"escolha."}],"f12":[{"t":"Agora"},{"t":"com"},{"t":"as"},{"t":"suas"},{"t":"palavras:"},{"t":"o"},{"t":"que"},{"t":"é"},{"t":"uma"},{"t":"pirâmide?"},{"t":"Escreva"},{"t":"uma"},{"t":"ou"},{"t":"duas"},{"t":"frases."}],"f13":[{"t":"Parada"},{"t":"concluída!"},{"t":"Este"},{"t":"é"},{"t":"o"},{"t":"seu"},{"t":"caderno:"},{"t":"o"},{"t":"palpite"},{"t":"do"},{"t":"começo,"},{"t":"o"},{"t":"que"},{"t":"você"},{"t":"descobriu"},{"t":"e"},{"t":"a"},{"t":"sua"},{"t":"definição."}],"xquase":[{"t":"Quase!"},{"t":"Leia"},{"t":"a"},{"t":"dica"},{"t":"e"},{"t":"tente"},{"t":"de"},{"t":"novo."}],"xrever":[{"t":"A"},{"t":"resposta"},{"t":"está"},{"t":"lá"},{"t":"atrás."},{"t":"Vamos"},{"t":"rever"},{"t":"esse"},{"t":"trecho?"}]};
+const SQ_TEMPOS = {"atual":{"n1":{"d":21.64,"w":[[0.0,0.28],[0.35,0.96],[1.41,1.47],[1.57,2.18],[2.22,2.36],[2.4,2.95],[2.98,3.05],[3.11,3.63],[3.79,4.23],[4.27,4.99],[5.04,5.69],[5.72,5.78],[5.83,6.58],[6.62,6.73],[6.77,7.11],[7.17,7.8],[8.31,8.52],[8.54,8.73],[8.79,9.33],[9.39,9.96],[10.01,10.08],[10.12,10.74],[10.98,11.03],[11.11,11.49],[11.54,11.56],[11.61,11.76],[11.83,12.32],[12.4,12.45],[12.49,12.52],[12.56,12.63],[12.7,13.4],[13.78,13.84],[13.93,14.24],[14.29,14.42],[14.45,14.72],[14.76,15.24],[15.29,15.84],[16.01,16.14],[16.2,16.67],[16.71,16.78],[16.82,17.34],[17.86,18.25],[18.3,18.53],[18.59,19.12],[19.18,19.2],[19.25,19.34],[19.4,19.62],[19.69,19.75],[19.83,20.25],[20.33,20.56],[20.61,20.73],[20.77,21.64]]},"p2":{"d":7.57,"w":[[0.0,0.55],[0.59,0.67],[0.73,1.41],[1.65,2.11],[2.15,2.17],[2.22,2.29],[2.33,2.86],[2.98,3.33],[3.41,3.74],[3.79,4.0],[4.1,4.31],[4.37,4.43],[4.48,4.67],[4.71,5.14],[5.2,5.62],[6.22,6.69],[6.71,6.76],[6.8,7.57]]},"f3":{"d":7.66,"w":[[0.0,0.38],[0.42,0.44],[0.49,0.91],[0.99,1.21],[1.24,1.41],[1.43,1.45],[1.51,1.7],[1.74,2.16],[2.54,2.86],[2.9,3.02],[3.05,3.08],[3.12,3.45],[3.56,3.68],[3.75,3.99],[4.02,4.09],[4.17,4.41],[4.47,4.71],[4.76,4.91],[4.96,5.56],[6.0,6.18],[6.21,6.63],[6.66,6.7],[6.75,6.82],[6.87,7.66]]},"d3":{"d":3.58,"w":[[0.0,0.36],[0.38,0.61],[0.67,1.08],[1.32,1.59],[1.62,1.65],[1.68,2.12],[2.17,2.32],[2.36,2.48],[2.52,2.89],[2.95,3.58]]},"r3":{"d":6.13,"w":[[0.0,0.56],[0.67,0.79],[0.84,1.25],[1.29,1.86],[1.9,1.99],[2.06,2.38],[2.42,2.93],[2.98,3.05],[3.11,3.61],[3.82,4.09],[4.13,4.35],[4.41,4.48],[4.55,4.97],[5.02,5.11],[5.14,5.39],[5.45,6.13]]},"n4":{"d":12.82,"w":[[0.0,0.08],[0.15,0.55],[0.57,0.59],[0.64,0.69],[0.77,1.17],[1.22,2.07],[2.39,2.59],[2.65,2.77],[2.8,2.94],[3.0,3.52],[3.65,3.75],[3.79,3.99],[4.05,4.2],[4.26,4.66],[4.71,5.06],[5.11,5.64],[5.82,5.93],[6.0,6.35],[6.41,6.47],[6.53,6.78],[6.83,6.88],[6.94,7.74],[8.19,8.49],[8.53,9.12],[9.24,9.36],[9.39,9.83],[9.9,9.95],[10.02,10.08],[10.15,10.7],[10.83,10.93],[10.96,11.29],[11.31,11.66],[11.74,11.8],[11.87,12.82]]},"f4":{"d":3.02,"w":[[0.0,0.43],[0.49,0.89],[0.93,0.95],[1.01,1.41],[1.46,1.57],[1.6,1.67],[1.73,2.16],[2.18,3.02]]},"r4":{"d":4.37,"w":[[0.0,0.3],[0.35,0.78],[0.93,1.15],[1.2,1.65],[1.74,2.1],[2.15,2.22],[2.28,2.55],[2.6,2.66],[2.71,3.25],[3.29,3.32],[3.37,3.4],[3.46,4.37]]},"f5a":{"d":9.57,"w":[[0.0,0.08],[0.17,0.43],[0.48,0.56],[0.59,1.18],[1.28,1.46],[1.5,1.58],[1.64,2.19],[2.58,2.93],[2.98,3.11],[3.17,3.24],[3.3,3.8],[3.84,4.04],[4.08,4.67],[5.05,5.11],[5.14,5.28],[5.32,5.78],[5.84,6.73],[7.06,7.46],[7.52,7.84],[7.87,7.91],[7.96,8.29],[8.34,8.5],[8.53,8.58],[8.63,9.57]]},"d5":{"d":3.2,"w":[[0.0,0.15],[0.21,0.59],[0.63,0.78],[0.85,1.3],[1.45,1.74],[1.8,2.19],[2.23,2.3],[2.35,3.2]]},"r5a":{"d":6.32,"w":[[0.0,0.34],[0.38,0.45],[0.51,1.14],[1.16,1.64],[1.68,2.46],[2.63,3.2],[3.32,3.59],[3.67,3.98],[4.04,4.12],[4.18,4.53],[4.57,4.81],[4.85,5.36],[5.42,5.49],[5.55,6.32]]},"f5b":{"d":3.62,"w":[[0.0,0.34],[0.36,0.77],[0.82,0.88],[0.93,1.76],[1.88,1.94],[1.99,2.32],[2.37,2.44],[2.48,2.79],[2.83,3.62]]},"r5b":{"d":8.64,"w":[[0.0,0.52],[0.58,1.46],[1.9,2.0],[2.04,2.65],[2.69,2.89],[2.94,3.41],[3.53,3.66],[3.7,4.0],[4.04,4.57],[4.63,4.7],[4.76,5.28],[5.72,5.88],[5.94,6.3],[6.34,6.38],[6.43,6.93],[6.98,7.15],[7.19,7.42],[7.48,7.69],[7.74,7.83],[7.87,8.64]]},"f6":{"d":2.32,"w":[[0.0,0.36],[0.42,0.63],[0.67,1.01],[1.04,1.09],[1.16,1.37],[1.41,1.47],[1.51,2.32]]},"r6":{"d":2.97,"w":[[0.0,0.51],[0.69,0.73],[0.8,0.97],[1.02,1.09],[1.14,1.62],[1.68,1.94],[1.97,2.11],[2.15,2.22],[2.28,2.97]]},"n7":{"d":14.63,"w":[[0.0,0.51],[0.55,0.61],[0.64,0.66],[0.69,1.07],[1.09,1.11],[1.17,1.42],[1.46,1.52],[1.57,2.18],[2.79,2.95],[2.98,3.01],[3.05,3.27],[3.33,3.67],[3.73,3.8],[3.88,4.23],[4.26,4.3],[4.34,4.62],[4.68,4.95],[4.99,5.22],[5.25,5.27],[5.32,5.77],[5.89,6.06],[6.11,6.33],[6.36,6.93],[7.37,7.66],[7.69,7.72],[7.75,7.78],[7.83,8.13],[8.16,8.89],[8.93,9.0],[9.04,9.67],[10.05,10.4],[10.43,10.46],[10.51,10.62],[10.67,11.21],[11.6,12.01],[12.03,12.05],[12.09,12.63],[12.68,12.85],[12.92,13.17],[13.19,13.21],[13.25,13.68],[13.71,13.85],[13.91,13.93],[13.99,14.63]]},"d7":{"d":4.46,"w":[[0.0,0.46],[0.49,0.52],[0.56,1.01],[1.04,1.13],[1.17,1.37],[1.39,1.83],[1.87,1.93],[1.96,2.58],[2.69,2.77],[2.84,3.34],[3.4,3.59],[3.62,4.46]]},"r7a":{"d":6.64,"w":[[0.0,0.34],[0.42,0.44],[0.49,0.51],[0.56,1.36],[1.39,1.46],[1.52,1.97],[2.02,2.86],[3.24,3.33],[3.39,3.87],[3.92,4.0],[4.06,4.43],[4.55,4.67],[4.74,5.1],[5.14,5.71],[5.77,5.83],[5.9,6.64]]},"f7b":{"d":5.62,"w":[[0.0,0.41],[0.49,0.82],[0.89,1.46],[1.71,1.88],[1.96,2.23],[2.25,2.33],[2.39,2.89],[2.93,3.37],[3.46,3.69],[3.76,3.84],[3.88,4.47],[4.5,4.59],[4.64,5.62]]},"r7b":{"d":5.25,"w":[[0.0,0.65],[1.16,1.53],[1.56,2.17],[2.24,2.3],[2.38,2.71],[2.74,3.65],[3.82,3.89],[3.95,3.97],[4.03,4.34],[4.38,5.25]]},"f7c":{"d":3.25,"w":[[0.0,0.43],[0.46,0.49],[0.55,0.85],[0.89,1.03],[1.06,1.08],[1.11,1.71],[1.8,1.92],[1.97,2.16],[2.21,2.47],[2.53,3.25]]},"r7c":{"d":2.37,"w":[[0.0,0.15],[0.2,0.84],[0.93,1.02],[1.07,1.35],[1.38,2.37]]},"f7d":{"d":4.09,"w":[[0.0,0.42],[0.45,0.48],[0.52,1.28],[1.6,2.01],[2.04,2.07],[2.11,2.43],[2.47,2.62],[2.65,2.67],[2.71,3.26],[3.31,3.37],[3.41,4.09]]},"r7d":{"d":6.5,"w":[[0.0,0.15],[0.19,0.59],[0.64,1.24],[1.33,1.58],[1.64,1.66],[1.71,2.44],[2.72,2.79],[2.87,3.24],[3.3,3.38],[3.42,3.5],[3.55,3.8],[3.87,4.45],[4.89,5.14],[5.18,5.5],[5.55,6.5]]},"n8":{"d":15.46,"w":[[0.0,0.17],[0.23,0.66],[0.71,0.92],[0.97,1.21],[1.26,1.39],[1.45,1.68],[1.73,2.53],[2.81,2.98],[3.05,3.5],[3.58,3.77],[3.81,3.87],[3.95,4.32],[4.37,4.45],[4.52,5.22],[5.55,5.72],[5.77,6.26],[6.34,6.53],[6.57,6.64],[6.71,6.99],[7.05,7.14],[7.21,7.43],[7.46,7.54],[7.62,8.17],[8.35,8.44],[8.51,8.57],[8.64,9.22],[9.31,9.51],[9.54,9.61],[9.69,10.05],[10.11,10.25],[10.29,10.36],[10.41,10.83],[10.86,10.95],[11.02,11.63],[12.02,12.38],[12.41,12.46],[12.52,12.74],[12.81,13.39],[13.47,13.65],[13.7,14.11],[14.16,14.19],[14.22,14.63],[14.68,14.7],[14.74,15.46]]},"r8a":{"d":3.95,"w":[[0.0,0.41],[0.46,1.32],[1.5,1.9],[1.95,2.03],[2.09,2.51],[2.62,2.77],[2.82,2.9],[2.97,3.05],[3.1,3.2],[3.26,3.95]]},"f8b":{"d":3.3,"w":[[0.0,0.38],[0.41,0.48],[0.53,1.15],[1.26,1.56],[1.58,1.62],[1.68,1.92],[1.97,2.21],[2.24,2.42],[2.45,3.3]]},"r8b":{"d":4.37,"w":[[0.0,0.31],[0.35,1.01],[1.18,1.56],[1.6,1.7],[1.75,2.11],[2.17,2.25],[2.32,2.65],[2.68,2.76],[2.81,3.09],[3.13,3.3],[3.34,3.37],[3.41,4.37]]},"n9":{"d":13.47,"w":[[0.0,0.56],[0.6,0.79],[0.85,0.97],[1.02,1.76],[2.04,2.12],[2.24,2.63],[2.69,2.76],[2.81,2.96],[3.02,3.29],[3.34,3.7],[3.76,4.2],[4.32,4.43],[4.49,4.83],[4.88,4.93],[5.02,5.32],[5.38,5.45],[5.5,6.38],[6.59,6.77],[6.8,6.84],[6.88,7.61],[7.72,7.79],[7.85,7.91],[7.96,8.58],[8.82,8.94],[9.01,9.09],[9.16,9.53],[9.59,10.16],[10.19,10.37],[10.4,10.43],[10.49,10.81],[10.87,10.91],[10.95,10.97],[11.01,11.63],[11.78,12.16],[12.18,12.29],[12.33,12.48],[12.5,13.47]]},"f10":{"d":5.48,"w":[[0.0,0.37],[0.42,0.82],[0.86,0.93],[0.96,1.66],[1.94,2.38],[2.44,2.63],[2.73,2.81],[2.87,3.03],[3.06,3.09],[3.13,3.37],[3.41,3.95],[4.16,4.2],[4.27,4.7],[4.74,4.78],[4.84,4.97],[5.03,5.48]]},"r10":{"d":4.6,"w":[[0.0,0.59],[0.87,1.37],[1.43,1.53],[1.58,1.72],[1.78,2.09],[2.17,2.4],[2.5,2.59],[2.65,3.0],[3.05,3.12],[3.19,3.46],[3.51,3.56],[3.61,4.6]]},"f11":{"d":5.43,"w":[[0.0,0.27],[0.35,0.78],[0.84,0.89],[0.92,0.94],[0.97,1.25],[1.32,1.89],[1.93,1.99],[2.03,2.69],[3.3,3.63],[3.69,3.83],[3.9,4.32],[4.38,4.49],[4.52,5.43]]},"f12":{"d":5.67,"w":[[0.0,0.4],[0.44,0.57],[0.63,0.69],[0.71,0.95],[1.01,1.7],[1.94,2.02],[2.08,2.18],[2.25,2.31],[2.36,2.5],[2.53,3.2],[3.48,4.02],[4.1,4.32],[4.37,4.48],[4.54,4.75],[4.82,5.67]]},"f13":{"d":6.69,"w":[[0.0,0.43],[0.48,1.2],[1.41,1.72],[1.74,1.76],[1.8,1.83],[1.88,2.01],[2.06,2.68],[2.86,2.9],[2.96,3.42],[3.48,3.54],[3.59,4.14],[4.21,4.26],[4.32,4.39],[4.43,4.62],[4.74,5.29],[5.39,5.45],[5.49,5.51],[5.57,5.76],[5.8,6.69]]},"xquase":{"d":2.74,"w":[[0.0,0.56],[0.71,0.97],[1.0,1.02],[1.09,1.43],[1.5,1.58],[1.64,1.9],[1.95,2.01],[2.07,2.74]]},"xrever":{"d":3.48,"w":[[0.0,0.08],[0.16,0.66],[0.7,0.87],[0.94,1.04],[1.07,1.62],[1.87,2.11],[2.17,2.45],[2.52,2.66],[2.71,3.48]]}},"nova":{"n1":{"d":24.2,"w":[[0.0,0.28],[0.35,1.02],[1.35,1.42],[1.5,2.17],[2.22,2.36],[2.42,2.97],[3.02,3.09],[3.16,3.65],[3.85,4.31],[4.35,5.05],[5.11,5.76],[5.8,5.86],[5.91,6.65],[6.83,7.0],[7.12,7.83],[7.95,8.66],[9.04,9.27],[9.3,9.54],[9.6,10.1],[10.16,10.75],[10.82,10.89],[10.94,11.51],[11.71,11.77],[11.84,12.25],[12.28,12.31],[12.35,12.53],[12.57,13.19],[13.4,13.51],[13.58,13.61],[13.66,13.77],[13.84,14.55],[14.7,14.79],[14.94,15.32],[15.37,15.52],[15.58,15.89],[15.95,16.54],[16.6,17.14],[17.19,17.29],[17.33,17.8],[17.82,17.89],[17.98,18.49],[18.94,19.5],[19.78,20.09],[20.13,20.73],[20.85,20.97],[21.08,21.19],[21.26,21.69],[21.9,22.02],[22.12,22.63],[22.72,22.99],[23.05,23.2],[23.24,24.2]]},"p2":{"d":7.52,"w":[[0.0,0.66],[0.99,1.1],[1.16,1.94],[2.26,2.72],[2.74,2.77],[2.83,2.9],[2.97,3.31],[3.34,3.75],[3.82,4.13],[4.18,4.42],[4.54,4.76],[4.79,4.88],[4.9,5.05],[5.08,5.49],[5.54,5.84],[6.08,6.64],[6.71,6.76],[6.83,7.52]]},"f3":{"d":9.06,"w":[[0.0,0.55],[0.57,0.59],[0.65,1.14],[1.22,1.49],[1.53,1.71],[1.73,1.75],[1.82,2.06],[2.11,2.48],[2.81,3.15],[3.19,3.38],[3.4,3.44],[3.53,4.03],[4.27,4.42],[4.55,4.92],[4.96,5.02],[5.13,5.56],[5.62,5.9],[5.96,6.12],[6.17,6.68],[6.92,7.26],[7.33,7.98],[8.01,8.05],[8.14,8.23],[8.31,9.06]]},"d3":{"d":3.62,"w":[[0.0,0.41],[0.43,0.64],[0.7,1.1],[1.28,1.56],[1.58,1.6],[1.65,2.1],[2.16,2.35],[2.39,2.52],[2.57,2.97],[3.03,3.62]]},"r3":{"d":8.36,"w":[[0.0,0.7],[1.02,1.16],[1.18,1.58],[1.6,2.28],[2.43,2.58],[2.73,3.24],[3.31,3.98],[4.05,4.12],[4.24,4.83],[5.0,5.49],[5.56,5.83],[5.89,5.97],[6.03,6.56],[6.77,6.91],[6.95,7.29],[7.42,8.36]]},"n4":{"d":14.44,"w":[[0.0,0.08],[0.15,0.77],[1.01,1.13],[1.18,1.26],[1.38,1.88],[1.95,2.84],[3.02,3.29],[3.34,3.51],[3.6,3.79],[3.84,4.37],[4.49,4.6],[4.64,4.84],[4.88,5.03],[5.08,5.5],[5.56,5.92],[5.98,6.5],[6.68,6.79],[6.94,7.51],[7.63,7.78],[7.87,8.23],[8.28,8.36],[8.41,9.23],[9.35,9.66],[9.72,10.4],[10.58,10.7],[10.73,11.29],[11.32,11.4],[11.49,11.56],[11.66,12.21],[12.37,12.47],[12.5,12.85],[12.89,13.22],[13.29,13.42],[13.54,14.44]]},"f4":{"d":2.69,"w":[[0.0,0.36],[0.4,0.79],[0.81,0.84],[0.89,1.22],[1.26,1.37],[1.42,1.47],[1.54,1.94],[1.96,2.69]]},"r4":{"d":5.71,"w":[[0.0,0.31],[0.37,0.78],[0.93,1.09],[1.15,1.67],[1.92,2.53],[2.65,2.8],[2.89,3.26],[3.32,3.4],[3.46,4.17],[4.38,4.53],[4.59,4.63],[4.71,5.71]]},"f5a":{"d":10.63,"w":[[0.0,0.13],[0.19,0.4],[0.43,0.51],[0.56,1.18],[1.57,1.86],[1.94,2.04],[2.12,2.69],[2.84,3.33],[3.54,3.7],[3.8,3.87],[3.9,4.41],[4.46,4.66],[4.7,5.2],[5.58,5.65],[5.7,5.88],[5.92,6.58],[6.76,7.91],[8.08,8.52],[8.62,8.97],[9.03,9.06],[9.12,9.45],[9.51,9.66],[9.69,9.74],[9.79,10.63]]},"d5":{"d":3.11,"w":[[0.0,0.16],[0.21,0.69],[0.73,0.91],[0.99,1.43],[1.6,1.88],[1.93,2.4],[2.45,2.51],[2.55,3.11]]},"r5a":{"d":8.08,"w":[[0.0,0.52],[0.58,0.66],[0.72,1.41],[1.56,2.19],[2.24,3.02],[3.34,4.02],[4.17,4.53],[4.64,5.06],[5.13,5.24],[5.31,5.83],[5.98,6.3],[6.35,6.99],[7.06,7.14],[7.23,8.08]]},"f5b":{"d":3.44,"w":[[0.0,0.35],[0.37,0.7],[0.73,0.76],[0.8,1.56],[1.8,1.83],[1.89,2.22],[2.26,2.35],[2.39,2.68],[2.73,3.44]]},"r5b":{"d":9.85,"w":[[0.0,0.66],[0.73,1.64],[2.08,2.16],[2.18,2.81],[2.86,3.06],[3.12,3.65],[3.82,3.97],[4.04,4.49],[4.54,5.13],[5.2,5.28],[5.38,5.92],[6.17,6.28],[6.35,6.64],[6.69,6.73],[6.79,7.46],[7.64,7.91],[8.08,8.6],[8.68,9.02],[9.09,9.21],[9.27,9.85]]},"f6":{"d":2.14,"w":[[0.0,0.34],[0.38,0.63],[0.67,0.99],[1.02,1.13],[1.17,1.37],[1.41,1.47],[1.51,2.14]]},"r6":{"d":3.11,"w":[[0.0,0.44],[0.77,0.85],[0.92,1.09],[1.11,1.18],[1.22,1.68],[1.86,2.17],[2.21,2.31],[2.36,2.43],[2.47,3.11]]},"n7":{"d":17.18,"w":[[0.0,0.52],[0.57,0.64],[0.66,0.69],[0.72,1.35],[1.56,1.65],[1.74,2.06],[2.11,2.19],[2.25,3.05],[3.44,3.58],[3.63,3.66],[3.69,3.94],[3.98,4.35],[4.41,4.49],[4.57,5.03],[5.2,5.33],[5.39,5.65],[5.77,6.22],[6.29,6.58],[6.61,6.63],[6.69,7.23],[7.38,7.61],[7.65,7.91],[7.99,8.6],[8.78,9.16],[9.25,9.29],[9.35,9.37],[9.45,9.83],[9.89,10.8],[10.84,10.91],[10.96,11.59],[11.87,12.31],[12.37,12.4],[12.46,12.6],[12.67,13.26],[13.47,14.01],[14.05,14.07],[14.12,14.79],[14.96,15.17],[15.22,15.52],[15.55,15.57],[15.62,16.14],[16.17,16.42],[16.51,16.56],[16.64,17.18]]},"d7":{"d":5.57,"w":[[0.0,0.57],[0.63,0.66],[0.72,1.32],[1.57,1.68],[1.74,1.95],[1.97,2.5],[2.54,2.61],[2.65,3.23],[3.55,3.65],[3.7,4.4],[4.43,4.69],[4.76,5.57]]},"r7a":{"d":8.03,"w":[[0.0,0.57],[0.65,0.67],[0.72,0.74],[0.8,1.74],[1.92,2.06],[2.1,2.67],[2.73,3.55],[3.99,4.06],[4.11,4.61],[4.66,4.74],[4.83,5.16],[5.43,5.58],[5.7,6.13],[6.18,6.78],[6.85,6.92],[7.04,8.03]]},"f7b":{"d":5.48,"w":[[0.0,0.36],[0.41,0.64],[0.69,1.21],[1.36,1.51],[1.57,1.85],[1.87,1.97],[2.02,2.52],[2.54,3.02],[3.23,3.52],[3.58,3.63],[3.66,4.4],[4.43,4.54],[4.6,5.48]]},"r7b":{"d":6.36,"w":[[0.0,0.73],[1.06,1.46],[1.49,2.22],[2.5,2.65],[2.73,3.09],[3.16,4.25],[4.49,4.55],[4.61,4.63],[4.78,5.35],[5.41,6.36]]},"f7c":{"d":3.34,"w":[[0.0,0.43],[0.46,0.49],[0.55,0.87],[0.92,1.07],[1.09,1.11],[1.16,1.82],[1.94,2.15],[2.23,2.5],[2.52,2.82],[2.89,3.34]]},"r7c":{"d":2.32,"w":[[0.0,0.15],[0.2,0.93],[1.04,1.2],[1.25,1.6],[1.64,2.32]]},"f7d":{"d":3.95,"w":[[0.0,0.5],[0.52,0.55],[0.6,1.24],[1.49,1.88],[1.93,1.95],[2.01,2.29],[2.33,2.5],[2.52,2.54],[2.59,3.08],[3.13,3.25],[3.33,3.95]]},"r7d":{"d":7.52,"w":[[0.0,0.15],[0.2,0.67],[0.73,1.42],[1.62,2.07],[2.15,2.18],[2.25,2.94],[3.26,3.34],[3.44,3.98],[4.05,4.17],[4.23,4.33],[4.42,4.75],[4.87,5.48],[5.8,6.06],[6.12,6.54],[6.58,7.52]]},"n8":{"d":18.67,"w":[[0.0,0.12],[0.16,0.56],[0.6,0.81],[0.88,1.26],[1.47,1.66],[1.74,1.99],[2.04,2.81],[2.93,3.12],[3.22,3.79],[4.06,4.31],[4.34,4.41],[4.5,4.89],[4.96,5.07],[5.14,5.8],[5.98,6.17],[6.24,6.91],[7.12,7.33],[7.37,7.45],[7.54,7.84],[7.91,8.05],[8.2,8.45],[8.53,8.63],[8.71,9.29],[9.42,9.5],[9.57,9.67],[9.75,10.44],[10.65,10.86],[10.88,10.97],[11.05,11.59],[11.8,12.25],[12.38,12.61],[12.78,13.42],[13.47,13.63],[13.76,14.37],[14.58,14.96],[14.99,15.04],[15.09,15.35],[15.43,16.05],[16.25,16.49],[16.53,17.02],[17.08,17.11],[17.21,17.8],[17.84,17.88],[17.93,18.67]]},"r8a":{"d":3.85,"w":[[0.0,0.37],[0.42,1.15],[1.26,1.65],[1.68,1.78],[1.83,2.29],[2.4,2.58],[2.69,2.82],[2.89,3.0],[3.06,3.16],[3.23,3.85]]},"f8b":{"d":3.53,"w":[[0.0,0.44],[0.46,0.53],[0.63,1.29],[1.38,1.7],[1.72,1.78],[1.86,2.15],[2.19,2.47],[2.52,2.69],[2.74,3.53]]},"r8b":{"d":5.11,"w":[[0.0,0.5],[0.53,1.3],[1.45,1.82],[1.86,1.96],[2.02,2.5],[2.62,2.83],[2.91,3.31],[3.35,3.44],[3.52,3.91],[3.96,4.12],[4.18,4.2],[4.26,5.11]]},"n9":{"d":16.3,"w":[[0.0,0.58],[0.64,0.81],[0.87,1.01],[1.06,1.78],[2.16,2.23],[2.35,2.82],[2.88,2.98],[3.04,3.35],[3.63,4.12],[4.24,4.66],[4.72,5.25],[5.42,5.55],[5.67,6.15],[6.25,6.38],[6.48,6.84],[6.88,6.97],[7.02,7.91],[8.29,8.62],[8.7,8.79],[8.87,9.62],[9.9,9.98],[10.07,10.15],[10.23,10.8],[11.01,11.06],[11.12,11.19],[11.26,11.64],[11.7,12.33],[12.38,12.61],[12.63,12.65],[12.71,13.07],[13.1,13.19],[13.26,13.3],[13.34,13.94],[14.12,14.73],[14.83,15.01],[15.08,15.31],[15.35,16.3]]},"f10":{"d":5.71,"w":[[0.0,0.36],[0.41,0.74],[0.77,0.84],[0.87,1.57],[1.7,2.1],[2.15,2.38],[2.5,2.59],[2.65,2.82],[2.84,2.87],[2.9,3.13],[3.17,3.68],[4.0,4.06],[4.12,4.74],[4.89,5.03],[5.1,5.19],[5.27,5.71]]},"r10":{"d":4.64,"w":[[0.0,0.51],[0.69,1.17],[1.21,1.35],[1.37,1.5],[1.54,1.81],[1.88,2.16],[2.29,2.38],[2.5,2.9],[3.0,3.12],[3.19,3.48],[3.53,3.59],[3.65,4.64]]},"f11":{"d":6.73,"w":[[0.0,0.37],[0.49,1.02],[1.14,1.25],[1.32,1.35],[1.42,1.76],[1.85,2.6],[2.75,2.89],[2.94,3.65],[4.09,4.49],[4.55,4.74],[4.82,5.32],[5.45,5.69],[5.72,6.73]]},"f12":{"d":5.48,"w":[[0.0,0.5],[0.55,0.65],[0.71,0.76],[0.78,0.97],[1.03,1.71],[1.95,2.02],[2.1,2.21],[2.23,2.25],[2.31,2.46],[2.51,3.09],[3.3,3.87],[4.02,4.25],[4.27,4.33],[4.4,4.64],[4.71,5.48]]},"f13":{"d":7.94,"w":[[0.0,0.51],[0.56,1.2],[1.47,1.96],[2.04,2.1],[2.18,2.25],[2.33,2.55],[2.6,3.24],[3.62,3.68],[3.74,4.17],[4.21,4.27],[4.31,4.91],[5.12,5.17],[5.21,5.28],[5.32,5.49],[5.57,6.13],[6.3,6.51],[6.58,6.62],[6.7,6.97],[7.01,7.94]]},"xquase":{"d":2.51,"w":[[0.0,0.58],[0.71,0.96],[0.99,1.01],[1.07,1.41],[1.5,1.61],[1.67,1.9],[1.95,2.01],[2.06,2.51]]},"xrever":{"d":3.06,"w":[[0.0,0.05],[0.1,0.59],[0.61,0.8],[0.87,0.97],[1.01,1.53],[1.74,2.01],[2.06,2.32],[2.37,2.5],[2.54,3.06]]}}};
+/* =====================================================================================
+   STEPQUEST 2027 — CAMADA GERAL (a casca do capítulo). Não sabe nada de pirâmide.
+   Relógio da fala = relógio do áudio; legenda palavra a palavra; "ler primeiro"; pedido que espera
+   a ação; perguntas (curta, lacuna, ligar, escolha, explicação); correção local e por rubrica;
+   "rever o trecho"; pontuação da matéria sempre visível; trilho de momentos; em pé = "gire".
+   O capítulo chama SQ.iniciar({ ... , momentos:[{titulo, pts, fn}] }) e usa os ajudantes daqui.
+   Parâmetros: ?m=<n> abre no momento n · ?semaudio · ?x=<vel> acelera o relógio interno ·
+               ?voz=nova|atual · ?semia (só correção local) · ?sem3d · ?novo (ignora o que foi salvo)
+   ===================================================================================== */
+const Q = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+const XVEL = Math.max(0.25, parseFloat(Q.get('x')) || 1);
+const SEM_AUDIO = Q.has('semaudio');
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* tokens de movimento: espelho de --dur-* e --curva* do base.css, para o que é animado em JS */
+const SQ_DUR = { rapida: 0.12, normal: 0.35, lenta: 0.6, cena: 0.9, dobra: 2.6 };
+/* curvas: as do GSAP quando ele carregou (lib/gsap.min.js); sem ele, as equivalentes escritas à mão */
+const GS = window.gsap || null;
+const SQ_CURVA = GS ? { sai: GS.parseEase('power3.out'), entraSai: GS.parseEase('power2.inOut'), pulo: GS.parseEase('back.out(1.7)'), dobra: GS.parseEase('sine.inOut') } : {
+  sai: (t) => 1 - Math.pow(1 - t, 3),
+  entraSai: (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
+  pulo: (t) => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+  dobra: (t) => 0.5 - 0.5 * Math.cos(Math.PI * t),
+};
+/* linguagem dos retornos: uma só em todo capítulo */
+const SQ_FRASES = {
+  certo: 'Isso!', quase: 'Quase.', vazio: 'Escreva a sua resposta no campo.',
+  pressa: 'Sem pressa. Leia a pergunta de novo e escreva o que você pensa.',
+  rever: 'A resposta está lá atrás. Vamos rever esse trecho?', lendo: 'O professor está lendo…',
+  mostra: 'Olha só:', ortografia: 'Só um detalhe de escrita:',
+};
+
+const SQ = { cfg: null, palco: null, salvo: null, momentos: [], atual: -1, teto: 0 };
+const voz = $('voz'), legenda = $('legenda'), acaoEl = $('acao');
+
+/* ---------------- estado salvo (local, só desta página) ---------------- */
+function estadoNovo() { return { m: 0, feitos: {}, pts: {}, dados: {}, ler: false, som: true, voz: SQ.cfg.vozPadrao }; }
+function gravar() { try { localStorage.setItem(SQ.cfg.chave, JSON.stringify(SQ.salvo)); } catch (e) {} }
+function carregar() { try { return JSON.parse(localStorage.getItem(SQ.cfg.chave)); } catch (e) { return null; } }
+function aparelho() {
+  try { let a = localStorage.getItem('sq27-aparelho'); if (!a) { a = 'p' + Math.random().toString(36).slice(2, 12); localStorage.setItem('sq27-aparelho', a); } return a; } catch (e) { return 'p-anon'; }
+}
+const somLigado = () => SQ.salvo.som && !SEM_AUDIO;
+
+/* ---------------- promessas canceláveis: trocar de momento desmonta o que estava esperando ---------------- */
+let rodada = 0;
+class Cancelado extends Error {}
+const pend = new Set();
+function promessa(fn) {
+  return new Promise((ok, nao) => { const it = { nao }; pend.add(it); fn((v) => { if (pend.delete(it)) ok(v); }); });
+}
+function cancelar() {
+  rodada++; for (const p of pend) p.nao(new Cancelado()); pend.clear();
+  relogios.length = 0; condicoes.length = 0; pararVoz();
+}
+const relogios = [], condicoes = [];
+const dormir = (s) => promessa((ok) => relogios.push({ t: s, ok }));
+const quando = (fn) => promessa((ok) => condicoes.push({ fn, ok }));
+
+/* ---------------- fala: áudio + legenda ---------------- */
+let clip = null, avisouSom = false;
+const textoDe = (id) => SQ.cfg.falas[id].map((f) => f.t).join(' ');
+function tempoDe(id) {
+  const t = (SQ.cfg.tempos[SQ.salvo.voz] || {})[id];
+  if (t) return t;
+  const toks = SQ.cfg.falas[id]; let a = 0; const w = [];      // sem manifesto: anda no tempo do texto
+  for (const f of toks) { const d = 0.16 + f.t.length * 0.055 + (/[.!?:]$/.test(f.t) ? 0.35 : 0); w.push([a, a + d]); a += d; }
+  return { d: a, w };
+}
+function mostrarLegenda(id, o = {}) {
+  const toks = SQ.cfg.falas[id];
+  legenda.className = o.ler ? 'ler' : '';
+  legenda.innerHTML = (o.revendo ? `<span class="revendo">Revendo: ${esc(o.revendo)}</span>` : '') +
+    '<p>' + toks.map((f, i) => `<span class="w${f.k ? ' k' : ''}" data-i="${i}">${esc(f.t)}</span>`).join(' ') + '</p>';
+  legenda.scrollTop = 0;
+}
+function pararVoz() {
+  const c = clip; clip = null;
+  try { voz.pause(); } catch (e) {}
+  if (c) c.ok('cortado');
+}
+function tocar(id, o = {}) {
+  pararVoz();
+  const toks = SQ.cfg.falas[id], tm = tempoDe(id);
+  const de = o.de || 0, ate = o.ate == null ? toks.length - 1 : o.ate;
+  if (!o.soVoz) mostrarLegenda(id, o);          // soVoz: a legenda está em uso (lacuna); só o áudio toca
+  const spans = o.soVoz ? [] : [...legenda.querySelectorAll('.w')];
+  const t0 = de > 0 ? tm.w[de][0] : 0, t1 = ate < toks.length - 1 ? tm.w[ate][1] + 0.12 : tm.d + 0.15;
+  return promessa((ok) => {
+    const c = clip = { id, toks, tm, spans, t: t0, t1, de, ate, deixas: o.deixas || {}, feitas: new Set(), audio: false, tentando: false, esperou: 0, vez: -2, pausado: false, ok };
+    for (let i = 0; i < de; i++) if (toks[i].c) c.feitas.add(toks[i].c);
+    if (!somLigado()) return;
+    c.tentando = true;
+    const pronto = () => {
+      if (clip !== c) return;
+      try { if (t0 > 0.05) voz.currentTime = t0; } catch (e) {}
+      const p = voz.play();
+      if (p && p.catch) p.catch((e) => { if (clip === c && (!e || e.name !== 'AbortError')) { c.tentando = false; c.audio = false; } });
+    };
+    voz.addEventListener('loadedmetadata', pronto, { once: true });
+    voz.src = `narracao/_passos/${SQ.cfg.pasta}/${SQ.salvo.voz}/${id}.mp3`;
+    voz.load();
+  });
+}
+voz.addEventListener('playing', () => { if (clip) { clip.audio = true; clip.tentando = false; } });
+voz.addEventListener('error', () => {
+  if (!clip) return; clip.tentando = false; clip.audio = false;
+  if (!avisouSom) { avisouSom = true; console.warn('sem áudio: a fala segue pela legenda'); }
+});
+function tickClip(dt) {
+  const c = clip; if (!c || c.pausado) return;
+  if (c.tentando) { c.esperou += dt; if (c.esperou > 4) c.tentando = false; else return; }
+  if (c.audio && !voz.paused && !voz.ended) c.t = voz.currentTime;
+  else if (c.audio && voz.ended) c.t = c.t1;
+  else c.t += dt * XVEL;
+  let vez = -1;
+  for (let i = c.de; i <= c.ate; i++) { if (c.tm.w[i][0] <= c.t) vez = i; else break; }
+  if (vez !== c.vez) {
+    c.vez = vez;
+    c.spans.forEach((s, i) => { s.classList.toggle('dito', i <= vez || i < c.de); s.classList.toggle('vez', i === vez); });
+    const el = c.spans[vez];
+    if (el) legenda.scrollTop = Math.max(0, el.offsetTop - legenda.clientHeight * 0.45);
+    for (let i = c.de; i <= vez; i++) { const d = c.toks[i].c; if (d && !c.feitas.has(d)) { c.feitas.add(d); try { c.deixas[d] && c.deixas[d](); } catch (e) { console.error(e); } } }
+  }
+  if (c.t >= c.t1) {
+    clip = null; try { voz.pause(); } catch (e) {}
+    c.spans.forEach((s) => { s.classList.add('dito'); s.classList.remove('vez'); });
+    c.ok('fim');
+  }
+}
+function pausarFala(p) {
+  if (!clip) return; clip.pausado = p == null ? !clip.pausado : p;
+  if (clip.audio) { if (clip.pausado) voz.pause(); else voz.play().catch(() => {}); }
+}
+legenda.addEventListener('click', (e) => {       // tocar na palavra repete a fala a partir dela
+  const w = e.target.closest('.w'); if (!w || !clip) return;
+  const i = +w.dataset.i; if (i < clip.de || i > clip.ate) return;
+  clip.t = clip.tm.w[i][0]; clip.vez = -2;
+  if (clip.audio) { try { voz.currentTime = clip.t; } catch (er) {} }
+});
+/* trecho narrado: com "ler primeiro", o texto aparece inteiro e a voz espera o toque */
+async function narra(id, o = {}) {
+  if (o.lerPrimeiro || SQ.salvo.ler) {
+    mostrarLegenda(id, { ler: true });
+    acao('<div class="pedido">Leia o texto com calma. Depois ouça para conferir a sua leitura.</div><div class="botoes"><button class="bt ouro" data-ev="ouvir" type="button">Ouvir agora</button></div>');
+    await evento();
+    acao('');
+  }
+  await tocar(id, o);
+}
+const fala = (id, deixas) => tocar(id, { deixas });
+
+/* ---------------- coluna: ação, retorno, eventos ---------------- */
+function acao(html) { acaoEl.innerHTML = html; return acaoEl; }
+function retorno(tipo, html) {
+  let r = acaoEl.querySelector('.retorno');
+  if (!r) { r = document.createElement('div'); acaoEl.appendChild(r); }
+  r.className = 'retorno ' + (tipo || ''); r.innerHTML = html; return r;
+}
+/* espera o próximo gesto da coluna ou da folha: envio do campo ou botão com data-ev */
+function evento(raiz) {
+  return promessa((ok) => {
+    const alvos = raiz ? [raiz] : [acaoEl, $('folha'), legenda];
+    const fim = (v) => { alvos.forEach((a) => { a.removeEventListener('click', clique); a.removeEventListener('submit', envio); }); ok(v); };
+    const clique = (e) => { const b = e.target.closest('[data-ev]'); if (b && !b.disabled) fim({ tipo: b.dataset.ev, valor: b.dataset.v, el: b }); };
+    const envio = (e) => { e.preventDefault(); const c = e.target.querySelector('input,textarea'); fim({ tipo: 'envio', valor: c ? c.value : '' }); };
+    alvos.forEach((a) => { a.addEventListener('click', clique); a.addEventListener('submit', envio); });
+  });
+}
+async function continuar(rotulo) {
+  const d = document.createElement('div'); d.className = 'botoes';
+  d.innerHTML = `<button class="bt ouro" data-ev="segue" type="button">${rotulo || 'Continuar'}</button>`;
+  acaoEl.appendChild(d);
+  if (matchMedia('(pointer:fine)').matches) d.firstChild.focus({ preventScroll: true });
+  while ((await evento(acaoEl)).tipo !== 'segue');
+}
+/* pontuação da matéria: sempre na barra */
+function pontuar(i, pts, rot) {
+  pts = Math.round(pts);
+  const antes = SQ.salvo.pts[i] || 0;
+  if (pts > antes) { SQ.salvo.pts[i] = pts; gravar(); desenharPlacar(true); }
+  return `<span class="ganho">+${pts} ponto${pts === 1 ? '' : 's'}</span>`;
+}
+function total() { return Object.values(SQ.salvo.pts).reduce((a, b) => a + b, 0); }
+function desenharPlacar(sobe) {
+  $('xpV').textContent = total(); $('xpN').textContent = SQ.teto;
+  $('girePts').textContent = `${SQ.cfg.materia}: ${total()} de ${SQ.teto} pontos`;
+  if (sobe) { const x = $('xp'); x.classList.remove('sobe'); void x.offsetWidth; x.classList.add('sobe'); }
+}
+
+/* ---------------- pedido que espera a ação (voz pede, espera, dá a dica, "me mostra") ---------------- */
+let ocioso = 0;
+SQ.mexeu = () => { ocioso = 0; };
+async function espera(o) {
+  acao(`<div class="pedido">${o.texto}</div>`);
+  ocioso = 0; let fase = 0, mostrou = false;
+  const r = rodada;
+  const vigia = { fn: () => {
+    if (o.feito()) return true;
+    if (fase === 0 && ocioso > (o.paciencia || 14) && !clip) {
+      fase = 1;
+      if (o.dica) { tocar(o.dica).catch(() => {}); }
+      const d = document.createElement('div'); d.className = 'botoes';
+      d.innerHTML = '<button class="bt claro" data-ev="mostra" type="button">Me mostra</button>';
+      acaoEl.appendChild(d);
+      d.firstChild.addEventListener('click', () => { if (r !== rodada) return; mostrou = true; d.remove(); o.mostra && o.mostra(); });
+    }
+    return false;
+  }, ok: null };
+  await promessa((ok) => { vigia.ok = ok; condicoes.push(vigia); });
+  return { mostrou };
+}
+
+/* ---------------- correção local (sem rede, sem custo) ---------------- */
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/* grafia de criança: aproxima o som antes de medir a distância */
+function fon(w) {
+  return w.replace(/^h/, '').replace(/ss|ç|sc(?=[ei])|c(?=[ei])|z/g, 's').replace(/ch/g, 'x').replace(/g(?=[ei])/g, 'j')
+    .replace(/qu(?=[ei])/g, 'k').replace(/c(?=[aou])/g, 'k').replace(/n(?=[pb])/g, 'm').replace(/l(?=[^aeiou]|$)/g, 'u').replace(/(.)\1+/g, '$1');
+}
+function dist(a, b) {
+  if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return Math.max(m, n);
+  const l = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) { let ant = l[0]; l[0] = i; for (let j = 1; j <= n; j++) { const t = l[j]; l[j] = Math.min(l[j] + 1, l[j - 1] + 1, ant + (a[i - 1] === b[j - 1] ? 0 : 1)); ant = t; } }
+  return l[n];
+}
+const folga = (n) => (n <= 4 ? 0 : n <= 7 ? 1 : 2);                      // tolerância proporcional ao tamanho da palavra
+/* a palavra-alvo (ou sequência) aparece no texto? devolve como a criança escreveu, para o retorno de ortografia */
+function acha(texto, alvo, f) {
+  const ts = norm(texto).split(' ').filter(Boolean), as = norm(alvo).split(' ');
+  for (let i = 0; i + as.length <= ts.length; i++) {
+    let ok = true, exata = true;
+    for (let j = 0; j < as.length; j++) {
+      const t = ts[i + j], a = as[j];
+      if (t === a) continue; exata = false;
+      if (/\d/.test(a) || /\d/.test(t)) { ok = false; break; }                // número não tem folga
+      const lim = f == null ? folga(a.length) : f;
+      if (Math.min(dist(t, a), dist(fon(t), fon(a))) > lim) { ok = false; break; }
+    }
+    if (ok) return { exata, escrito: ts.slice(i, i + as.length).join(' ') };
+  }
+  return null;
+}
+const EXTENSO = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12 };
+function numerosDe(texto) {
+  const out = [];
+  for (const t of norm(texto).split(' ')) { if (/^\d+$/.test(t)) out.push(+t); else if (t in EXTENSO) out.push(EXTENSO[t]); }
+  return [...new Set(out)];
+}
+const ehChute = (t) => { const n = norm(t); return /^(nao sei|n sei|sei la|nsei|\?+)$/.test(n) || (n.length >= 5 && !/[aeiou]/.test(n)) || /^(.)\1{3,}$/.test(n); };
+/* resposta curta: número exato, ou palavra com folga; `rejeita` pega o engano previsível com uma pista própria */
+function corrigirCurta(resp, q) {
+  if (!norm(resp)) return { ok: false, vazio: true };
+  if (ehChute(resp)) return { ok: false, chute: true };
+  if (q.tipo === 'numero') {
+    const ns = numerosDe(resp);
+    if (!ns.length) return { ok: false, msg: 'Responda com um número.' };
+    if (ns.length > 1) return { ok: false, msg: 'Escolha um número só.' };
+    return { ok: ns[0] === q.certa };
+  }
+  for (const r of q.rejeita || []) for (const f of r.formas) if (acha(resp, f, 0)) return { ok: false, msg: r.msg };
+  for (const c of q.certas) { const a = acha(resp, c, q.folga); if (a) return { ok: true, ortografia: a.exata ? null : { errada: a.escrito, certa: q.grafia || c } }; }
+  return { ok: false };
+}
+/* explicação: rubrica de ideias. Na dúvida, a favor da criança; ortografia não derruba conteúdo */
+function rubricaLocal(texto, rub) {
+  const achou = [], falta = []; let ortografia = null;
+  for (const id of rub.ideias) {
+    let a = null;
+    for (const f of id.aceita) { a = acha(texto, f); if (a) { if (!a.exata && !ortografia && id.grafia) ortografia = { errada: a.escrito, certa: id.grafia }; break; } }
+    const nega = (id.exclui || []).some((f) => acha(texto, f, 0));
+    (a && !nega ? achou : falta).push(id);
+  }
+  let equivoco = null;
+  for (const e of rub.equivocos || []) if (e.formas.some((f) => acha(texto, f, 0))) { equivoco = e; break; }
+  const n = achou.length;
+  let veredito = n === rub.ideias.length && !equivoco ? 'certo' : n >= rub.minimo ? 'parcial' : 'errado';
+  if (equivoco && n < rub.ideias.length && veredito === 'parcial' && n < 2) veredito = 'errado';
+  let feedback;
+  const disse = achou.length ? 'Você já falou sobre ' + lista(achou.map((i) => i.nome)) + '. ' : '';
+  if (veredito === 'certo') feedback = 'Você falou sobre ' + lista(achou.map((i) => i.nome)) + '. Definição completa!';
+  else if (equivoco) feedback = disse + equivoco.pista;
+  else feedback = disse + (falta[0] ? falta[0].pista : '');
+  return { veredito, feedback, achou: achou.map((i) => i.id), falta: falta.map((i) => i.id), equivoco: equivoco && equivoco.id, ortografia, rever: veredito === 'certo' ? null : rub.rever };
+}
+const lista = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' e ' + xs[xs.length - 1]);
+
+/* ---------------- correção por IA com rubrica (Edge Function `tutor`, modo "rubrica") ----------------
+   O veredito da IA decide. A correção local roda antes (é a reserva imediata) e vale sozinha quando a
+   função falha, responde 429 {erro:"cota"} ou passa de 8 s. Nada além do texto da resposta sai daqui:
+   nem nome, nem progresso. `x-aparelho` é um identificador aleatório, o mesmo usado pela cota do tutor. */
+const IA_LIGADA = !Q.has('semia');
+async function corrigirPorRubrica({ materia, pergunta, rubrica, texto }) {
+  const local = rubricaLocal(texto, rubrica);
+  const tutor = SQ.cfg.tutor;
+  if (!IA_LIGADA || !tutor || !tutor.url) return { ...local, quem: 'local', motivo: 'desligada' };
+  const ctl = new AbortController(); const prazo = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(tutor.url, { method: 'POST', signal: ctl.signal,
+      headers: { apikey: tutor.chave, Authorization: 'Bearer ' + tutor.chave, 'Content-Type': 'application/json', 'x-aparelho': aparelho() },
+      body: JSON.stringify({ modo: 'rubrica', materia, pergunta, rubrica: rubricaParaIA(rubrica), texto: String(texto).slice(0, 600) }) });
+    if (r.status === 429) return { ...local, quem: 'local', motivo: 'cota' };
+    if (!r.ok) return { ...local, quem: 'local', motivo: 'http ' + r.status };
+    const j = await r.json();
+    if (!j || !['certo', 'parcial', 'errado'].includes(j.veredito) || typeof j.feedback !== 'string' || !j.feedback.trim()) return { ...local, quem: 'local', motivo: 'formato' };
+    return { ...local, veredito: j.veredito, feedback: j.feedback.replace(/<[^>]*>/g, '').trim().slice(0, 360),
+      rever: j.veredito === 'certo' ? null : (typeof j.rever === 'string' ? j.rever : rubrica.rever), quem: 'ia' };
+  } catch (e) {
+    return { ...local, quem: 'local', motivo: e && e.name === 'AbortError' ? 'tempo' : 'falha' };
+  } finally { clearTimeout(prazo); }
+}
+const rubricaParaIA = (r) => ({ fonte: r.fonte, minimo: r.minimo, rever: r.rever,
+  ideias: r.ideias.map((i) => ({ id: i.id, descricao: i.descricao, aceita: i.aceita })),
+  equivocos: (r.equivocos || []).map((e) => ({ id: e.id, descricao: e.descricao, pista: e.pista })) });
+
+/* ---------------- "rever o trecho": volta ao momento que responde e devolve à pergunta ---------------- */
+async function rever(a) {
+  const guardaLeg = document.createDocumentFragment(), guardaCls = legenda.className;   // os próprios nós, não uma cópia: a lacuna segue viva
+  while (legenda.firstChild) guardaLeg.appendChild(legenda.firstChild);
+  acaoEl.hidden = true; const folhaAberta = !$('folha').hidden; $('folha').hidden = true;
+  const toks = SQ.cfg.falas[a.clip];
+  const idx = (d, pad) => (typeof d === 'string' ? toks.findIndex((f) => f.c === d) : d == null ? pad : d);
+  let de = idx(a.de, 0), ate = a.ate == null ? toks.length - 1 : (typeof a.ate === 'string' ? toks.findIndex((f) => f.c === a.ate) - 1 : a.ate);
+  if (de < 0) de = 0; if (ate < de) ate = toks.length - 1;
+  const r0 = rodada;
+  try {
+    a.cena && a.cena();
+    await dormir(0.5);
+    await tocar(a.clip, { de, ate, revendo: a.titulo, deixas: a.deixas });
+    await dormir(0.7);
+  } finally {
+    if (r0 === rodada) {            // se a criança trocou de momento no meio, a tela já é de outro
+      acaoEl.hidden = false; $('folha').hidden = !folhaAberta; legenda.innerHTML = ''; legenda.appendChild(guardaLeg); legenda.className = guardaCls;
+      a.voltar && a.voltar();
+    }
+  }
+}
+const btRever = '<button class="bt ouro" data-ev="rever" type="button">Rever o trecho</button>';
+
+/* ---------------- pergunta de escrita curta (número ou nome) ---------------- */
+async function perguntaCurta(q) {
+  const num = q.tipo === 'numero';
+  acao(`<div class="pergunta">${q.texto}</div><form class="campo" autocomplete="off"><input ${num ? 'class="num" inputmode="numeric" maxlength="12"' : 'maxlength="60"'} type="text" aria-label="Sua resposta" autocapitalize="off" spellcheck="false"><button class="bt" type="submit">Enviar</button></form>`);
+  const campo = acaoEl.querySelector('input');
+  if (matchMedia('(pointer:fine)').matches) campo.focus({ preventScroll: true });
+  let tent = 0, reviu = false;
+  for (;;) {
+    const ev = await evento();
+    if (ev.tipo === 'rever') { await rever(q.rever); reviu = true; retorno('', 'Agora tente de novo.'); campo.focus({ preventScroll: true }); continue; }
+    if (ev.tipo !== 'envio') continue;
+    const r = corrigirCurta(ev.valor, q);
+    if (r.vazio) { retorno('nao', SQ_FRASES.vazio); continue; }
+    if (r.chute) { retorno('', SQ_FRASES.pressa); continue; }
+    if (r.msg && !r.ok && !q.contaMsg) { retorno('nao', esc(r.msg)); if (/número/.test(r.msg)) continue; }
+    tent++;
+    if (r.ok) {
+      const pts = tent === 1 ? q.pts : tent === 2 ? q.pts * 0.6 : q.pts * 0.4;
+      campo.disabled = true; acaoEl.querySelector('button[type=submit]').disabled = true;
+      retorno('ok', `<b>${SQ_FRASES.certo}</b> ${q.explica} ${pontuar2(q, pts)}` + (reviu ? '<small>Você voltou, reviu e acertou.</small>' : '') +
+        (r.ortografia ? `<small>${SQ_FRASES.ortografia} escreve-se <b>${esc(r.ortografia.certa)}</b>.</small>` : ''));
+      return { ok: true, tent, pts, resposta: ev.valor };
+    }
+    if (tent === 1) { retorno('nao', `<b>${SQ_FRASES.quase}</b> ${r.msg ? esc(r.msg) : q.dica}`); if (!q.semVozDeErro) tocar('xquase').catch(() => {}); }
+    else if (tent === 2 && q.rever) { retorno('nao', `${SQ_FRASES.rever}<div class="botoes" style="margin-top:8px">${btRever}</div>`); tocar('xrever').catch(() => {}); }
+    else {
+      campo.disabled = true; acaoEl.querySelector('button[type=submit]').disabled = true;
+      if (q.mostra) await q.mostra();
+      const pts = q.pts * 0.2;
+      retorno('', `<b>${SQ_FRASES.mostra}</b> ${q.explica} ${pontuar2(q, pts)}`);
+      return { ok: false, tent, pts, resposta: ev.valor };
+    }
+  }
+}
+/* soma no momento em curso: um momento pode ter várias perguntas */
+let somaMomento = 0;
+function pontuar2(q, pts) { somaMomento += pts; return pontuar(SQ.atual, somaMomento); }
+
+/* ---------------- lacuna na própria legenda ---------------- */
+async function lacuna(q) {
+  const partes = q.frase.split(/\[([^\]]+)\]/), certas = partes.filter((_, i) => i % 2);
+  legenda.className = 'ler';
+  legenda.innerHTML = '<p>' + partes.map((p, i) => (i % 2 ? `<button type="button" class="lac" data-ev="tira" data-v="${(i - 1) / 2}" aria-label="lacuna ${(i + 1) / 2}">&nbsp;</button>` : esc(p))).join('') + '</p>';
+  const lacs = [...legenda.querySelectorAll('.lac')], val = certas.map(() => null), travada = certas.map(() => false), errou = certas.map(() => false);
+  acao(`<div class="pedido">${q.texto}</div><div class="banco">${q.banco.map((b, i) => `<button type="button" data-ev="poe" data-v="${i}">${esc(b)}</button>`).join('')}</div><div class="botoes"><button class="bt" data-ev="confere" type="button" disabled>Conferir</button></div>`);
+  const chips = [...acaoEl.querySelectorAll('.banco button')], bt = acaoEl.querySelector('[data-ev=confere]');
+  const pinta = () => {
+    const vez = val.findIndex((v, i) => v == null && !travada[i]);
+    lacs.forEach((l, i) => { l.textContent = val[i] == null ? '\u00a0' : q.banco[val[i]]; l.classList.toggle('cheia', val[i] != null); l.classList.toggle('vez', i === vez); l.classList.toggle('certa', travada[i]); l.disabled = travada[i]; });
+    chips.forEach((c, i) => { c.disabled = val.includes(i); });
+    bt.disabled = val.some((v) => v == null);
+  };
+  pinta();
+  let rodadas = 0, reviu = false;
+  for (;;) {
+    const ev = await evento();
+    if (ev.tipo === 'poe') { const i = val.findIndex((v, k) => v == null && !travada[k]); if (i >= 0) val[i] = +ev.valor; pinta(); }
+    else if (ev.tipo === 'tira') { const i = +ev.valor; if (!travada[i]) val[i] = null; pinta(); }
+    else if (ev.tipo === 'rever') { await rever(q.rever); reviu = true; retorno('', 'Agora complete as lacunas que faltam.'); }
+    else if (ev.tipo === 'confere') {
+      rodadas++; let ruins = 0;
+      val.forEach((v, i) => { if (travada[i]) return; if (norm(q.banco[v]) === norm(certas[i])) travada[i] = true; else { ruins++; errou[i] = true; val[i] = null; lacs[i].classList.remove('treme'); void lacs[i].offsetWidth; lacs[i].classList.add('treme'); } });
+      pinta();
+      if (!ruins) {
+        const pts = certas.reduce((a, _, i) => a + (q.pts / certas.length) * (errou[i] ? 0.4 : 1), 0);
+        acaoEl.querySelector('.banco').remove(); bt.parentNode.remove();
+        return { pts, erros: errou.filter(Boolean).length, reviu };
+      }
+      if (rodadas === 1 || !q.rever) retorno('nao', `<b>${SQ_FRASES.quase}</b> ${q.dica}`);
+      else { retorno('nao', `${SQ_FRASES.rever}<div class="botoes" style="margin-top:8px">${btRever}</div>`); tocar('xrever', { soVoz: true }).catch(() => {}); }
+    }
+  }
+}
+
+/* ---------------- folha de papel sobre o palco: ligar e escolha ---------------- */
+function folha(titulo, html) { $('folhaTit').textContent = titulo; $('folhaCorpo').innerHTML = html; $('folha').hidden = false; return $('folhaCorpo'); }
+function fecharFolha() { $('folha').hidden = true; $('folhaCorpo').innerHTML = ''; }
+async function ligar(q) {
+  const ordemB = q.ordem || q.pares.map((_, i) => i);
+  const corpo = folha(q.titulo, `<svg id="fios"></svg><div class="ligar">${q.pares.map((p, i) => `<button type="button" data-ev="a" data-v="${i}">${p.a}</button><button type="button" data-ev="b" data-v="${ordemB[i]}">${esc(q.pares[ordemB[i]].b)}</button>`).join('')}</div>`);
+  acao(`<div class="pedido">${q.texto}</div>`);
+  const A = (i) => corpo.querySelector(`[data-ev=a][data-v="${i}"]`), B = (i) => corpo.querySelector(`[data-ev=b][data-v="${i}"]`);
+  const feito = q.pares.map(() => false), errou = q.pares.map(() => false);
+  const fios = () => {
+    const base = corpo.getBoundingClientRect(); let s = '';
+    feito.forEach((f, i) => { if (!f) return; const a = A(i).getBoundingClientRect(), b = B(i).getBoundingClientRect();
+      s += `<line x1="${a.right - base.left}" y1="${a.top + a.height / 2 - base.top}" x2="${b.left - base.left}" y2="${b.top + b.height / 2 - base.top}"/>`; });
+    corpo.querySelector('#fios').innerHTML = s;
+  };
+  let sel = null;
+  while (feito.some((f) => !f)) {
+    const ev = await evento();
+    if (ev.tipo === 'a') { if (feito[+ev.valor]) continue; sel = +ev.valor; q.pares.forEach((_, i) => A(i).classList.toggle('sel', i === sel)); }
+    else if (ev.tipo === 'b' && sel != null) {
+      const b = +ev.valor; if (feito[b]) continue;
+      if (b === sel) { feito[sel] = true; A(sel).classList.remove('sel'); A(sel).classList.add('feito'); B(b).classList.add('feito'); fios(); q.aoLigar && q.aoLigar(sel); sel = null; }
+      else { errou[sel] = true; const el = ev.el; el.classList.remove('treme'); void el.offsetWidth; el.classList.add('treme'); retorno('nao', `<b>${SQ_FRASES.quase}</b> ${q.dica}`); }
+    } else if (ev.tipo === 'b') retorno('', 'Toque primeiro numa figura da esquerda.');
+  }
+  return { pts: q.pares.reduce((a, _, i) => a + (q.pts / q.pares.length) * (errou[i] ? 0.4 : 1), 0), erros: errou.filter(Boolean).length };
+}
+async function escolha(q) {
+  const corpo = folha(q.titulo, `<div class="opcoes">${q.opcoes.map((o, i) => `<button type="button" class="opc" data-ev="opc" data-v="${i}"><i>${'ABCD'[i]}</i><span>${esc(o.t)}</span></button>`).join('')}</div>`);
+  acao(`<div class="pedido">${q.texto}</div>`);
+  let tent = 0, reviu = false;
+  for (;;) {
+    const ev = await evento();
+    if (ev.tipo === 'rever') { await rever(q.rever); reviu = true; retorno('', 'Agora escolha de novo.'); continue; }
+    if (ev.tipo !== 'opc') continue;
+    const o = q.opcoes[+ev.valor]; tent++;
+    if (o.certa) {
+      ev.el.classList.add('certa'); corpo.querySelectorAll('.opc').forEach((b) => { b.disabled = true; });
+      const pts = tent === 1 ? q.pts : q.pts * 0.4;
+      retorno('ok', `<b>${SQ_FRASES.certo}</b> ${q.explica} ${pontuar2(q, pts)}` + (reviu ? '<small>Você voltou, reviu e acertou.</small>' : ''));
+      return { tent, pts, reviu };
+    }
+    ev.el.classList.add('errada', 'treme'); ev.el.disabled = true;
+    retorno('nao', `${esc(o.porque)}<div class="botoes" style="margin-top:8px">${btRever}</div>`);
+    if (tent === 1) tocar('xrever').catch(() => {});
+  }
+}
+
+/* ---------------- explicação com as próprias palavras (rubrica; IA decide, local é a reserva) ---------------- */
+async function explicar(q) {
+  acao(`<div class="pergunta">${q.texto}</div><form class="campo" autocomplete="off"><textarea rows="3" maxlength="400" aria-label="Sua explicação" spellcheck="false"></textarea><button class="bt" type="submit">Enviar</button></form>`);
+  const campo = acaoEl.querySelector('textarea'), bt = acaoEl.querySelector('button[type=submit]');
+  campo.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); bt.click(); } });
+  if (matchMedia('(pointer:fine)').matches) campo.focus({ preventScroll: true });
+  let tent = 0, melhor = null, ultimo = '';
+  const nota = (r) => (r.veredito === 'certo' ? q.pts : Math.max(q.pts * (r.veredito === 'parcial' ? 2 / 3 : 0), (q.pts / q.rubrica.ideias.length) * Math.min(r.achou.length, r.veredito === 'errado' ? 1 : 9)));
+  for (;;) {
+    const ev = await evento();
+    if (ev.tipo === 'rever') { await rever(q.rever[ev.valor] || Object.values(q.rever)[0]); retorno('', 'Agora reescreva com as suas palavras.'); campo.focus({ preventScroll: true }); continue; }
+    if (ev.tipo === 'segue') break;
+    if (ev.tipo !== 'envio') continue;
+    const texto = ev.valor.trim();
+    if (!norm(texto)) { retorno('nao', SQ_FRASES.vazio); continue; }
+    if (ehChute(texto) || norm(texto).length < 6) { retorno('', SQ_FRASES.pressa); continue; }
+    if (norm(texto) === norm(ultimo)) { retorno('', 'É a mesma resposta de antes. Mude alguma coisa e envie.'); continue; }
+    ultimo = texto; tent++;
+    bt.disabled = true; retorno('', SQ_FRASES.lendo);
+    const r0 = rodada, r = await corrigirPorRubrica({ materia: SQ.cfg.materiaId, pergunta: q.pergunta, rubrica: q.rubrica, texto });
+    if (r0 !== rodada) throw new Cancelado();
+    bt.disabled = false; r.texto = texto; r.pts = nota(r);
+    if (!melhor || r.pts >= melhor.pts) melhor = r;
+    const orto = r.ortografia ? `<small>${SQ_FRASES.ortografia} escreve-se <b>${esc(r.ortografia.certa)}</b>.</small>` : '';
+    if (r.veredito === 'certo') { campo.disabled = bt.disabled = true; retorno('ok', `${esc(r.feedback)} ${pontuar2(q, r.pts)}${orto}`); break; }
+    const ultima = tent >= 3;
+    const ancora = r.rever && q.rever[r.rever] ? r.rever : Object.keys(q.rever)[0];
+    retorno(r.veredito === 'parcial' ? '' : 'nao', esc(r.feedback) + orto +
+      (tent >= 2 ? `<small>A frase da apostila: «${esc(q.rubrica.fonte)}» Agora diga isso do seu jeito.</small>` : '') +
+      `<div class="botoes" style="margin-top:8px">${ultima ? '' : `<button class="bt ouro" data-ev="rever" data-v="${ancora}" type="button">Rever o trecho</button>`}${tent >= 2 || r.veredito === 'parcial' ? '<button class="bt claro" data-ev="segue" type="button">Seguir assim</button>' : ''}</div>`);
+    if (tent === 1 && r.veredito === 'errado') tocar('xrever').catch(() => {});
+    if (ultima) { campo.disabled = bt.disabled = true; break; }
+  }
+  if (melhor && melhor.veredito !== 'certo') { const g = pontuar2(q, melhor.pts); const rt = acaoEl.querySelector('.retorno'); if (rt) rt.insertAdjacentHTML('beforeend', ' ' + g); acaoEl.querySelectorAll('[data-ev=rever],[data-ev=segue]').forEach((b) => b.remove()); campo.disabled = bt.disabled = true; }
+  return { tent, melhor };
+}
+
+/* ---------------- trilho, momentos, capa ---------------- */
+function desenharTrilho() {
+  const t = $('trilho');
+  if (!t.children.length) SQ.momentos.forEach((m, i) => { const li = document.createElement('li'); li.innerHTML = `<button type="button" aria-label="Momento ${i + 1}: ${esc(m.titulo)}" title="${i + 1}. ${esc(m.titulo)}"></button>`; li.firstChild.addEventListener('click', () => ir(i)); t.appendChild(li); });
+  [...t.children].forEach((li, i) => { li.classList.toggle('feito', !!SQ.salvo.feitos[i]); li.classList.toggle('agora', i === SQ.atual); });
+  const m = SQ.momentos[SQ.atual];
+  $('onde').textContent = m ? `${SQ.atual + 1} de ${SQ.momentos.length} · ${m.titulo}` : '';
+  $('momTit').textContent = m ? m.titulo : SQ.cfg.materia;
+  desenharQuadro();
+}
+/* ---------------- quadro do capítulo (pé da coluna): descobertas + ficha do que está no palco ---------------- */
+let achadosAntes = null;
+function desenharQuadro() {
+  const d = SQ.cfg.descobertas, q = $('quadro'); if (!d) return;
+  q.hidden = false;
+  const ok = d.map((x) => !!SQ.salvo.feitos[x.momento - 1]);
+  $('descobertas').innerHTML = d.map((x, i) => (ok[i] ? `<li class="feita${achadosAntes && !achadosAntes[i] ? ' nova' : ''}"><span>${x.txt}</span></li>` : '<li class="falta" aria-label="Ainda por descobrir"><i></i></li>')).join('');
+  $('descN').textContent = `${ok.filter(Boolean).length} de ${d.length}`;
+  achadosAntes = ok; ajustarQuadro();
+}
+let fichaAntes = '';
+function ficha(f) {
+  const el = $('ficha'), chave = f ? JSON.stringify(f) : ''; if (chave === fichaAntes) return;
+  const velhos = fichaAntes ? JSON.parse(fichaAntes).itens.map((i) => i.v) : []; fichaAntes = chave;
+  el.hidden = !f; if (!f) { ajustarQuadro(); return; }
+  el.innerHTML = `<b>${esc(f.nome)}</b><dl>${f.itens.map((i, k) => `<div><dd class="${i.v == null ? 'q' : velhos[k] !== i.v ? 'muda' : ''}">${i.v == null ? '?' : i.v}</dd><dt>${esc(i.rot)}</dt></div>`).join('')}</dl>`;
+  ajustarQuadro();
+}
+/* o quadro nunca disputa espaço com a legenda nem com a resposta: sem lugar, encolhe e depois some */
+function ajustarQuadro() {
+  const q = $('quadro'), col = $('coluna'); if (q.hidden) return;
+  q.classList.remove('aperto', 'some');
+  const cabe = () => col.scrollHeight <= col.clientHeight + 1 && legenda.scrollHeight <= legenda.clientHeight + 1;
+  if (!cabe()) { q.classList.add('aperto'); if (!cabe()) q.classList.add('some'); }
+}
+new MutationObserver(() => ajustarQuadro()).observe(acaoEl, { childList: true, subtree: true });
+new MutationObserver(() => ajustarQuadro()).observe(legenda, { childList: true });
+addEventListener('resize', () => ajustarQuadro());
+
+function limparTela() {
+  legenda.innerHTML = ''; legenda.className = ''; acao(''); acaoEl.hidden = false; fecharFolha();
+  for (const id of ['nome', 'contador', 'fonte', 'cestoSim', 'cestoNao']) $(id).hidden = true;
+  $('dica-gire').classList.add('some');
+  SQ.cfg.aoLimpar && SQ.cfg.aoLimpar();
+}
+async function ir(i) {
+  cancelar(); limparTela();
+  $('capa').hidden = true;
+  SQ.atual = i; SQ.salvo.m = i; gravar(); desenharTrilho(); somaMomento = 0;
+  const m = SQ.momentos[i];
+  try {
+    const jeito = await m.fn();
+    SQ.salvo.feitos[i] = 1; gravar(); desenharTrilho();
+    if (i < SQ.momentos.length - 1) { if (jeito !== 'direto') await continuar(); ir(i + 1); }
+  } catch (e) { if (!(e instanceof Cancelado)) { console.error(e); throw e; } }
+}
+function nomeAnima(txt) { const n = $('nome'); if (!txt) { n.hidden = true; return; } n.textContent = txt; n.hidden = false; }
+function contador(n, rot) { const c = $('contador'); if (n == null) { c.hidden = true; return; } c.hidden = false; const b = c.firstChild; if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo'); } c.lastChild.textContent = rot; }
+
+/* ---------------- laço ---------------- */
+let antes = performance.now();
+function laco(agora) {
+  const dtReal = Math.min(0.25, (agora - antes) / 1000); antes = agora;
+  const dt = dtReal * XVEL;
+  ocioso += dtReal * XVEL;
+  tickClip(dtReal);
+  for (let i = relogios.length - 1; i >= 0; i--) { const r = relogios[i]; r.t -= dt; if (r.t <= 0) { relogios.splice(i, 1); r.ok(); } }
+  for (let i = condicoes.length - 1; i >= 0; i--) { const c = condicoes[i]; let v = false; try { v = c.fn(); } catch (e) { console.error(e); } if (v) { condicoes.splice(condicoes.indexOf(c), 1); c.ok(v); } }
+  if (SQ.palco) SQ.palco.tick(dt, dtReal);
+  requestAnimationFrame(laco);
+}
+
+SQ.iniciar = function (cfg) {
+  SQ.cfg = cfg; SQ.momentos = cfg.momentos; SQ.palco = cfg.palco;
+  SQ.teto = cfg.momentos.reduce((a, m) => a + (m.pts || 0), 0);
+  SQ.salvo = (!Q.has('novo') && carregar()) || estadoNovo();
+  for (const k of ['feitos', 'pts', 'dados']) SQ.salvo[k] = SQ.salvo[k] || {};
+  if (Q.get('voz') && cfg.tempos[Q.get('voz')]) SQ.salvo.voz = Q.get('voz');
+  if (!cfg.tempos[SQ.salvo.voz]) SQ.salvo.voz = cfg.vozPadrao;
+  /* chaves da coluna */
+  const btLer = $('btLer'), btSom = $('btSom'), btVoz = $('btVoz');
+  const pintaChaves = () => { btLer.setAttribute('aria-pressed', SQ.salvo.ler); btSom.setAttribute('aria-pressed', somLigado()); btVoz.firstChild.textContent = 'voz: ' + SQ.salvo.voz; };
+  btLer.addEventListener('click', () => { SQ.salvo.ler = !SQ.salvo.ler; gravar(); pintaChaves(); });
+  btSom.addEventListener('click', () => { SQ.salvo.som = !SQ.salvo.som; gravar(); pintaChaves(); if (clip && !somLigado()) { clip.audio = false; clip.tentando = false; voz.pause(); } });
+  const nomesVoz = Object.keys(cfg.tempos);
+  btVoz.hidden = nomesVoz.length < 2;
+  btVoz.addEventListener('click', () => { SQ.salvo.voz = nomesVoz[(nomesVoz.indexOf(SQ.salvo.voz) + 1) % nomesVoz.length]; gravar(); pintaChaves(); if (SQ.atual >= 0) ir(SQ.atual); });
+  if (SEM_AUDIO) btSom.disabled = true;
+  pintaChaves(); desenharPlacar(); desenharTrilho();
+  /* teclado: espaço pausa a fala; Enter segue */
+  addEventListener('keydown', (e) => {
+    const emCampo = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+    if (e.key === ' ' && !emCampo && clip) { e.preventDefault(); pausarFala(); }
+  });
+  /* em pé: a fala para; deitou, volta */
+  const emPe = matchMedia('(orientation:portrait) and (max-width:820px)');
+  const virou = () => { if (emPe.matches) pausarFala(true); else if (clip && clip.pausado) pausarFala(false); cfg.palco.redimensionar(); };
+  emPe.addEventListener ? emPe.addEventListener('change', virou) : emPe.addListener(virou);
+  /* teclado do celular deitado: a altura visível manda (VisualViewport) */
+  if (window.visualViewport) {
+    const vv = visualViewport;
+    const ajusta = () => {
+      const emCampo = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+      const aberto = emCampo && vv.height < innerHeight * 0.78 && innerHeight < 560;
+      document.body.classList.toggle('teclado', aberto);
+      $('app').style.height = aberto ? vv.height + 'px' : '';
+      cfg.palco.redimensionar();
+    };
+    vv.addEventListener('resize', ajusta); addEventListener('focusout', () => setTimeout(ajusta, 60));
+  }
+  addEventListener('resize', () => cfg.palco.redimensionar());
+  /* capa */
+  const temSalvo = SQ.salvo.m > 0 || Object.keys(SQ.salvo.feitos).length > 0;
+  $('btRetomar').hidden = !temSalvo;
+  if (temSalvo) $('btComecar').textContent = 'Começar do início';
+  $('btComecar').addEventListener('click', () => { const p = { ler: SQ.salvo.ler, som: SQ.salvo.som, voz: SQ.salvo.voz }; SQ.salvo = Object.assign(estadoNovo(), p); gravar(); desenharPlacar(); ir(0); });
+  $('btRetomar').addEventListener('click', () => ir(Math.min(SQ.salvo.m, SQ.momentos.length - 1)));
+  requestAnimationFrame(laco);
+  if (Q.has('m')) ir(Math.max(0, Math.min(SQ.momentos.length - 1, (parseInt(Q.get('m'), 10) || 1) - 1)));
+  window.__sq = { SQ, ir, corrigirCurta, rubricaLocal, corrigirPorRubrica, estado: () => ({ momento: SQ.atual, pts: total(), teto: SQ.teto, clip: clip && clip.id, salvo: SQ.salvo }) };
+};
+
+/* =====================================================================================
+   ASSUNTO: PIRÂMIDES — geometria (a mesma conta serve ao palco 3D e à reserva 2D)
+   Pirâmide regular de base com n lados sobre o plano y=0. Cada face lateral dobra na ARESTA DA BASE:
+   ângulo 0 = deitada na mesa, para fora (planificada); ângulo π−α = de pé, encostada no vértice.
+   ===================================================================================== */
+const PIR = {
+  NOMES: { 3: 'pirâmide triangular', 4: 'pirâmide quadrangular', 5: 'pirâmide pentagonal' },
+  BASES: { 3: 'triângulo', 4: 'quadrado', 5: 'pentágono' },
+  /* contagens: faces = n + 1 · vértices = n + 1 · arestas = 2n */
+  conta: (n) => ({ faces: n + 1, vertices: n + 1, arestas: 2 * n, triangulosLaterais: n }),
+  geo(n) {
+    const R = n === 3 ? 1.18 : n === 4 ? 1.04 : 1.0, H = 1.55, V = [];
+    const a0 = Math.PI / 2 - Math.PI / n;                       // uma aresta da base de frente para a câmera (+z)
+    for (let i = 0; i < n; i++) { const a = a0 + (i * 2 * Math.PI) / n; V.push([R * Math.cos(a), 0, R * Math.sin(a)]); }
+    const faces = [];
+    for (let i = 0; i < n; i++) {
+      const A = V[i], B = V[(i + 1) % n], M = [(A[0] + B[0]) / 2, 0, (A[2] + B[2]) / 2];
+      const ap = Math.hypot(M[0], M[2]), o = [M[0] / ap, 0, M[2] / ap];
+      const L = Math.hypot(H, ap), alfa = Math.atan2(H, ap), s = Math.hypot(A[0] - B[0], A[2] - B[2]);
+      faces.push({ A, B, M, o, ap, L, alfa, s });
+    }
+    return { n, R, H, V, faces, apice: [0, H, 0], raioAberto: faces[0].ap + faces[0].L };
+  },
+  /* abertura encadeada: as faces não caem todas juntas, uma puxa a outra */
+  parcela(n, aberto, i) {
+    const g = 0.32, x = Math.max(0, Math.min(1, aberto * (1 + (n - 1) * g) - i * g));
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  },
+  angulo(f, p) { return (1 - p) * (Math.PI - f.alfa); },
+  ponta(f, ang) { const c = f.L * Math.cos(ang), s = f.L * Math.sin(ang); return [f.M[0] + f.o[0] * c, s, f.M[2] + f.o[2] * c]; },
+};
+
+/* =====================================================================================
+   ASSUNTO: PIRÂMIDES — palco 3D ("mesa de dobradura")
+   Um estilo só em todos os momentos: base de corte verde com malha de 1 em 1, cartolina fosca,
+   vinco escuro em toda aresta, luz de janela com sombra macia. Tudo é função do TEMPO (dt).
+   Contrato: cena · base · abrir · cores · modo · destacar · rotulos · estado · tick · redimensionar
+   ===================================================================================== */
+const PIR_COR = { mesa: '#256D69', tinta: '#1C2740', branco: '#EEF1F2', areia: '#E6BC7C', areia2: '#DBAA63', ouro: '#F2B134', base: '#B49AE8',
+  lados: ['#F6B73C', '#EF6F5B', '#58B6E8', '#7FD0A2', '#F59BC0'], prisma: '#58B6E8', bola: '#EF6F5B', cil: '#7FD0A2', caixa: '#F6B73C' };
+
+async function criarPalco3D(el, rotEl) {
+  const THREE = await import('./lib/three.module.min.js');
+  const V3 = THREE.Vector3;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  el.insertBefore(renderer.domElement, el.firstChild);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#215F5B'); scene.fog = new THREE.Fog('#215F5B', 17, 36);
+  const cam = new THREE.PerspectiveCamera(30, 1.6, 0.1, 80);
+
+  /* ---------- luz: a mesma em todos os momentos ---------- */
+  /* três pontos: principal quente (com sombra), preenchimento frio e contraluz que recorta as arestas de cima */
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0x3f8f89, 0.5));
+  const sol = new THREE.DirectionalLight(0xffedd2, 2.7); sol.position.set(-4.4, 7.5, 3.0); sol.castShadow = true;
+  const pequeno = Math.min(innerWidth, innerHeight) < 520;
+  sol.shadow.mapSize.set(pequeno ? 1024 : 2048, pequeno ? 1024 : 2048);
+  Object.assign(sol.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5, near: 1, far: 22 });
+  sol.shadow.camera.updateProjectionMatrix(); sol.shadow.bias = -0.0018; sol.shadow.normalBias = 0; sol.shadow.radius = 6;
+  scene.add(sol);
+  const enche = new THREE.DirectionalLight(0xcfe4ff, 0.5); enche.position.set(5.5, 3.2, 3.5); scene.add(enche);
+  const contra = new THREE.DirectionalLight(0xfff6e0, 1.25); contra.position.set(2.5, 4.2, -6.5); scene.add(contra);
+  /* sombra de contato: uma mancha suave que assenta o sólido na mesa (a sombra projetada dá a direção; esta dá o peso) */
+  function texMancha() { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(4,26,24,.62)'); g.addColorStop(0.55, 'rgba(4,26,24,.3)'); g.addColorStop(1, 'rgba(4,26,24,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+  const manchaTex = texMancha();
+  const mancha = (raio) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: manchaTex, transparent: true, depthWrite: false, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.position.y = 0.006; m.scale.setScalar(raio); m.renderOrder = 1; return m; };
+  const contato = mancha(1.9); scene.add(contato);
+
+  /* ---------- a base de corte ---------- */
+  function texMesa() {
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+    x.fillStyle = PIR_COR.mesa; x.fillRect(0, 0, 512, 512);
+    const im = x.getImageData(0, 0, 512, 512), d = im.data;
+    for (let i = 0; i < d.length; i += 4) { const r = (Math.random() - 0.5) * 9; d[i] += r; d[i + 1] += r; d[i + 2] += r; }
+    x.putImageData(im, 0, 0);
+    x.strokeStyle = 'rgba(214,244,238,.16)'; x.lineWidth = 1.5;
+    for (let i = 1; i < 4; i++) { const p = i * 128; x.beginPath(); x.moveTo(p, 0); x.lineTo(p, 512); x.moveTo(0, p); x.lineTo(512, p); x.stroke(); }
+    x.strokeStyle = 'rgba(224,250,244,.46)'; x.lineWidth = 3; x.strokeRect(0, 0, 512, 512);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 60);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+  }
+  const mesa = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: texMesa(), roughness: 0.93, metalness: 0 }));
+  mesa.rotation.x = -Math.PI / 2; mesa.receiveShadow = true; scene.add(mesa);
+
+  /* ---------- cartolina e vinco ---------- */
+  function texGrao() {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const im = x.createImageData(128, 128);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (Math.random() - 0.5) * 70; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+  }
+  const grao = texGrao();
+  const papel = (cor, plano) => new THREE.MeshStandardMaterial({ color: cor, roughness: 0.88, metalness: 0, side: THREE.DoubleSide, bumpMap: grao, bumpScale: 0.6, flatShading: !!plano, shadowSide: THREE.DoubleSide });
+  const matVinco = new THREE.MeshStandardMaterial({ color: PIR_COR.tinta, roughness: 0.7 });
+  const matOuro = new THREE.MeshStandardMaterial({ color: PIR_COR.ouro, roughness: 0.5, emissive: PIR_COR.ouro, emissiveIntensity: 0.25 });
+  const matPino = new THREE.MeshStandardMaterial({ color: '#FFFDF7', roughness: 0.6 });
+  const matToque = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  const EIXO_Y = new V3(0, 1, 0);
+  function tubo(a, b, r, mat) {
+    const d = new V3().subVectors(b, a), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), mat);
+    m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(EIXO_Y, d.clone().normalize()); return m;
+  }
+  const RV = 0.013;
+  const no = (p, mat, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r || RV, 10, 8), mat || matVinco); m.position.copy(p); return m; };
+  function triangulos(pts, tris, tons) {
+    const g = new THREE.BufferGeometry(), pos = [], uv = [], cor = [];
+    for (const t of tris) for (const i of t) { pos.push(pts[i].x, pts[i].y, pts[i].z); uv.push(pts[i].x * 0.5, (pts[i].z + pts[i].y) * 0.5); const k = tons ? tons[i] : 1; cor.push(k, k, k); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3)); g.computeVertexNormals(); return g;
+  }
+
+  /* ---------- a pirâmide que dobra nas arestas da base ---------- */
+  function fazPiramide(n) {
+    const G = PIR.geo(n), raiz = new THREE.Group(), faces = [];
+    raiz.position.y = 0.016;
+    const v = (p) => new V3(p[0], p[1], p[2]);
+    const Vb = G.V.map(v);
+    {   // base: o polígono
+      const tris = []; for (let i = 0; i < n; i++) tris.push([0, 1 + i, 1 + ((i + 1) % n)]);
+      const mat = papel(PIR_COR.base); mat.vertexColors = true; const mesh = new THREE.Mesh(triangulos([new V3(), ...Vb], tris, [1.0, ...Vb.map(() => 0.8)]), mat);
+      mesh.castShadow = mesh.receiveShadow = true; raiz.add(mesh);
+      for (let i = 0; i < n; i++) { raiz.add(tubo(Vb[i], Vb[(i + 1) % n], RV, matVinco)); raiz.add(no(Vb[i])); }
+      faces.push({ tipo: 'base', mesh, mat, pai: raiz, centro: new V3(0, 0, 0), normal: new V3(0, -1, 0) });
+    }
+    G.faces.forEach((f, i) => {   // faces laterais: triângulos, cada um com o pivô na sua aresta da base
+      const grupo = new THREE.Group(), dobra = new THREE.Group();
+      const Z = v(f.o), X = new V3().crossVectors(EIXO_Y, Z);
+      grupo.position.copy(v(f.M)); grupo.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, EIXO_Y, Z));
+      const a = new V3(-f.s / 2, 0, 0), b = new V3(f.s / 2, 0, 0), t = new V3(0, 0, f.L);
+      const mat = papel(PIR_COR.lados[i]); mat.vertexColors = true; const mesh = new THREE.Mesh(triangulos([a, b, t], [[0, 1, 2]], [0.76, 0.76, 1.04]), mat);
+      mesh.castShadow = mesh.receiveShadow = true; dobra.add(mesh);
+      dobra.add(tubo(a, t, RV, matVinco), tubo(b, t, RV, matVinco), no(t));
+      grupo.add(dobra); raiz.add(grupo);
+      faces.push({ tipo: 'lado', i, mesh, mat, pai: dobra, dobra, centro: new V3(0, 0, f.L / 3), normal: new V3(0, -1, 0) });
+    });
+    /* contagem: vértices e arestas tocáveis (só com a pirâmide fechada) */
+    const P = [...Vb, v(G.apice)];
+    const vertices = P.map((p) => { const pino = no(p, matPino, 0.062); pino.visible = false; pino.castShadow = true; const toque = no(p, matToque, 0.2); raiz.add(pino, toque); return { p, pino, toque, contado: false }; });
+    const arestas = [];
+    for (let i = 0; i < n; i++) arestas.push([Vb[i], Vb[(i + 1) % n]]);
+    for (let i = 0; i < n; i++) arestas.push([Vb[i], P[n]]);
+    const ars = arestas.map(([a, b]) => { const fio = tubo(a, b, 0.03, matOuro); fio.visible = false; const toque = tubo(a, b, 0.11, matToque); raiz.add(fio, toque); return { a, b, meio: a.clone().lerp(b, 0.5), fio, toque, contado: false }; });
+    const abrir = (x) => { G.faces.forEach((f, i) => { faces[i + 1].dobra.rotation.x = -PIR.angulo(f, PIR.parcela(n, x, i)); }); };
+    abrir(0);
+    return { n, G, raiz, faces, vertices, arestas: ars, abrir };
+  }
+
+  /* ---------- os outros sólidos (prisma, bola, cilindro), no MESMO material e vinco ---------- */
+  function vincos(geo, grupo) {
+    const e = new THREE.EdgesGeometry(geo, 25).attributes.position;
+    for (let i = 0; i < e.count; i += 2) { const a = new V3().fromBufferAttribute(e, i), b = new V3().fromBufferAttribute(e, i + 1); grupo.add(tubo(a, b, RV, matVinco)); }
+  }
+  function fazSolido(tipo) {
+    const g = new THREE.Group(); let geo, mats, h = 1.5;
+    const lado = (c) => papel(c, true), tampa = () => papel(PIR_COR.base, true);
+    if (/^pir/.test(tipo)) { const n = +tipo[3], G = PIR.geo(n); h = G.H; geo = new THREE.ConeGeometry(G.R, G.H, n, 1); mats = [lado(PIR_COR.lados[n - 3]), tampa(), tampa()]; }
+    else if (/^pri/.test(tipo)) { const n = +tipo[3]; geo = new THREE.CylinderGeometry(0.9, 0.9, h, n, 1); mats = [lado(PIR_COR.prisma), tampa(), tampa()]; }
+    else if (tipo === 'paral') { h = 1.0; geo = new THREE.BoxGeometry(2.0, 1.0, 1.0); mats = papel(PIR_COR.caixa, true); }
+    else if (tipo === 'bola') { h = 1.5; geo = new THREE.SphereGeometry(0.75, 48, 32); mats = papel(PIR_COR.bola); }
+    else { geo = new THREE.CylinderGeometry(0.66, 0.66, h, 56, 1); mats = [papel(PIR_COR.cil), tampa(), tampa()]; }
+    const mesh = new THREE.Mesh(geo, mats); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh);
+    if (tipo !== 'bola') vincos(geo, g);
+    const corpo = new THREE.Group(); corpo.add(g); g.position.y = h / 2 + 0.016;
+    return { tipo, raiz: corpo, miolo: g, h, mats: Array.isArray(mats) ? mats : [mats] };
+  }
+
+  /* ---------- estado ---------- */
+  const st = { cena: 'capa', base: 4, aberto: 0, modo: null, esquema: 'cartolina', destaque: null, pintadas: 0, contados: 0, trocando: false, etapa: 0, solido: null, modo3d: true };
+  const suporte = new THREE.Group(); scene.add(suporte);
+  let pir = fazPiramide(4); suporte.add(pir.raiz);
+  const trio = new THREE.Group(); scene.add(trio);         // cena "não é pirâmide"
+  const solto = new THREE.Group(); scene.add(solto);       // cena de classificar
+  let pecaSolta = null, soltoX = 0, soltoAlvo = 0, soltoSome = null;
+  let acordado = 2, tempo = 0;
+  const acorda = (s) => { acordado = Math.max(acordado, s || 0.9); };
+  const anims = [];
+  function anima(dur, passo, fim) { const a = { t: 0, dur: Math.max(0.001, dur), passo, fim, morto: false }; anims.push(a); acorda(dur + 0.5); return a; }
+  const cor = (h) => new THREE.Color(h);
+  const cinza = cor('#5E8A86');
+
+  function aplicarEsquema() {
+    pir.faces.forEach((f, k) => {
+      const c = st.esquema === 'branco' ? PIR_COR.branco : st.esquema === 'areia' ? (k % 2 ? PIR_COR.areia : PIR_COR.areia2) : f.tipo === 'base' ? PIR_COR.base : PIR_COR.lados[f.i];
+      f.alvo = cor(c); f.pintada = st.esquema !== 'branco'; if (!f.atual) f.atual = f.alvo.clone(); f.apaga = f.apaga || 0; f.apagaAlvo = 0; f.brilho = 0;
+    });
+    st.pintadas = 0;
+  }
+  aplicarEsquema();
+
+  /* ---------- rótulos (etiquetas de papel presas a pontos da cena) ---------- */
+  let rots = [];
+  function limparRotulos(classe) { rots = rots.filter((r) => { if (classe && r.classe !== classe) return true; r.el.remove(); return false; }); }
+  function rotulo(txt, onde, classe, face, ponto3d) {
+    const d = document.createElement('div'); d.className = 'rot ' + (classe || ''); d.textContent = txt; rotEl.appendChild(d);
+    rots.push({ el: d, onde, classe: classe || '', face, ponto3d }); requestAnimationFrame(() => d.classList.add('on')); acorda();
+  }
+  const tmp = new V3(), tmp2 = new V3(), tmp3 = new V3();
+  function ponto(em) {     // nome → função que devolve o ponto no mundo
+    if (Array.isArray(em)) return () => tmp.set(em[0], em[1], em[2]);
+    if (em === 'apice') return () => (st.aberto > 0.5 ? null : pir.raiz.localToWorld(tmp.set(0, pir.G.H + 0.2, 0)));
+    if (em === 'base') return () => (st.aberto > 0.5 ? pir.raiz.localToWorld(tmp.set(0, 0.02, 0)) : pir.raiz.localToWorld(tmp.set(pir.G.faces[0].M[0], 0, pir.G.faces[0].M[2] + 0.34)));
+    const m = /^lado(\d)$/.exec(em);
+    if (m) return () => { const f = pir.faces[1 + (+m[1] % pir.n)]; return f.pai.localToWorld(tmp.copy(f.centro)); };
+    return () => tmp.set(0, 1, 0);
+  }
+  function posicionarRotulos() {
+    const w = el.clientWidth, h = el.clientHeight;
+    for (const r of rots) {
+      const p = r.onde(); let vis = !!p;
+      if (vis && r.face) { r.face.pai.getWorldQuaternion(qtmp); tmp2.copy(r.face.normal).applyQuaternion(qtmp); const paraCam = cam.position.clone().sub(p); vis = r.face.tipo === 'base' ? tmp2.dot(paraCam) > 0 : Math.abs(tmp2.dot(paraCam.normalize())) > 0.12 && frenteDe(r.face, p); }
+      if (vis) { p.project(cam); r.el.style.left = ((p.x * 0.5 + 0.5) * w).toFixed(1) + 'px'; r.el.style.top = ((-p.y * 0.5 + 0.5) * h).toFixed(1) + 'px'; }
+      r.el.style.visibility = vis ? '' : 'hidden';
+      if (vis && r.ponto3d) { const q = r.ponto3d(); raio.set(cam.position, tmp2.copy(q).sub(cam.position).normalize()); const h = raio.intersectObjects(pir.faces.map((f) => f.mesh), false)[0]; r.el.classList.toggle('atras', !!h && h.distance < q.distanceTo(cam.position) - 0.12); }
+    }
+  }
+  const qtmp = new THREE.Quaternion(), raio = new THREE.Raycaster();
+  function frenteDe(face, p) {   // a face está à vista? (um raio da câmera até o centro dela não bate em outra antes)
+    raio.set(cam.position, tmp2.copy(p).sub(cam.position).normalize());
+    const hit = raio.intersectObjects(pir.faces.map((f) => f.mesh), false)[0];
+    return !hit || hit.object === face.mesh;
+  }
+
+  /* ---------- câmera ---------- */
+  const camSt = { yaw: 0.5, pitch: 0.4, dist: 9, alvo: new V3(0, 0.6, 0), uYaw: 0, uPitch: 0 };
+  const alvoCam = { yaw: 0.5, pitch: 0.4, raio: 2, alvo: new V3() };
+  function enquadrar() {
+    const a = st.aberto, c = st.cena;
+    if (c === 'mao') { alvoCam.raio = 1.72; alvoCam.alvo.set(0, 1.62, 0); alvoCam.pitch = 0.2; alvoCam.yaw = 0.5; }
+    else if (c === 'nao') { alvoCam.raio = 3.75; alvoCam.alvo.set(0.45, 0.62, 0); alvoCam.pitch = 0.36; alvoCam.yaw = 0.16; }
+    else if (c === 'solto') { alvoCam.raio = 2.05; alvoCam.alvo.set(0, 1.25, 0); alvoCam.pitch = 0.2; alvoCam.yaw = 0.35; }
+    else {
+      const k = SQ_CURVA.entraSai(a);
+      alvoCam.raio = 1.78 + (pir.G.raioAberto + 0.3 - 1.78) * k; alvoCam.alvo.set(0, 0.66 * (1 - k), 0);
+      const fim = Math.pow(a, 3.2);                     // só perto do fim a câmera sobe: até lá o ângulo é oblíquo e mostra a DOBRA
+      alvoCam.pitch = 0.33 + 0.16 * k + (0.94 - 0.49) * fim; alvoCam.yaw = 0.5 - 0.3 * fim + 0.42 * Math.sin(Math.PI * a) * (1 - 0.35 * a);
+    }
+  }
+  function moverCamera(dt, seco) {
+    enquadrar();
+    const asp = cam.aspect, vf = (cam.fov * Math.PI) / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * asp);
+    const dist = (alvoCam.raio / Math.sin(Math.min(vf, hf) / 2)) * 1.04;
+    const k = seco ? 1 : 1 - Math.exp(-dt * 5.5);
+    camSt.yaw += (alvoCam.yaw - camSt.yaw) * k; camSt.pitch += (alvoCam.pitch - camSt.pitch) * k; camSt.dist += (dist - camSt.dist) * k; camSt.alvo.lerp(alvoCam.alvo, k);
+    const p = Math.max(0.1, Math.min(1.45, camSt.pitch + camSt.uPitch)), y = camSt.yaw + camSt.uYaw;
+    const alvo = tmp.copy(camSt.alvo); alvo.y -= alvoCam.raio * 0.1;         // os controles ficam embaixo: o sólido sobe um pouco no quadro
+    cam.position.set(alvo.x + camSt.dist * Math.cos(p) * Math.sin(y), alvo.y + camSt.dist * Math.sin(p), alvo.z + camSt.dist * Math.cos(p) * Math.cos(y));
+    cam.lookAt(alvo);
+    camSt.capa = (camSt.capa == null ? 1 : camSt.capa) + ((st.cena === 'capa' ? 1 : 0) - (camSt.capa == null ? 1 : camSt.capa)) * k;   // na capa o título fica embaixo, à esquerda: a pirâmide vai para cima, à direita
+    if (camSt.capa > 0.002) { cam.translateX(-camSt.capa * alvoCam.raio * 0.36); cam.translateY(-camSt.capa * alvoCam.raio * 0.26); if (camSt.capa < 0.998) acorda(0.3); }
+    if (Math.abs(dist - camSt.dist) > 0.01 || Math.abs(alvoCam.pitch - camSt.pitch) > 0.003 || Math.abs(alvoCam.yaw - camSt.yaw) > 0.003) acorda(0.3);
+  }
+
+  /* ---------- gestos: girar, tocar, arrastar ---------- */
+  let gesto = null; const mouse = new THREE.Vector2();
+  const fora = (e) => e.target.closest && e.target.closest('#controles,#folha,#capa,.cesto');
+  el.addEventListener('pointerdown', (e) => {
+    if (fora(e)) return; gesto = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), andou: 0, id: e.pointerId };
+    try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!gesto || e.pointerId !== gesto.id) return;
+    const dx = e.clientX - gesto.x, dy = e.clientY - gesto.y; gesto.x = e.clientX; gesto.y = e.clientY; gesto.andou += Math.abs(dx) + Math.abs(dy);
+    if (gesto.andou < 6) return;
+    if (st.cena === 'mao') {          // a pirâmide está na mão: gira livre, para ver embaixo
+      qtmp.setFromAxisAngle(EIXO_Y, dx * 0.011); suporte.quaternion.premultiply(qtmp);
+      tmp.set(1, 0, 0).applyQuaternion(cam.quaternion); qtmp.setFromAxisAngle(tmp, dy * 0.011); suporte.quaternion.premultiply(qtmp);
+    } else if (st.cena === 'solto' && pecaSolta && (!soltoSome || soltoSome.volta)) {
+      if (soltoSome) { soltoSome.morto = true; soltoSome = null; }   // pegou o sólido enquanto ele voltava: vale a mão dela
+      const larg = 2 * camSt.dist * Math.tan((cam.fov * Math.PI) / 360) * cam.aspect;
+      soltoX = soltoAlvo = Math.max(-larg * 0.42, Math.min(larg * 0.42, soltoX + (dx / el.clientWidth) * larg));
+      api.aoArrastar && api.aoArrastar(soltoX / (larg * 0.5));
+    } else { camSt.uYaw -= dx * 0.008; camSt.uPitch = Math.max(-0.5, Math.min(0.8, camSt.uPitch + dy * 0.006)); }
+    acorda(); SQ.mexeu(); document.getElementById('dica-gire').classList.add('some');
+  });
+  const fimGesto = (e) => {
+    if (!gesto || e.pointerId !== gesto.id) return; const g = gesto; gesto = null;
+    if (g.andou < 8 && performance.now() - g.t < 600) toque(e.clientX, e.clientY);
+    else if (st.cena === 'solto' && pecaSolta && !soltoSome) {
+      const larg = 2 * camSt.dist * Math.tan((cam.fov * Math.PI) / 360) * cam.aspect, fr = soltoX / (larg * 0.5);
+      if (Math.abs(fr) > 0.36) api.aoSoltar && api.aoSoltar(fr > 0 ? 'dir' : 'esq'); else { soltoAlvo = 0; api.aoArrastar && api.aoArrastar(0); }
+    }
+    acorda();
+  };
+  el.addEventListener('pointerup', fimGesto); el.addEventListener('pointercancel', fimGesto);
+  function toque(cx, cy) {
+    const r = el.getBoundingClientRect(); mouse.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    raio.setFromCamera(mouse, cam); SQ.mexeu();
+    if (st.trocando) return;
+    if (st.modo === 'pintar') { const h = raio.intersectObjects(pir.faces.map((f) => f.mesh), false)[0]; if (h) pintar(pir.faces.find((f) => f.mesh === h.object)); }
+    else if (st.modo === 'vertices') { const h = raio.intersectObjects(pir.vertices.map((v) => v.toque), false)[0]; if (h) contar(pir.vertices.find((v) => v.toque === h.object), 'vertices'); }
+    else if (st.modo === 'arestas') { const h = raio.intersectObjects(pir.arestas.map((a) => a.toque), false)[0]; if (h) contar(pir.arestas.find((a) => a.toque === h.object), 'arestas'); }
+  }
+  function pintar(f) {
+    if (!f || f.pintada) return; f.pintada = true; f.alvo = cor(f.tipo === 'base' ? PIR_COR.base : PIR_COR.lados[f.i]); f.brilho = 1;
+    st.pintadas++; const k = st.pintadas;
+    rotulo(String(k), () => f.pai.localToWorld(tmp.copy(f.centro)), 'num', f); acorda(1.2); api.aoMudar && api.aoMudar();
+  }
+  function contar(x, tipo) {
+    if (!x || x.contado) return; x.contado = true; st.contados++; const k = st.contados;
+    if (tipo === 'vertices') { x.pino.material = matOuro; x.pino.scale.setScalar(1.25); rotulo(String(k), () => pir.raiz.localToWorld(tmp.copy(x.p)).add(tmp2.set(0, 0.2, 0)), 'num', null, () => pir.raiz.localToWorld(tmp3.copy(x.p))); }
+    else { x.fio.visible = true; rotulo(String(k), () => pir.raiz.localToWorld(tmp.copy(x.meio)), 'num', null, () => pir.raiz.localToWorld(tmp3.copy(x.meio))); }
+    acorda(1.2); api.aoMudar && api.aoMudar();
+  }
+  function zerarContagem() {
+    limparRotulos('num'); st.contados = 0;
+    pir.vertices.forEach((v) => { v.contado = false; v.pino.material = matPino; v.pino.scale.setScalar(1); v.pino.visible = st.modo === 'vertices' || st.destaque === 'vertices'; if (st.destaque === 'vertices') v.pino.material = matOuro; });
+    pir.arestas.forEach((a) => { a.contado = false; a.fio.visible = st.destaque === 'arestas'; });
+  }
+
+  /* ---------- contrato ---------- */
+  const api = {
+    modo3d: true, aoMudar: null, aoSoltar: null, aoArrastar: null,
+    estado: () => ({ cena: st.cena, base: st.base, aberto: st.aberto, modo: st.modo, pintadas: st.pintadas, contados: st.contados, trocando: st.trocando, solido: st.solido, etapa: st.etapa }),
+    cena(nome) {
+      if (st.cena === nome) return; st.cena = nome; camSt.uYaw = camSt.uPitch = 0;
+      const q0 = suporte.quaternion.clone(), p0 = suporte.position.clone(), s0 = suporte.scale.x;
+      const p1 = nome === 'mao' ? new V3(0, 0.92, 0) : nome === 'nao' ? new V3(-2.35, 0, 0.1) : new V3();
+      const s1 = nome === 'solto' ? 0.001 : nome === 'nao' ? 0.86 : 1;
+      suporte.visible = true;
+      anima(SQ_DUR.cena, (k) => { const e = SQ_CURVA.entraSai(k); suporte.position.lerpVectors(p0, p1, e); suporte.quaternion.slerpQuaternions(q0, qId, e); suporte.scale.setScalar(s0 + (s1 - s0) * e); }, () => { suporte.visible = nome !== 'solto'; });
+      if (nome !== 'nao') { trio.clear(); st.etapa = 0; }
+      if (nome !== 'solto') { solto.clear(); pecaSolta = null; st.solido = null; }
+      acorda(1.5);
+    },
+    base(n, semAnimar) {
+      if (n === st.base && !st.trocando) return;
+      st.base = n; st.trocando = true; limparRotulos(); st.contados = 0;
+      const velho = pir, novo = fazPiramide(n);
+      const entra = () => {
+        suporte.remove(velho.raiz); pir = novo; st.aberto = 0; if (abrindo) abrindo.morto = true; aplicarEsquema(); pir.faces.forEach((f) => { f.atual.copy(f.alvo); f.mat.color.copy(f.atual); });
+        suporte.add(novo.raiz); api.destacar(st.destaque); zerarContagem();
+        if (semAnimar) { st.trocando = false; return; }
+        novo.raiz.scale.setScalar(0.001);
+        anima(0.42, (k) => novo.raiz.scale.setScalar(Math.max(0.001, SQ_CURVA.pulo(k))), () => { st.trocando = false; api.aoMudar && api.aoMudar(); });
+      };
+      if (semAnimar) entra(); else anima(0.2, (k) => velho.raiz.scale.setScalar(Math.max(0.001, 1 - SQ_CURVA.entraSai(k))), entra);
+    },
+    abrir(v, dur) {
+      v = Math.max(0, Math.min(1, v)); if (abrindo) abrindo.morto = true;
+      if (!dur) { st.aberto = v; acorda(); return; }
+      const de = st.aberto; abrindo = anima(dur, (k) => { st.aberto = de + (v - de) * SQ_CURVA.dobra(k); });
+    },
+    cores(e) { st.esquema = e; limparRotulos('num'); aplicarEsquema(); acorda(1.2); },
+    modo(m) { st.modo = m; zerarContagem(); if (m === 'vertices' || m === 'arestas') api.abrir(0, st.aberto > 0.02 ? 0.8 : 0); document.getElementById('dica-gire').classList.toggle('some', !m); acorda(); },
+    destacar(parte) {
+      st.destaque = parte || null;
+      pir.faces.forEach((f) => { const on = !parte || parte === 'faces' || (parte === 'base' && f.tipo === 'base') || (parte === 'lados' && f.tipo === 'lado'); f.apagaAlvo = parte && !on && /^(base|lados)$/.test(parte) ? 1 : 0; f.pulsa = !!parte && on && /^(base|lados|faces)$/.test(parte); });
+      pir.vertices.forEach((v, i) => { const on = parte === 'vertices' || (parte === 'vertice' && i === pir.n); v.pino.visible = on || st.modo === 'vertices'; if (!v.contado) v.pino.material = on ? matOuro : matPino; v.pino.scale.setScalar(on ? 1.3 : v.contado ? 1.25 : 1); });
+      pir.arestas.forEach((a) => { a.fio.visible = a.contado || parte === 'arestas'; });
+      acorda(1.2);
+    },
+    rotulos(lista) { limparRotulos('txt'); limparRotulos('fino'); (lista || []).forEach((r) => rotulo(r.txt, ponto(r.em), r.classe || 'txt')); },
+    virar() { const q0 = suporte.quaternion.clone(), q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(-2.05, 0.5, 0)); anima(0.9, (k) => suporte.quaternion.slerpQuaternions(q0, q1, SQ_CURVA.entraSai(k))); },
+    pintarTudo() { api.virar(); let d = 0.9; pir.faces.forEach((f) => { if (!f.pintada) { anima(d, () => {}, () => pintar(f)); d += 0.45; } }); },
+    contarTudo(tipo) { let d = 0.2; (tipo === 'vertices' ? pir.vertices : pir.arestas).forEach((x) => { if (!x.contado) { anima(d, () => {}, () => contar(x, tipo)); d += 0.3; } }); },
+    /* cena "não é pirâmide": 1 = entra o prisma (duas bases), 2 = entram os corpos redondos */
+    trio(etapa) {
+      st.etapa = etapa;
+      if (!etapa) { trio.clear(); trioPulsa = []; limparRotulos('txt'); limparRotulos('fino'); acorda(); return; }
+      const entra = (s, x, z, atraso) => { s.raiz.position.set(x, 0, z); const m = mancha(1.35); m.position.set(x, 0.006, z); trio.add(m); s.raiz.scale.setScalar(0.001); trio.add(s.raiz); anima(atraso + 0.45, (k) => { const u = Math.max(0, (k * (atraso + 0.45) - atraso) / 0.45); s.raiz.scale.setScalar(Math.max(0.001, SQ_CURVA.pulo(u))); }); };
+      if (etapa === 1) { const p = fazSolido('pri5'); p.mats[1].emissive = cor(PIR_COR.base); p.mats[2].emissive = cor(PIR_COR.base); trioPulsa = [p.mats[1], p.mats[2]]; entra(p, 0.05, 0, 0);
+        rotulo('base', () => tmp.set(0.05, 1.56, 0), 'fino'); rotulo('base', () => tmp.set(0.05, 0.0, 0.95), 'fino'); rotulo('prisma', () => tmp.set(0.05, 2.0, 0), 'txt'); }
+      if (etapa === 2) { trioPulsa = []; entra(fazSolido('bola'), 1.75, 0.95, 0); entra(fazSolido('cil'), 3.25, -0.35, 0.25); rotulo('corpos redondos', () => tmp.set(2.55, 2.05, 0.2), 'txt'); }
+      acorda(2);
+    },
+    /* classificar: um sólido solto por vez; arrastar para um lado ou tocar no cesto */
+    solido(tipo) {
+      solto.clear(); pecaSolta = null; soltoSome = null; soltoX = soltoAlvo = 0; st.solido = tipo; if (!tipo) return;
+      pecaSolta = fazSolido(tipo); pecaSolta.raiz.position.y = 0.55; pecaSolta.raiz.scale.setScalar(0.001); solto.add(pecaSolta.raiz);
+      const p = pecaSolta; anima(0.4, (k) => p.raiz.scale.setScalar(Math.max(0.001, SQ_CURVA.pulo(k)))); acorda(1.5);
+    },
+    mandar(lado) { if (!pecaSolta) return; const p = pecaSolta, x0 = soltoX, larg = 2 * camSt.dist * Math.tan((cam.fov * Math.PI) / 360) * cam.aspect, x1 = (lado === 'dir' ? 1 : -1) * larg * 0.4; soltoSome = anima(0.4, (k) => { const e = SQ_CURVA.entraSai(k); soltoX = soltoAlvo = x0 + (x1 - x0) * e; p.raiz.scale.setScalar(Math.max(0.001, 1 - e * 0.95)); }); },
+    devolver() { if (!pecaSolta) return; const p = pecaSolta, x0 = soltoX; soltoSome = anima(0.5, (k) => { soltoX = soltoAlvo = x0 * (1 - SQ_CURVA.sai(k)) + Math.sin(k * Math.PI * 5) * 0.07 * (1 - k); }, () => { soltoSome = null; }); soltoSome.volta = true; api.aoArrastar && api.aoArrastar(0); },
+    /* para o teste: onde está, na tela, o centro de uma face, um vértice ou o meio de uma aresta */
+    telaDe(tipo, i) {
+      scene.updateMatrixWorld(); const v = new V3();
+      if (tipo === 'face') { const f = pir.faces[i]; f.pai.localToWorld(v.copy(f.centro)); } else if (tipo === 'vertice') pir.raiz.localToWorld(v.copy(pir.vertices[i].p)); else pir.raiz.localToWorld(v.copy(pir.arestas[i].meio));
+      v.project(cam); const r = el.getBoundingClientRect(); return { x: r.left + (v.x * 0.5 + 0.5) * r.width, y: r.top + (-v.y * 0.5 + 0.5) * r.height };
+    },
+    foto() { renderer.render(scene, cam); const c = document.createElement('canvas'), s = renderer.domElement, w = 520, h = Math.round((w * s.height) / s.width); c.width = w; c.height = h; c.getContext('2d').drawImage(s, 0, 0, w, h); try { return c.toDataURL('image/jpeg', 0.82); } catch (e) { return ''; } },
+    redimensionar() { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); acorda(); },
+    tick(dt, dtReal) {
+      tempo += dt;
+      for (const a of anims.slice()) { if (a.morto) { anims.splice(anims.indexOf(a), 1); continue; } a.t += dt / a.dur; a.passo(Math.min(1, a.t)); if (a.t >= 1) { anims.splice(anims.indexOf(a), 1); a.fim && a.fim(); } }
+      if (anims.length) acorda(0.3);
+      if (st.cena === 'capa') { st.aberto = 0.5 - 0.5 * Math.cos(Math.max(0, tempo - 1.2) * 0.55); acorda(0.3); }
+      if (acordado <= 0) return; acordado -= dtReal;
+      pir.abrir(st.aberto);
+      const k = 1 - Math.exp(-dt * 7);
+      pir.faces.forEach((f) => {
+        f.atual.lerp(f.alvo, k); f.apaga += (f.apagaAlvo - f.apaga) * k; f.brilho = Math.max(0, f.brilho - dt * 1.6);
+        f.mat.color.copy(f.atual).lerp(cinza, f.apaga * 0.62);
+        const pul = f.pulsa ? 0.16 + 0.12 * Math.sin(tempo * 4.2) : 0; f.mat.emissive.copy(f.atual); f.mat.emissiveIntensity = pul + f.brilho * 0.5;
+        if (f.pulsa || f.brilho > 0 || Math.abs(f.apagaAlvo - f.apaga) > 0.01) acorda(0.3);
+      });
+      if (trioPulsa.length) { trioPulsa.forEach((m) => { m.emissiveIntensity = 0.22 + 0.2 * Math.sin(tempo * 4.2); }); acorda(0.3); }
+      if (st.cena === 'mao' && !gesto) { suporte.position.y = 0.92 + Math.sin(tempo * 1.3) * 0.025; acorda(0.3); }
+      if (pecaSolta) { soltoX += (soltoAlvo - soltoX) * (1 - Math.exp(-dt * 12)); pecaSolta.raiz.position.x = soltoX; pecaSolta.raiz.rotation.z = -soltoX * 0.12; pecaSolta.miolo.rotation.y = tempo * 0.5; pecaSolta.miolo.rotation.x = 0.28; acorda(0.3); }
+      { const noChao = suporte.visible && suporte.position.y < 0.2 && st.cena !== 'solto'; contato.visible = noChao; if (noChao) { contato.position.x = suporte.position.x; contato.position.z = suporte.position.z; contato.scale.setScalar(Math.hypot(pir.G.V[0][0], pir.G.V[0][2]) * 1.75 * suporte.scale.x); contato.material.opacity = Math.max(0, 1 - st.aberto * 1.6); } }
+      moverCamera(dt);
+      renderer.render(scene, cam);
+      posicionarRotulos();
+    },
+  };
+  const qId = new THREE.Quaternion(); let abrindo = null, trioPulsa = [];
+  api.redimensionar(); moverCamera(0, true);
+  api._ = { THREE, scene, cam, st, get pir() { return pir; }, renderer };
+  return api;
+}
+
+/* =====================================================================================
+   ASSUNTO: PIRÂMIDES — reserva 2D (aparelho sem WebGL e ?sem3d). Mesmo contrato do palco 3D,
+   mesma geometria (PIR), mesmas cores e o mesmo vinco: desenha em SVG com projeção própria.
+   ===================================================================================== */
+function criarPalco2D(el, rotEl) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'p2d'); el.insertBefore(svg, el.firstChild);
+  const st = { cena: 'capa', base: 4, aberto: 0, modo: null, esquema: 'cartolina', destaque: null, pintadas: 0, contados: 0, trocando: false, etapa: 0, solido: null };
+  let G = PIR.geo(4), W = 100, H = 100, tempo = 0, sujo = true, yaw = 0.5, pitch = 0.45, uy = 0, up = 0, escala = 60, cx = 50, cy = 50;
+  let pint = [], vCont = [], aCont = [], rots = [], abrindo = null, soltoX = 0, soltoAlvo = 0, timers = [];
+  const zera = () => { pint = Array(G.n + 1).fill(st.esquema !== 'branco'); vCont = Array(G.n + 1).fill(0); aCont = Array(2 * G.n).fill(0); st.pintadas = 0; st.contados = 0; };
+  zera();
+  const proj = (p, dx) => {
+    const y = yaw + uy, pt = Math.max(-1.35, Math.min(1.45, pitch + up)), x0 = p[0] + (dx || 0);
+    const x1 = x0 * Math.cos(y) - p[2] * Math.sin(y), z1 = x0 * Math.sin(y) + p[2] * Math.cos(y);
+    return [cx + x1 * escala, cy - (p[1] * Math.cos(pt) - z1 * Math.sin(pt)) * escala, p[1] * Math.sin(pt) + z1 * Math.cos(pt)];
+  };
+  const mistura = (h, k) => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = (v) => Math.round(v * k).toString(16).padStart(2, '0'); return '#' + f(r) + f(g) + f(b); };
+  function facesPir(g, aberto, dx, dy) {
+    const out = [], sob = (p) => [p[0], p[1] + (dy || 0), p[2]];
+    out.push({ k: 0, pts: g.V.map(sob), cor: PIR_COR.base });
+    g.faces.forEach((f, i) => { const t = PIR.ponta(f, PIR.angulo(f, PIR.parcela(g.n, aberto, i))); out.push({ k: i + 1, pts: [f.A, f.B, t].map(sob), cor: PIR_COR.lados[i] }); });
+    return out.map((o) => ({ ...o, dx }));
+  }
+  function poliedro(tipo) {
+    if (/^pir/.test(tipo)) return facesPir(PIR.geo(+tipo[3]), 0).map((f) => ({ pts: f.pts, cor: f.k ? PIR_COR.lados[+tipo[3] - 3] : PIR_COR.base }));
+    const fs = [];
+    if (/^pri/.test(tipo)) { const n = +tipo[3], R = 0.9, h = 1.5, b = [], t = []; for (let i = 0; i < n; i++) { const a = (i * 2 * Math.PI) / n + 0.3; b.push([R * Math.cos(a), 0, R * Math.sin(a)]); t.push([R * Math.cos(a), h, R * Math.sin(a)]); }
+      fs.push({ pts: b, cor: PIR_COR.base }, { pts: t, cor: PIR_COR.base }); for (let i = 0; i < n; i++) fs.push({ pts: [b[i], b[(i + 1) % n], t[(i + 1) % n], t[i]], cor: PIR_COR.prisma }); return fs; }
+    if (tipo === 'paral') { const x = 1, y = 1, z = 0.5, c = [[-x, 0, -z], [x, 0, -z], [x, 0, z], [-x, 0, z], [-x, y, -z], [x, y, -z], [x, y, z], [-x, y, z]];
+      [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]].forEach((q) => fs.push({ pts: q.map((i) => c[i]), cor: PIR_COR.caixa })); return fs; }
+    return null;
+  }
+  function desenhar() {
+    let s = '';
+    const poligonos = (fs, dx, extra) => {
+      const pr = fs.map((f) => { const q = f.pts.map((p) => proj(p, f.dx != null ? f.dx : dx)); return { f, q, d: q.reduce((a, p) => a + p[2], 0) / q.length }; }).sort((a, b) => a.d - b.d);
+      pr.forEach(({ f, q }, i) => { s += `<polygon points="${q.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="${mistura(f.cor, 0.86 + 0.14 * (i / Math.max(1, pr.length - 1)))}" stroke="${PIR_COR.tinta}" stroke-width="2.6" stroke-linejoin="round" ${extra ? extra(f) : ''}/>`; });
+    };
+    const redondo = (tipo, dx) => {
+      const b = proj([0, 0, 0], dx), t = proj([0, 1.5, 0], dx), r = (tipo === 'bola' ? 0.75 : 0.66) * escala, ry = r * Math.abs(Math.sin(pitch + up));
+      if (tipo === 'bola') { const c = proj([0, 0.75, 0], dx); s += `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${PIR_COR.bola}" stroke="${PIR_COR.tinta}" stroke-width="2.6"/><ellipse cx="${c[0] - r * 0.3}" cy="${c[1] - r * 0.35}" rx="${r * 0.28}" ry="${r * 0.18}" fill="#fff" opacity=".35"/>`; }
+      else s += `<path d="M${b[0] - r},${b[1]} A${r},${ry} 0 0 0 ${b[0] + r},${b[1]} L${t[0] + r},${t[1]} L${t[0] - r},${t[1]} Z" fill="${PIR_COR.cil}" stroke="${PIR_COR.tinta}" stroke-width="2.6"/><ellipse cx="${t[0]}" cy="${t[1]}" rx="${r}" ry="${ry}" fill="${PIR_COR.base}" stroke="${PIR_COR.tinta}" stroke-width="2.6"/>`;
+    };
+    const sombra = (dx, r) => { const c = proj([0, 0, 0], dx); s += `<ellipse cx="${c[0] + r * escala * 0.25}" cy="${c[1] + 4}" rx="${r * escala}" ry="${r * escala * Math.abs(Math.sin(pitch + up)) * 0.9}" fill="#0A2826" opacity=".28"/>`; };
+    if (st.cena === 'solto') {
+      if (st.solido) { sombra(soltoX, 0.9); const fs = poliedro(st.solido); if (fs) poligonos(fs.map((f) => ({ ...f, pts: f.pts.map((p) => [p[0], p[1] + 0.55, p[2]]) })), soltoX); else { const g = cy; cy -= 0.55 * escala * Math.cos(pitch); redondo(st.solido, soltoX); cy = g; } }
+    } else {
+      const dxP = st.cena === 'nao' ? -2.35 : 0, dy = st.cena === 'mao' ? 0.9 : 0;
+      sombra(dxP, G.R * (1 + st.aberto * 1.2));
+      const fs = facesPir(G, st.aberto, dxP, dy).map((f) => ({ ...f, cor: st.esquema === 'areia' ? (f.k % 2 ? PIR_COR.areia : PIR_COR.areia2) : pint[f.k] ? f.cor : PIR_COR.branco }));
+      const apagada = (f) => (st.destaque === 'base' && f.k) || (st.destaque === 'lados' && !f.k);
+      poligonos(fs.map((f) => (apagada(f) ? { ...f, cor: mistura(f.cor, 0.62) } : f)), dxP, (f) => `data-f="${f.k}"`);
+      const P = [...G.V, G.apice].map((p) => [p[0], p[1] + dy, p[2]]);
+      if (st.aberto < 0.02) {
+        const ar = []; for (let i = 0; i < G.n; i++) ar.push([P[i], P[(i + 1) % G.n]]); for (let i = 0; i < G.n; i++) ar.push([P[i], P[G.n]]);
+        ar.forEach(([a, b], i) => { const p = proj(a, dxP), q = proj(b, dxP); if (aCont[i] || st.destaque === 'arestas') s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${PIR_COR.ouro}" stroke-width="7" stroke-linecap="round"/>`; if (st.modo === 'arestas') s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="transparent" stroke-width="26" data-a="${i}"/>`; });
+        if (st.modo === 'vertices' || /^vertice/.test(st.destaque || '')) P.forEach((p, i) => { const q = proj(p, dxP), on = vCont[i] || st.destaque === 'vertices' || (st.destaque === 'vertice' && i === G.n); if (st.destaque === 'vertice' && i !== G.n && st.modo !== 'vertices') return; s += `<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="${on ? PIR_COR.ouro : '#FFFDF7'}" stroke="${PIR_COR.tinta}" stroke-width="2.4"/><circle cx="${q[0]}" cy="${q[1]}" r="22" fill="transparent" data-v="${i}"/>`; });
+      }
+      if (st.cena === 'nao') {
+        if (st.etapa >= 1) { sombra(0.05, 0.9); poligonos(poliedro('pri5'), 0.05); }
+        if (st.etapa >= 2) { sombra(1.75, 0.75); redondo('bola', 1.75); sombra(3.25, 0.66); redondo('cil', 3.25); }
+      }
+    }
+    svg.innerHTML = s;
+    for (const r of rots) { const p = r.onde(); if (!p) { r.el.style.visibility = 'hidden'; continue; } r.el.style.visibility = ''; r.el.style.left = p[0] + 'px'; r.el.style.top = p[1] + 'px'; }
+  }
+  function limparRotulos(c) { rots = rots.filter((r) => { if (c && r.classe !== c) return true; r.el.remove(); return false; }); }
+  function rotulo(txt, onde, classe) { const d = document.createElement('div'); d.className = 'rot on ' + (classe || ''); d.textContent = txt; rotEl.appendChild(d); rots.push({ el: d, onde, classe: classe || '' }); sujo = true; }
+  const dxCena = () => (st.cena === 'nao' ? -2.35 : 0), dyCena = () => (st.cena === 'mao' ? 0.9 : 0);
+  const centroFace = (k) => { const f = facesPir(G, st.aberto, 0, dyCena())[k], c = [0, 0, 0]; f.pts.forEach((p) => { c[0] += p[0] / f.pts.length; c[1] += p[1] / f.pts.length; c[2] += p[2] / f.pts.length; }); return proj(c, dxCena()); };
+  function ponto(em) {
+    if (Array.isArray(em)) return () => proj(em);
+    if (em === 'apice') return () => (st.aberto > 0.5 ? null : proj([0, G.H + 0.2 + dyCena(), 0], dxCena()));
+    if (em === 'base') return () => (st.aberto > 0.5 ? proj([0, 0, 0]) : proj([G.faces[0].M[0], dyCena(), G.faces[0].M[2] + 0.34], dxCena()));
+    const m = /^lado(\d)$/.exec(em); if (m) return () => centroFace(1 + (+m[1] % G.n));
+    return () => proj([0, 1, 0]);
+  }
+  function pintar(k) { if (pint[k]) return; pint[k] = true; st.pintadas++; rotulo(String(st.pintadas), () => centroFace(k), 'num'); api.aoMudar && api.aoMudar(); }
+  function contar(tipo, i) {
+    const arr = tipo === 'vertices' ? vCont : aCont; if (arr[i]) return; arr[i] = 1; st.contados++;
+    const P = [...G.V, G.apice]; const pos = tipo === 'vertices' ? P[i] : (i < G.n ? [(P[i][0] + P[(i + 1) % G.n][0]) / 2, 0, (P[i][2] + P[(i + 1) % G.n][2]) / 2] : [P[i - G.n][0] / 2, G.H / 2, P[i - G.n][2] / 2]);
+    rotulo(String(st.contados), () => { const q = proj([pos[0], pos[1] + dyCena(), pos[2]], dxCena()); return [q[0], q[1] - (tipo === 'vertices' ? 22 : 0)]; }, 'num'); api.aoMudar && api.aoMudar();
+  }
+  let gesto = null;
+  const fora = (e) => e.target.closest && e.target.closest('#controles,#folha,#capa,.cesto');
+  el.addEventListener('pointerdown', (e) => { if (fora(e)) return; gesto = { x: e.clientX, y: e.clientY, andou: 0, t: performance.now(), id: e.pointerId }; });
+  el.addEventListener('pointermove', (e) => {
+    if (!gesto || e.pointerId !== gesto.id) return; const dx = e.clientX - gesto.x, dy = e.clientY - gesto.y; gesto.x = e.clientX; gesto.y = e.clientY; gesto.andou += Math.abs(dx) + Math.abs(dy); if (gesto.andou < 6) return;
+    if (st.cena === 'solto') { soltoX = soltoAlvo = Math.max(-W * 0.42 / escala, Math.min(W * 0.42 / escala, soltoX + dx / escala)); api.aoArrastar && api.aoArrastar(soltoX / (W * 0.5 / escala)); }
+    else { uy -= dx * 0.008; up = Math.max(st.cena === 'mao' ? -1.6 : -0.3, Math.min(0.9, up + dy * 0.006)); }
+    sujo = true; SQ.mexeu(); document.getElementById('dica-gire').classList.add('some');
+  });
+  const fim = (e) => {
+    if (!gesto || e.pointerId !== gesto.id) return; const g = gesto; gesto = null;
+    if (g.andou < 8 && performance.now() - g.t < 600) {
+      SQ.mexeu(); const alvo = document.elementFromPoint(e.clientX, e.clientY); if (!alvo || st.trocando) return;
+      if (st.modo === 'pintar' && alvo.dataset.f != null) pintar(+alvo.dataset.f);
+      else if (st.modo === 'vertices' && alvo.dataset.v != null) contar('vertices', +alvo.dataset.v);
+      else if (st.modo === 'arestas' && alvo.dataset.a != null) contar('arestas', +alvo.dataset.a);
+    } else if (st.cena === 'solto' && st.solido) { const fr = soltoX / (W * 0.5 / escala); if (Math.abs(fr) > 0.36) api.aoSoltar && api.aoSoltar(fr > 0 ? 'dir' : 'esq'); else { soltoAlvo = 0; api.aoArrastar && api.aoArrastar(0); } }
+    sujo = true;
+  };
+  el.addEventListener('pointerup', fim); el.addEventListener('pointercancel', fim);
+  const depois = (s, fn) => timers.push({ t: s, fn });
+  const api = {
+    modo3d: false, aoMudar: null, aoSoltar: null, aoArrastar: null,
+    estado: () => ({ cena: st.cena, base: st.base, aberto: st.aberto, modo: st.modo, pintadas: st.pintadas, contados: st.contados, trocando: st.trocando, solido: st.solido, etapa: st.etapa }),
+    cena(n) { if (st.cena === n) return; st.cena = n; uy = up = 0; if (n !== 'nao') st.etapa = 0; if (n !== 'solto') st.solido = null; sujo = true; },
+    base(n) { if (n === st.base) return; st.base = n; G = PIR.geo(n); st.aberto = 0; if (abrindo) abrindo.morto = true; limparRotulos(); zera(); sujo = true; api.aoMudar && api.aoMudar(); },
+    abrir(v, dur) { v = Math.max(0, Math.min(1, v)); if (abrindo) abrindo.morto = true; if (!dur) { st.aberto = v; sujo = true; return; } abrindo = { de: st.aberto, para: v, t: 0, dur, morto: false }; },
+    cores(e) { st.esquema = e; limparRotulos('num'); zera(); sujo = true; },
+    modo(m) { st.modo = m; limparRotulos('num'); vCont.fill(0); aCont.fill(0); st.contados = 0; if (m === 'vertices' || m === 'arestas') st.aberto = 0; document.getElementById('dica-gire').classList.toggle('some', !m); sujo = true; },
+    destacar(p) { st.destaque = p || null; sujo = true; },
+    rotulos(l) { limparRotulos('txt'); limparRotulos('fino'); (l || []).forEach((r) => rotulo(r.txt, ponto(r.em), r.classe || 'txt')); },
+    virar() { up = -1.3; sujo = true; },
+    pintarTudo() { api.virar(); let d = 0.5; pint.forEach((p, k) => { if (!p) { depois(d, () => pintar(k)); d += 0.4; } }); },
+    contarTudo(tipo) { let d = 0.2; (tipo === 'vertices' ? vCont : aCont).forEach((c, i) => { if (!c) { depois(d, () => contar(tipo, i)); d += 0.3; } }); },
+    trio(e) { st.etapa = e; if (e === 1) { rotulo('prisma', () => proj([0.05, 2.0, 0]), 'txt'); rotulo('base', () => proj([0.05, 1.5, 0]), 'fino'); rotulo('base', () => proj([0.05, 0, 0.9]), 'fino'); } if (e === 2) rotulo('corpos redondos', () => proj([2.55, 2.05, 0.2]), 'txt'); sujo = true; },
+    solido(t) { st.solido = t; soltoX = soltoAlvo = 0; sujo = true; },
+    mandar(lado) { soltoAlvo = (lado === 'dir' ? 1 : -1) * W * 0.4 / escala; },
+    devolver() { soltoAlvo = 0; api.aoArrastar && api.aoArrastar(0); },
+    foto() { try { return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" style="background:${PIR_COR.mesa}">${svg.innerHTML}</svg>`); } catch (e) { return ''; } },
+    redimensionar() { W = el.clientWidth; H = el.clientHeight; if (!W || !H) return; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); sujo = true; },
+    tick(dt) {
+      tempo += dt;
+      for (let i = timers.length - 1; i >= 0; i--) { timers[i].t -= dt; if (timers[i].t <= 0) { const t = timers.splice(i, 1)[0]; t.fn(); } }
+      if (abrindo && !abrindo.morto) { abrindo.t += dt / abrindo.dur; st.aberto = abrindo.de + (abrindo.para - abrindo.de) * Math.min(1, abrindo.t); if (abrindo.t >= 1) abrindo = null; sujo = true; }
+      if (st.cena === 'capa') { st.aberto = 0.5 - 0.5 * Math.cos(Math.max(0, tempo - 1.2) * 0.55); sujo = true; }
+      if (Math.abs(soltoAlvo - soltoX) > 0.002) { soltoX += (soltoAlvo - soltoX) * (1 - Math.exp(-dt * 12)); sujo = true; }
+      const raio = st.cena === 'nao' ? 3.6 : st.cena === 'solto' ? 2.0 : 1.85 + (G.raioAberto + 0.3 - 1.85) * st.aberto;
+      const alvoP = st.cena === 'mao' || st.cena === 'solto' ? 0.25 : st.cena === 'nao' ? 0.4 : 0.4 + 0.75 * st.aberto, alvoY = st.cena === 'nao' ? 0.16 : 0.5 * (1 - 0.6 * st.aberto);
+      if (Math.abs(alvoP - pitch) > 0.002 || Math.abs(alvoY - yaw) > 0.002) { const k = 1 - Math.exp(-dt * 6); pitch += (alvoP - pitch) * k; yaw += (alvoY - yaw) * k; sujo = true; }
+      const e2 = Math.min(W, H) / (2 * raio) * 0.92, yc = H * (st.cena === 'mao' ? 0.82 : st.cena === 'solto' ? 0.8 : 0.5 + 0.22 * (1 - st.aberto)), xc = W / 2 - (st.cena === 'nao' ? 0.25 * e2 : 0);
+      if (Math.abs(e2 - escala) > 0.05 || Math.abs(yc - cy) > 0.5 || Math.abs(xc - cx) > 0.5) { const k = 1 - Math.exp(-dt * 8); escala += (e2 - escala) * k; cy += (yc - cy) * k; cx += (xc - cx) * k; sujo = true; }
+      if (sujo) { sujo = false; desenhar(); }
+    },
+  };
+  api.redimensionar(); escala = Math.min(W, H) / 4; cx = W / 2; cy = H * 0.7;
+  return api;
+}
+
+/* =====================================================================================
+   ASSUNTO: PIRÂMIDES — o roteiro em 13 momentos (Matemática, sólidos geométricos)
+   Conteúdo fiel à apostila de 19 a 23/10/2026 (Matemática, p. 24 a 26) e ao "Conta Comigo" do app.
+   Cada momento declara o `porque` (o que a criança ganha ali). Nenhum formato cria etapa nova.
+   ===================================================================================== */
+let P;
+try {
+  if (Q.has('sem3d')) throw new Error('2D pedido');
+  const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('sem WebGL');
+  P = await criarPalco3D($('palco'), $('rotulos'));
+} catch (e) { console.warn('palco 2D de reserva:', e && e.message); P = criarPalco2D($('palco'), $('rotulos')); }
+
+const elBases = $('bases'), elDobra = $('dobra'), elAbrir = $('abrir');
+const est = () => P.estado();
+const setBase = (n) => { P.base(n); SQ.mexeu(); };
+elBases.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setBase(+b.dataset.n); });
+let dedoNoControle = false;
+elAbrir.addEventListener('input', () => { P.abrir(elAbrir.value / 100); elDobra.classList.remove('pede'); SQ.mexeu(); });
+elAbrir.addEventListener('pointerdown', () => { dedoNoControle = true; }); addEventListener('pointerup', () => { dedoNoControle = false; });
+const tick0 = P.tick;
+P.tick = (dt, dtReal) => {            // os controles espelham o palco (o "me mostra" e a narração também mexem nele)
+  tick0(dt, dtReal); const s = est();
+  if (!dedoNoControle) elAbrir.value = Math.round(s.aberto * 100);
+  elAbrir.style.setProperty('--v', Math.round(s.aberto * 100) + '%');
+  for (const b of elBases.children) b.setAttribute('aria-pressed', +b.dataset.n === s.base);
+  fichaDoPalco(s);
+};
+/* ficha ao vivo: os números do sólido que está no palco. Só aparece o que ela JÁ descobriu (o resto é "?") */
+function fichaDoPalco(s) {
+  if (!SQ.salvo || SQ.atual < 0 || (s.cena !== 'mesa' && s.cena !== 'mao')) { ficha(null); return; }
+  const c = PIR.conta(s.base), f = SQ.salvo.feitos, d = SQ.salvo.dados;
+  ficha({ nome: PIR.NOMES[s.base], itens: [{ rot: 'faces', v: f[2] ? c.faces : null }, { rot: 'vértices', v: f[7] || d.sabeV ? c.vertices : null }, { rot: 'arestas', v: f[7] || d.sabeA ? c.arestas : null }] });
+}
+function cenaMesa(n, esquema) { P.cena('mesa'); P.base(n || 4); P.cores(esquema || 'cartolina'); P.modo(null); P.destacar(null); P.rotulos(null); P.abrir(0, est().aberto > 0.02 ? 0.7 : 0); }
+const cestoSim = $('cestoSim'), cestoNao = $('cestoNao');
+
+const SVG_BASE = { 3: '<svg viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/></svg>', 4: '<svg viewBox="0 0 24 24"><path d="M4.5 4.5h15v15h-15z"/></svg>', 5: '<svg viewBox="0 0 24 24"><path d="M12 3 21.5 10 18 21H6L2.5 10z"/></svg>' };
+const FRASE_APOSTILA = 'A pirâmide é um sólido geométrico que tem como base qualquer figura plana e lados na forma de triângulos que se encontram em um ponto que podemos chamar de vértice.';
+
+/* âncoras: para onde o "rever o trecho" leva */
+const deixasDef = { base: () => { P.destacar('base'); P.rotulos([{ em: 'base', txt: 'base' }]); }, lados: () => { P.destacar('lados'); P.rotulos([{ em: 'lado0', txt: 'lados: triângulos' }]); }, vert: () => { P.destacar('vertice'); P.rotulos([{ em: 'apice', txt: 'vértice' }]); } };
+const ancDef = (voltar) => ({ clip: 'n4', titulo: 'o que é uma pirâmide', cena: () => cenaMesa(4), deixas: deixasDef, voltar: () => { P.destacar(null); P.rotulos(null); voltar && voltar(); } });
+const ancElem = (de, voltar) => ({ clip: 'n8', titulo: 'faces, arestas e vértices', de, ate: de === 'arestas' ? 'vertices' : 'toque', cena: () => { P.modo(null); P.destacar(de); }, voltar: () => { P.destacar(null); voltar && voltar(); } });
+
+const RUBRICA = {
+  pergunta: 'O que é uma pirâmide?', fonte: FRASE_APOSTILA, minimo: 2, rever: 'definicao',
+  ideias: [
+    { id: 'uma-base', nome: 'a base', descricao: 'diz que a pirâmide tem uma base (uma só)', aceita: ['uma base', '1 base', 'base'], exclui: ['duas bases', '2 bases'], pista: 'Quantas bases a pirâmide tem?' },
+    { id: 'triangulos', nome: 'os triângulos', descricao: 'diz que os lados (as faces laterais) têm forma de triângulo', aceita: ['triangulos', 'triangulo', 'triangulares', 'triangular'], grafia: 'triângulos', pista: 'Que forma têm os lados da pirâmide?' },
+    { id: 'vertice', nome: 'o ponto onde os lados se encontram', descricao: 'diz que os triângulos se encontram em um ponto (o vértice)', aceita: ['vertice', 'ponto', 'ponta', 'se encontram', 'se juntam', 'bico', 'topo'], grafia: 'vértice', pista: 'Onde os triângulos se encontram, lá no alto?' },
+  ],
+  equivocos: [
+    { id: 'duas-bases', descricao: 'diz que a pirâmide tem duas bases', formas: ['duas bases', '2 bases'], pista: 'Duas bases é o prisma. Quantas bases tem a pirâmide?' },
+    { id: 'lados-nao-triangulos', descricao: 'diz que os lados são retângulos ou quadrados', formas: ['lados retangulos', 'lados quadrados', 'lados sao retangulos', 'lados sao quadrados'], pista: 'Olhe os lados da pirâmide: que forma eles têm?' },
+  ],
+};
+
+const CLASSIFICAR = [
+  { tipo: 'pir4', pir: true, explica: 'Pirâmide quadrangular: uma base e lados em forma de triângulo.' },
+  { tipo: 'pri3', pir: false, explica: 'Tem duas bases iguais: é um prisma.', pista: 'Conte as bases deste sólido.' },
+  { tipo: 'pir5', pir: true, explica: 'Pirâmide pentagonal: a base é um pentágono e os lados são triângulos.' },
+  { tipo: 'bola', pir: false, explica: 'A bola é um corpo redondo.', pista: 'Ela tem lados em forma de triângulo?' },
+  { tipo: 'paral', pir: false, explica: 'O paralelepípedo tem duas bases iguais. Não é pirâmide.', pista: 'Conte as bases deste sólido.' },
+  { tipo: 'pir3', pir: true, explica: 'Pirâmide triangular: a base e os lados são triângulos.' },
+  { tipo: 'cil', pir: false, explica: 'O cilindro é um corpo redondo.', pista: 'Ele tem lados em forma de triângulo?' },
+  { tipo: 'pri5', pir: false, explica: 'Tem duas bases em forma de pentágono: é um prisma.', pista: 'Conte as bases deste sólido.' },
+];
+
+window.__pir = PIR;
+const MOMENTOS = [
+  { titulo: 'Você sabia?', pts: 5, porque: 'gancho: dá um motivo para olhar a forma',
+    async fn() {
+      cenaMesa(4, 'areia');
+      $('fonte').textContent = 'Fonte: apostila de Matemática, que cita a Superinteressante (“Como foram erguidas as pirâmides do Egito”).'; $('fonte').hidden = false;
+      await narra('n1', { deixas: { forma: () => P.cores('cartolina') } });
+      pontuar2({}, 5);
+    } },
+  { titulo: 'Seu palpite', pts: 5, porque: 'cria a pergunta antes da resposta; volta no caderno',
+    async fn() {
+      cenaMesa(4);
+      await fala('p2');
+      acao('<div class="pergunta">Contando o de baixo, quantos lados você acha que esta pirâmide tem?</div><form class="campo" autocomplete="off"><input class="num" inputmode="numeric" maxlength="8" type="text" aria-label="Seu palpite"><button class="bt" type="submit">Guardar palpite</button></form>');
+      if (matchMedia('(pointer:fine)').matches) acaoEl.querySelector('input').focus({ preventScroll: true });
+      for (;;) {
+        const ev = await evento(); if (ev.tipo !== 'envio') continue;
+        const ns = numerosDe(ev.valor);
+        if (ns.length !== 1) { retorno('', 'Escreva um número. É só um palpite: não vale nota.'); continue; }
+        SQ.salvo.dados.palpite = ns[0]; gravar(); break;
+      }
+      acaoEl.querySelector('input').disabled = true; acaoEl.querySelector('button').disabled = true;
+      retorno('', `Palpite guardado: <b>${SQ.salvo.dados.palpite}</b>. Vamos conferir com a mão. ${pontuar2({}, 5)}`);
+      await dormir(1.6); return 'direto';
+    } },
+  { titulo: 'Pinte as faces', pts: 15, porque: 'descobre sozinha: uma base e quatro triângulos',
+    async fn() {
+      P.cena('mao'); P.base(4); P.cores('branco'); P.destacar(null); P.rotulos(null); P.abrir(0); P.modo('pintar');
+      contador(0, 'lados pintados'); P.aoMudar = () => contador(est().pintadas, est().pintadas === 1 ? 'lado pintado' : 'lados pintados');
+      await fala('f3');
+      const r = await espera({ texto: 'Gire a pirâmide e <b>toque em cada lado</b> para pintar. Não esqueça o de baixo!', feito: () => est().pintadas >= 5, dica: 'd3', mostra: () => P.pintarTudo(), paciencia: 16 });
+      await dormir(0.9);
+      SQ.salvo.dados.foto = P.foto(); gravar();
+      contador(5, 'faces');
+      acao(''); await fala('r3');
+      retorno('ok', `<b>5 faces:</b> 1 quadrado embaixo e 4 triângulos em volta. ${pontuar2({}, r.mostrou ? 6 : 15)}`);
+    } },
+  { titulo: 'O que é uma pirâmide', pts: 15, porque: 'dá nome ao que ela acabou de ver; a lacuna fixa a frase lida',
+    async fn() {
+      cenaMesa(4);
+      await narra('n4', { lerPrimeiro: true, deixas: deixasDef });
+      await dormir(0.9); P.destacar(null); P.rotulos(null);
+      await fala('f4');
+      const r = await lacuna({ texto: 'Toque nas palavras para completar a frase.', frase: 'A pirâmide tem [uma] base e lados em forma de [triângulos], que se encontram em um ponto: o [vértice].',
+        banco: ['duas', 'vértice', 'retângulos', 'uma', 'centro', 'triângulos'], dica: 'Olhe para a pirâmide: quantas bases? Que forma têm os lados?', rever: ancDef(), pts: 15 });
+      SQ.salvo.dados.frase = 'A pirâmide tem uma base e lados em forma de triângulos, que se encontram em um ponto: o vértice.'; gravar();
+      P.rotulos([{ em: 'base', txt: 'base' }, { em: 'lado0', txt: 'triângulo' }, { em: 'apice', txt: 'vértice' }]);
+      const g = pontuar2({}, r.pts);
+      await fala('r4');
+      retorno('ok', `<b>${SQ_FRASES.certo}</b> Uma base, lados em forma de triângulos e o vértice. ${g}` + (r.reviu ? '<small>Você voltou, reviu e acertou.</small>' : ''));
+    } },
+  { titulo: 'Troque a base', pts: 10, porque: 'procedimento em ordem: o nome vem da base e há um triângulo para cada lado dela',
+    async fn() {
+      cenaMesa(4); elBases.hidden = false; nomeAnima(PIR.NOMES[4]);
+      P.aoMudar = () => nomeAnima(PIR.NOMES[est().base]);
+      let pts = 0;
+      await fala('f5a');
+      const a = await espera({ texto: 'Troque a base para o <b>triângulo</b>.', feito: () => est().base === 3 && !est().trocando, dica: 'd5', mostra: () => setBase(3) });
+      pts += a.mostrou ? 2 : 5; acao(''); await fala('r5a');
+      await fala('f5b');
+      const b = await espera({ texto: 'Agora escolha o <b>pentágono</b>, a figura de 5 lados.', feito: () => est().base === 5 && !est().trocando, dica: 'd5', mostra: () => setBase(5) });
+      pts += b.mostrou ? 2 : 5; acao(''); await fala('r5b');
+      retorno('ok', `Há sempre <b>um triângulo para cada lado da base</b>. ${pontuar2({}, pts)}`);
+    } },
+  { titulo: 'Ligue a base ao nome', pts: 15, porque: 'o conteúdo aqui é uma lista de pares: ligar é o formato honesto',
+    async fn() {
+      cenaMesa(4);
+      await fala('f6');
+      const r = await ligar({ titulo: 'A base dá o nome', texto: 'Toque numa figura e depois no nome da pirâmide que tem essa base.', ordem: [2, 0, 1], dica: 'O nome da pirâmide parece com o nome da base.', pts: 15,
+        pares: [{ a: SVG_BASE[3] + '<span>triângulo</span>', b: 'pirâmide triangular' }, { a: SVG_BASE[4] + '<span>quadrado</span>', b: 'pirâmide quadrangular' }, { a: SVG_BASE[5] + '<span>pentágono</span>', b: 'pirâmide pentagonal' }] });
+      const g = pontuar2({}, r.pts);
+      acao(''); await fala('r6');
+      retorno('ok', `<b>${SQ_FRASES.certo}</b> Triângulo, triangular. Quadrado, quadrangular. Pentágono, pentagonal. ${g}`);
+    } },
+  { titulo: 'Abra a pirâmide', pts: 20, porque: 'o coração: ver a forma espacial virar a forma planificada com a própria mão',
+    async fn() {
+      cenaMesa(4); let pts = 0;
+      await narra('n7', { deixas: { abre: () => P.abrir(1, SQ_DUR.dobra), fecha: () => P.abrir(0, 1.8) } });
+      P.abrir(0, est().aberto > 0.02 ? 0.6 : 0);
+      elDobra.hidden = false; elDobra.classList.add('pede');
+      const a = await espera({ texto: 'Arraste o controle e <b>abra a pirâmide</b> até o fim.', feito: () => est().aberto >= 0.985, dica: 'd7', mostra: () => P.abrir(1, SQ_DUR.dobra) });
+      pts += a.mostrou ? 2 : 5; acao(''); nomeAnima('forma planificada');
+      const tri = (n, t) => Array.from({ length: n }, (_, i) => ({ em: 'lado' + i, txt: t || 'triângulo', classe: 'fino' }));
+      await fala('r7a', { q: () => { P.destacar('base'); P.rotulos([{ em: 'base', txt: '1 quadrado' }]); }, t: () => { P.destacar('lados'); P.rotulos([{ em: 'base', txt: '1 quadrado' }, ...tri(4)]); } });
+      P.destacar(null);
+      await fala('f7b'); P.rotulos(null);
+      const b = await espera({ texto: 'Agora <b>feche</b> a pirâmide, devagar.', feito: () => est().aberto <= 0.015, dica: 'd7', mostra: () => P.abrir(0, SQ_DUR.dobra) });
+      pts += b.mostrou ? 2 : 5; acao(''); nomeAnima('forma espacial'); await fala('r7b');
+      elBases.hidden = false; nomeAnima(null);
+      const abreBase = (n) => () => { setBase(n); (async () => { await dormir(0.9); P.abrir(1, SQ_DUR.dobra); })().catch(() => {}); };
+      await fala('f7c');
+      const c = await espera({ texto: 'Troque a base para o <b>pentágono</b> e abra até o fim.', feito: () => est().base === 5 && est().aberto >= 0.985, dica: 'd7', mostra: abreBase(5) });
+      pts += c.mostrou ? 2 : 5; acao(''); P.rotulos([{ em: 'base', txt: '1 pentágono' }, ...tri(5)]); await fala('r7c');
+      await fala('f7d'); P.rotulos(null);
+      const d = await espera({ texto: 'Troque a base para o <b>triângulo</b> e abra até o fim.', feito: () => est().base === 3 && est().aberto >= 0.985, dica: 'd7', mostra: abreBase(3) });
+      pts += d.mostrou ? 2 : 5; acao(''); P.rotulos([{ em: 'base', txt: 'base: triângulo' }, ...tri(3)]); await fala('r7d');
+      retorno('ok', `Planificar é abrir o sólido sobre a mesa: <b>a base no meio e um triângulo em cada lado dela</b>. ${pontuar2({}, pts)}`);
+    } },
+  { titulo: 'Conte e escreva', pts: 40, porque: 'sobe de reconhecer para produzir: conta com a mão e escreve o número e o nome',
+    async fn() {
+      cenaMesa(4);
+      await narra('n8', { deixas: { faces: () => P.destacar('faces'), arestas: () => P.destacar('arestas'), vertices: () => P.destacar('vertices') } });
+      const contando = (tipo, um, varios) => { P.destacar(null); P.modo(tipo); contador(0, varios); P.aoMudar = () => contador(est().contados, est().contados === 1 ? um : varios); };
+      contando('vertices', 'vértice', 'vértices');
+      const qa = await perguntaCurta({ texto: 'Quantos <b>vértices</b> tem a pirâmide quadrangular? Toque em cada um para contar.', tipo: 'numero', certa: 5, pts: 10,
+        dica: 'Conte os pontos da base e não esqueça o do alto. Gire a pirâmide para ver todos.', explica: '5 vértices: 4 na base e 1 no alto.',
+        rever: ancElem('vertices', () => contando('vertices', 'vértice', 'vértices')), mostra: async () => { P.contarTudo('vertices'); await dormir(2.4); } });
+      SQ.salvo.dados.sabeV = true; gravar();
+      if (qa.ok) await fala('r8a');
+      await fala('f8b'); contando('arestas', 'aresta', 'arestas');
+      const qb = await perguntaCurta({ texto: 'E quantas <b>arestas</b>? Toque em cada linha para contar.', tipo: 'numero', certa: 8, pts: 10,
+        dica: 'Conte as linhas da base e depois as que sobem até o vértice.', explica: '8 arestas: 4 na base e 4 que sobem até o vértice.',
+        rever: ancElem('arestas', () => contando('arestas', 'aresta', 'arestas')), mostra: async () => { P.contarTudo('arestas'); await dormir(3.2); } });
+      SQ.salvo.dados.sabeA = true; gravar();
+      if (qb.ok) await fala('r8b');
+      await continuar('Mais duas perguntas');
+      P.modo(null); P.aoMudar = null; contador(null); legenda.innerHTML = ''; setBase(5);
+      await perguntaCurta({ texto: 'Esta é a pirâmide <b>pentagonal</b>. Quantos <b>triângulos</b> ela tem?', tipo: 'numero', certa: 5, pts: 10, semVozDeErro: false,
+        dica: 'Há um triângulo para cada lado da base. Gire para contar.', explica: '5 triângulos, um para cada lado do pentágono.',
+        rever: { clip: 'r5b', titulo: 'um triângulo para cada lado da base', cena: () => { cenaMesa(5); P.destacar('lados'); }, voltar: () => P.destacar(null) }, mostra: async () => { P.destacar('lados'); await dormir(1.6); } });
+      await continuar('Última pergunta');
+      P.destacar(null); setBase(3);
+      await perguntaCurta({ texto: 'Esta pirâmide tem a base em forma de triângulo. Qual é o <b>nome</b> dela?', tipo: 'palavra', certas: ['triangular'], grafia: 'pirâmide triangular', folga: 1, pts: 10,
+        rejeita: [{ formas: ['triangulo', 'triangulos'], msg: 'Triângulo é a forma da base. E o nome da pirâmide?' }],
+        dica: 'O nome da pirâmide vem da base.', explica: 'Pirâmide triangular.',
+        rever: { clip: 'r5a', titulo: 'o nome vem da base', cena: () => cenaMesa(3) }, mostra: async () => { nomeAnima(PIR.NOMES[3]); await dormir(1.2); } });
+    } },
+  { titulo: 'O que não é pirâmide', pts: 5, porque: 'a definição só fica firme com o contraexemplo',
+    async fn() {
+      P.modo(null); P.destacar(null); P.cores('cartolina'); P.base(4); P.abrir(0); P.cena('nao'); P.trio(0);
+      P.rotulos([{ em: [-2.35, 1.75, 0.1], txt: 'pirâmide' }]);
+      await narra('n9', { deixas: { prisma: () => P.trio(1), redondos: () => P.trio(2) } });
+      pontuar2({}, 5);
+    } },
+  { titulo: 'É pirâmide ou não é?', pts: 24, porque: 'separar exemplo de não-exemplo, que é o que a prova pede; só agora, com a definição pronta',
+    async fn() {
+      P.cena('solto'); P.rotulos(null); cestoSim.hidden = cestoNao.hidden = false;
+      P.aoArrastar = (fr) => { cestoSim.classList.toggle('alvo', fr > 0.36); cestoNao.classList.toggle('alvo', fr < -0.36); };
+      await fala('f10');
+      const pisca = (el, c) => { el.classList.remove('alvo'); el.classList.add(c); setTimeout(() => el.classList.remove(c), 900); };
+      for (let k = 0; k < CLASSIFICAR.length; k++) {
+        const it = CLASSIFICAR[k]; let primeira = true;
+        P.solido(it.tipo);
+        acao(`<div class="pedido">Arraste o sólido para o lado certo, ou toque num dos quadros. <small>Sólido ${k + 1} de ${CLASSIFICAR.length}</small></div>`);
+        for (;;) {
+          const lado = await promessa((ok) => { P.aoSoltar = ok; cestoSim.onclick = () => ok('dir'); cestoNao.onclick = () => ok('esq'); });
+          if ((lado === 'dir') === it.pir) {
+            P.mandar(lado); pisca(lado === 'dir' ? cestoSim : cestoNao, 'sim');
+            retorno('ok', `<b>${SQ_FRASES.certo}</b> ${it.explica}` + (primeira ? ' ' + pontuar2({}, 3) : ''));
+            await dormir(1.5); break;
+          }
+          primeira = false; P.devolver(); pisca(lado === 'dir' ? cestoSim : cestoNao, 'nao');
+          retorno('nao', `<b>${SQ_FRASES.quase}</b> ${it.pir ? 'Olhe de novo: uma base só, e os lados são triângulos.' : it.pista}`);
+        }
+      }
+      P.solido(null); cestoSim.hidden = cestoNao.hidden = true; acao('');
+      await fala('r10');
+      retorno('ok', `Pirâmide: <b>uma base só</b> e lados em forma de <b>triângulos</b>. ${pontuar(SQ.atual, somaMomento)}`);
+    } },
+  { titulo: 'Escolha a definição', pts: 10, porque: 'checa o engano mais provável, rápido; errou, o trecho certo volta',
+    async fn() {
+      cenaMesa(4);
+      await fala('f11');
+      await escolha({ titulo: 'Qual é a melhor definição de pirâmide?', texto: 'Leia as três com calma e toque na melhor.', pts: 10,
+        explica: 'Uma base, formada por um polígono, e faces laterais em forma de triângulo.', rever: ancDef(),
+        opcoes: [
+          { t: 'Sólido geométrico com três dimensões (comprimento, largura e altura) que pertence ao grupo dos corpos redondos.', porque: 'Corpos redondos são a bola e o cilindro. A pirâmide tem lados em forma de triângulo.' },
+          { t: 'É uma figura geométrica tridimensional que possui uma base formada por um polígono, e todas as suas faces (laterais) são triângulos.', certa: true },
+          { t: 'É um sólido geométrico que possui duas bases congruentes formadas por polígonos e faces laterais formadas por paralelogramos.', porque: 'Duas bases é o prisma. A pirâmide tem uma base só.' }] });
+    } },
+  { titulo: 'Explique com suas palavras', pts: 36, porque: 'o ponto mais alto da escada: produzir a ideia inteira',
+    async fn() {
+      cenaMesa(4);
+      await fala('f12');
+      const r = await explicar({ texto: 'Explique com as suas palavras: <b>o que é uma pirâmide?</b>', pergunta: RUBRICA.pergunta, rubrica: RUBRICA, pts: 36,
+        rever: { definicao: ancDef(), 'nao-e': { clip: 'n9', titulo: 'o que não é pirâmide', cena: () => { P.cena('nao'); P.trio(0); P.trio(1); P.trio(2); }, voltar: () => cenaMesa(4) } } });
+      if (r.melhor) { SQ.salvo.dados.definicao = r.melhor.texto; SQ.salvo.dados.quem = r.melhor.quem; gravar(); }
+    } },
+  { titulo: 'Seu caderno', pts: 0, porque: 'ela vê o próprio caminho: o palpite, a descoberta e a definição dela',
+    async fn() {
+      cenaMesa(4);
+      const d = SQ.salvo.dados, c = PIR.conta(4);
+      const palp = d.palpite == null ? '<span>Você ainda não deu o palpite.</span>' : `<b>${d.palpite}</b><span>era o seu palpite.</span>`;
+      folha('Meu caderno: Pirâmides', `<div class="caderno"><div>
+        <div class="nota palp">${palp}<b style="color:var(--ok)">${c.faces}</b><span>${d.palpite === c.faces ? 'Na mosca: são 5 faces!' : 'faces: 1 base e 4 triângulos.'}</span></div>
+        <div class="nota"><small>A frase que você completou</small>${d.frase ? esc(d.frase) : 'Ainda falta completar a frase do momento 4.'}</div>
+        <div class="nota"><small>A sua definição</small>${d.definicao ? '<q>' + esc(d.definicao) + '</q>' : 'Ainda falta escrever a sua definição, no momento 12.'}</div>
+        </div><div>
+        ${d.foto ? `<img alt="A pirâmide que você pintou" src="${d.foto}">` : ''}
+        <div class="nota"><small>Pirâmide quadrangular</small>${c.faces} faces, ${c.vertices} vértices e ${c.arestas} arestas. Planificada: 1 quadrado e 4 triângulos.</div>
+        </div></div>`);
+      await fala('f13');
+      acao(`<div class="retorno ok"><b>Parada concluída.</b> Você fez <b>${total()} de ${SQ.teto}</b> pontos em Matemática nesta parada.<small>Próxima parada do capítulo Sólidos: Prismas (em breve).</small></div><div class="botoes"><button class="bt claro" data-ev="denovo" type="button">Fazer de novo</button></div>`);
+      SQ.salvo.feitos[SQ.atual] = 1; gravar(); desenharTrilho();
+      while ((await evento()).tipo !== 'denovo');
+      ir(0); await promessa(() => {});
+    } },
+];
+
+SQ.iniciar({
+  chave: 'sq27-demo-piramides-v1', pasta: 'piramides', materia: 'Matemática', materiaId: 'matematica',
+  falas: SQ_FALAS, tempos: SQ_TEMPOS, vozPadrao: 'nova', palco: P, momentos: MOMENTOS,
+  descobertas: [
+    { momento: 3, txt: 'A pirâmide quadrangular tem <b>5 faces</b>: 1 base e 4 triângulos.' },
+    { momento: 4, txt: 'Pirâmide: <b>uma base</b>, lados em forma de <b>triângulos</b> e um <b>vértice</b> onde eles se encontram.' },
+    { momento: 6, txt: 'O <b>nome</b> vem da base: triangular, quadrangular, pentagonal.' },
+    { momento: 7, txt: '<b>Planificada</b>: a base no meio e um triângulo em cada lado dela.' },
+    { momento: 8, txt: 'A quadrangular tem <b>5 vértices</b> e <b>8 arestas</b>.' },
+    { momento: 10, txt: 'Duas bases iguais: é <b>prisma</b>. Bola e cilindro: <b>corpos redondos</b>.' },
+  ],
+  /* correção por rubrica: a mesma função e a mesma chave publicável do app atual (StepQuest-junho.html) */
+  tutor: { url: 'https://ruhjrtlhccwkphqhqsdz.supabase.co/functions/v1/tutor', chave: 'sb_publishable_tSbMZtCAg2087za2jXyaiQ_MANb49nU' },
+  aoLimpar() { elBases.hidden = elDobra.hidden = true; elDobra.classList.remove('pede'); P.aoMudar = P.aoSoltar = P.aoArrastar = null; cestoSim.className = 'cesto dir'; cestoNao.className = 'cesto esq'; P.rotulos(null); P.destacar(null); },
+});
+
+</script>
+</body>
+</html>
