@@ -680,9 +680,12 @@ async function corrigirPorRubrica({ materia, pergunta, rubrica, texto }) {
     return { ...local, quem: 'local', motivo: e && e.name === 'AbortError' ? 'tempo' : 'falha' };
   } finally { clearTimeout(prazo); }
 }
-const rubricaParaIA = (r) => ({ fonte: r.fonte, minimo: r.minimo, rever: r.rever,
-  ideias: r.ideias.map((i) => ({ id: i.id, descricao: i.descricao, aceita: i.aceita })),
-  equivocos: (r.equivocos || []).map((e) => ({ id: e.id, descricao: e.descricao, pista: e.pista })) });
+/* contrato de supabase/functions/tutor/rubrica.ts: listas de TEXTO (ideias_essenciais 1–6, aceita/nao_aceita até 20, fonte ≤ 3000).
+   Antes ia {ideias:[{…}], minimo, equivocos} e a função respondia 400 "rubrica invalida" — a correção caía calada no local. */
+const rubricaParaIA = (r) => ({ fonte: String(r.fonte || '').slice(0, 3000),
+  ideias_essenciais: r.ideias.slice(0, 6).map((i) => String(i.descricao).slice(0, 300)),
+  aceita: [...new Set(r.ideias.flatMap((i) => i.aceita || []))].slice(0, 20).map((x) => String(x).slice(0, 300)),
+  nao_aceita: (r.equivocos || []).slice(0, 20).map((e) => String(e.descricao).slice(0, 300)) });
 
 /* ---------------- "rever o trecho": volta ao momento que responde e devolve à pergunta ---------------- */
 async function rever(a) {
