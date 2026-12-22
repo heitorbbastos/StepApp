@@ -1,39 +1,172 @@
 {
-  "_como_editar": "Este arquivo é o calendário do ano no StepQuest. Para avançar no ano, troque \"atual\" pelo id da etapa em que a turma está. Datas: texto livre (ex.: \"08 a 12/06\"). Assunto novo: uma linha em \"assuntos\" (estado \"pronto\" precisa de link, chave e teto). Depois rode: python scripts/montar_inicio27.py",
-  "_molde": "A ordem das etapas (período, simulado, avaliação, quatro vezes) é a de 2026, lida nos cronogramas da escola. Datas de 2027: a definir.",
-  "ano": 2027,
-  "atual": "2027-p1",
-  "semestres": [
-    { "id": "2027-1sem", "nome": "1º semestre", "etapas": ["2027-p1", "2027-s1", "2027-a1", "2027-p2", "2027-s2", "2027-a2"] },
-    { "id": "2027-2sem", "nome": "2º semestre", "etapas": ["2027-p3", "2027-s3", "2027-a3", "2027-p4", "2027-s4", "2027-a4"] }
-  ],
-  "etapas": [
-    { "id": "2027-p1", "tipo": "periodo",   "nome": "1º período",   "datas": "a definir", "avaliacao": "1ª Avaliação" },
-    { "id": "2027-s1", "tipo": "simulado",  "nome": "1º Simulado",  "datas": "a definir" },
-    { "id": "2027-a1", "tipo": "avaliacao", "nome": "1ª Avaliação", "datas": "a definir" },
-    { "id": "2027-p2", "tipo": "periodo",   "nome": "2º período",   "datas": "a definir", "avaliacao": "2ª Avaliação" },
-    { "id": "2027-s2", "tipo": "simulado",  "nome": "2º Simulado",  "datas": "a definir" },
-    { "id": "2027-a2", "tipo": "avaliacao", "nome": "2ª Avaliação", "datas": "a definir" },
-    { "id": "2027-p3", "tipo": "periodo",   "nome": "3º período",   "datas": "a definir", "avaliacao": "3ª Avaliação" },
-    { "id": "2027-s3", "tipo": "simulado",  "nome": "3º Simulado",  "datas": "a definir" },
-    { "id": "2027-a3", "tipo": "avaliacao", "nome": "3ª Avaliação", "datas": "a definir" },
-    { "id": "2027-p4", "tipo": "periodo",   "nome": "4º período",   "datas": "a definir", "avaliacao": "4ª Avaliação" },
-    { "id": "2027-s4", "tipo": "simulado",  "nome": "4º Simulado",  "datas": "a definir" },
-    { "id": "2027-a4", "tipo": "avaliacao", "nome": "4ª Avaliação", "datas": "a definir" }
-  ],
-  "materias": [
-    { "id": "portugues",  "nome": "Português",  "professor": "Dona Letra" },
-    { "id": "matematica", "nome": "Matemática", "professor": "Professor Ábaco" },
-    { "id": "ciencias",   "nome": "Ciências",   "professor": "Professor Volt" },
-    { "id": "historia",   "nome": "História",   "professor": "Professor Cronos" },
-    { "id": "geografia",  "nome": "Geografia",  "professor": "Capitã Bússola" },
-    { "id": "ingles",     "nome": "Inglês",     "professor": "Teacher Joy" },
-    { "id": "artes",      "nome": "Artes",      "professor": "Mestre Pincel" },
-    { "id": "edfisica",   "nome": "Ed. Física", "professor": "Treinador Turbo" }
-  ],
-  "assuntos": [
-    { "id": "piramides", "etapa": "2027-p1", "materia": "matematica", "titulo": "Pirâmides", "estado": "pronto",
-      "link": "demo-piramides.html", "chave": "sq27-demo-piramides-v1", "teto": 200, "momentos": 13 },
-    { "id": "prismas",   "etapa": "2027-p1", "materia": "matematica", "titulo": "Prismas",   "estado": "em-breve" }
-  ]
+ "_como_editar": "Este arquivo é o calendário do ano no StepQuest. Para avançar no ano, troque \"atual\" pelo id da etapa em que a turma está (simulado ou avaliação). Datas: texto livre (ex.: \"08 a 12/06\"); \"datas\" do semestre são as datas-chave (quando, oque). Assunto novo: uma linha em \"assuntos\", no trimestre dele (estado \"pronto\" precisa de link, chave e teto). Depois rode: python scripts/montar_inicio27.py",
+ "_molde": "Molde de 2026, conferido nos calendários do semestre da escola: dois semestres; em cada um, dois trimestres (nome usado pela família; o calendário da escola não dá nome à divisão); em cada trimestre, um simulado e depois uma avaliação. Datas de 2027: a definir.",
+ "ano": 2027,
+ "atual": "2027-s1",
+ "semestres": [
+  {
+   "id": "2027-1sem",
+   "nome": "1º semestre",
+   "trimestres": [
+    "2027-t1",
+    "2027-t2"
+   ],
+   "datas": []
+  },
+  {
+   "id": "2027-2sem",
+   "nome": "2º semestre",
+   "trimestres": [
+    "2027-t3",
+    "2027-t4"
+   ],
+   "datas": []
+  }
+ ],
+ "trimestres": [
+  {
+   "id": "2027-t1",
+   "nome": "1º trimestre",
+   "etapas": [
+    "2027-s1",
+    "2027-a1"
+   ]
+  },
+  {
+   "id": "2027-t2",
+   "nome": "2º trimestre",
+   "etapas": [
+    "2027-s2",
+    "2027-a2"
+   ]
+  },
+  {
+   "id": "2027-t3",
+   "nome": "3º trimestre",
+   "etapas": [
+    "2027-s3",
+    "2027-a3"
+   ]
+  },
+  {
+   "id": "2027-t4",
+   "nome": "4º trimestre",
+   "etapas": [
+    "2027-s4",
+    "2027-a4"
+   ]
+  }
+ ],
+ "etapas": [
+  {
+   "id": "2027-s1",
+   "tipo": "simulado",
+   "nome": "1º Simulado",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-a1",
+   "tipo": "avaliacao",
+   "nome": "1ª Avaliação",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-s2",
+   "tipo": "simulado",
+   "nome": "2º Simulado",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-a2",
+   "tipo": "avaliacao",
+   "nome": "2ª Avaliação",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-s3",
+   "tipo": "simulado",
+   "nome": "3º Simulado",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-a3",
+   "tipo": "avaliacao",
+   "nome": "3ª Avaliação",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-s4",
+   "tipo": "simulado",
+   "nome": "4º Simulado",
+   "datas": "a definir"
+  },
+  {
+   "id": "2027-a4",
+   "tipo": "avaliacao",
+   "nome": "4ª Avaliação",
+   "datas": "a definir"
+  }
+ ],
+ "materias": [
+  {
+   "id": "portugues",
+   "nome": "Português",
+   "professor": "Dona Letra"
+  },
+  {
+   "id": "matematica",
+   "nome": "Matemática",
+   "professor": "Professor Ábaco"
+  },
+  {
+   "id": "ciencias",
+   "nome": "Ciências",
+   "professor": "Professor Volt"
+  },
+  {
+   "id": "historia",
+   "nome": "História",
+   "professor": "Professor Cronos"
+  },
+  {
+   "id": "geografia",
+   "nome": "Geografia",
+   "professor": "Capitã Bússola"
+  },
+  {
+   "id": "ingles",
+   "nome": "Inglês",
+   "professor": "Teacher Joy"
+  },
+  {
+   "id": "artes",
+   "nome": "Artes",
+   "professor": "Mestre Pincel"
+  },
+  {
+   "id": "edfisica",
+   "nome": "Ed. Física",
+   "professor": "Treinador Turbo"
+  }
+ ],
+ "assuntos": [
+  {
+   "id": "piramides",
+   "materia": "matematica",
+   "titulo": "Pirâmides",
+   "estado": "pronto",
+   "link": "demo-piramides.html",
+   "chave": "sq27-demo-piramides-v1",
+   "teto": 200,
+   "momentos": 13,
+   "trimestre": "2027-t1"
+  },
+  {
+   "id": "prismas",
+   "materia": "matematica",
+   "titulo": "Prismas",
+   "estado": "em-breve",
+   "trimestre": "2027-t1"
+  }
+ ]
 }
