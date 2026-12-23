@@ -312,6 +312,20 @@ body.teclado #acao{ max-height:none; }
 
 #acao .bt svg{ width:18px; height:18px; flex:none; vertical-align:-3px; margin-right:6px; }
 
+/* botões de ângulo da câmera: na borda direita do palco, fora do caminho da paleta e dos rótulos das figuras */
+.cam-bts{ position:absolute; z-index:4; right:clamp(8px,1.2vw,16px); top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:6px; align-items:stretch;
+  background:var(--palco-vidro); padding:7px; border-radius:var(--raio); }
+.cam-bts[hidden]{ display:none; }
+.cam-bts .par{ display:flex; gap:6px; }
+.cam-bts button{ font:inherit; font-family:var(--titulo, inherit); font-weight:700; font-size:clamp(11px,.85vw,13.5px); line-height:1.1; color:var(--tinta); background:#FFFDF7; border:0; border-radius:10px;
+  min-height:40px; padding:.3em .7em; cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.28); touch-action:manipulation; }
+.cam-bts .par button{ flex:1; min-width:40px; padding:0; display:grid; place-items:center; }
+.cam-bts svg{ width:20px; height:20px; }
+.cam-bts button:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28); }
+.cam-bts button:disabled{ opacity:.45; cursor:default; box-shadow:none; }
+.cam-bts button:focus-visible{ outline:3px solid var(--ouro); outline-offset:1px; }
+@media (max-height:520px){ .cam-bts{ padding:5px; gap:4px; } .cam-bts button{ min-height:34px; font-size:11px; padding:.2em .5em; } .cam-bts .par button{ min-width:34px; } }
+
 </style>
 </head>
 <body>
@@ -733,9 +747,12 @@ async function corrigirPorRubrica({ materia, pergunta, rubrica, texto }) {
     return { ...local, quem: 'local', motivo: e && e.name === 'AbortError' ? 'tempo' : 'falha' };
   } finally { clearTimeout(prazo); }
 }
-const rubricaParaIA = (r) => ({ fonte: r.fonte, minimo: r.minimo, rever: r.rever,
-  ideias: r.ideias.map((i) => ({ id: i.id, descricao: i.descricao, aceita: i.aceita })),
-  equivocos: (r.equivocos || []).map((e) => ({ id: e.id, descricao: e.descricao, pista: e.pista })) });
+/* contrato de supabase/functions/tutor/rubrica.ts: listas de TEXTO (ideias_essenciais 1–6, aceita/nao_aceita até 20, fonte ≤ 3000).
+   Antes ia {ideias:[{…}], minimo, equivocos} e a função respondia 400 "rubrica invalida" — a correção caía calada no local. */
+const rubricaParaIA = (r) => ({ fonte: String(r.fonte || '').slice(0, 3000),
+  ideias_essenciais: r.ideias.slice(0, 6).map((i) => String(i.descricao).slice(0, 300)),
+  aceita: [...new Set(r.ideias.flatMap((i) => i.aceita || []))].slice(0, 20).map((x) => String(x).slice(0, 300)),
+  nao_aceita: (r.equivocos || []).slice(0, 20).map((e) => String(e.descricao).slice(0, 300)) });
 
 /* ---------------- "rever o trecho": volta ao momento que responde e devolve à pergunta ---------------- */
 async function rever(a) {
@@ -1058,9 +1075,9 @@ const PQ = {
 };
 /* onde cada coisa pode ficar no canto do piquenique (posição no mundo + como se diz em inglês) */
 const PQ_SLOTS = {
-  'on-table': { p: [3.2, 0.6, 3.4], en: 'on the table' }, 'under-table': { p: [3.2, 0, 3.45], en: 'under the table' },
-  'on-bench': { p: [4.85, 0.36, 3.4], en: 'on the bench' }, 'under-bench': { p: [4.95, 0, 3.45], en: 'under the bench' },
-  'behind-bench': { p: [5.0, 0, 2.62], en: 'behind the bench' }, 'front-bench': { p: [5.0, 0, 4.2], en: 'in front of the bench' },
+  'on-table': { p: [3.2, 0.6, 3.4], en: 'on the table' }, 'under-table': { p: [3.2, 0, 3.6], en: 'under the table' },
+  'on-bench': { p: [4.7, 0.36, 3.4], en: 'on the bench' }, 'under-bench': { p: [5.0, 0, 3.5], en: 'under the bench' },
+  'behind-bench': { p: [5.1, 0, 2.3], en: 'behind the bench' }, 'front-bench': { p: [5.0, 0, 4.2], en: 'in front of the bench' },
   'next-tree': { p: [0.5, 0, 3.55], en: 'next to the tree' }, 'front-tree': { p: [1.25, 0, 4.25], en: 'in front of the tree' },
   'between-tt': { p: [2.1, 0, 3.5], en: 'between the table and the tree' }, 'between-tb': { p: [4.08, 0, 3.5], en: 'between the table and the bench' },
   'front-table': { p: [3.2, 0, 4.3], en: 'in front of the table' },
@@ -1296,7 +1313,7 @@ async function criarParque(el, rotEl) {
   /* ---------- o canto do piquenique: mesa, banco, árvore, caixa do gato ---------- */
   { const g = grupo(scene, 3.2, 0, 3.4); poe(g, malha(cx(1.25, 0.07, 0.8), PQ.madeira), 0, 0.56, 0); for (let i = 0; i < 4; i++) { const r = poe(g, malha(cx(0.012, 0.072, 0.8), PQ.madeira2), -0.375 + i * 0.25, 0.56, 0); r.castShadow = false; }
     for (const [x, z] of [[-0.54, -0.32], [0.54, -0.32], [-0.54, 0.32], [0.54, 0.32]]) poe(g, malha(cx(0.07, 0.53, 0.07), PQ.madeira2), x, 0.265, z); }
-  { const g = grupo(scene, 5.2, 0, 3.4); poe(g, malha(cx(1.55, 0.06, 0.42), PQ.madeira), 0, 0.33, 0); for (const x of [-0.68, 0.68]) poe(g, malha(cx(0.07, 0.3, 0.38), PQ.madeira2), x, 0.15, 0); }
+  const banco = grupo(scene, 5.2, 0, 3.4); poe(banco, malha(cx(1.55, 0.06, 0.42), PQ.madeira), 0, 0.33, 0); for (const x of [-0.68, 0.68]) poe(banco, malha(cx(0.07, 0.3, 0.38), PQ.madeira2), x, 0.15, 0);
   { const g = grupo(scene, 0.45, 0, 4.75); g.rotation.y = 0.2; const c = '#D7A968'; poe(g, malha(cx(0.56, 0.03, 0.44), c), 0, 0.015, 0); for (const s of [-1, 1]) { poe(g, malha(cx(0.03, 0.3, 0.44), c), s * 0.28, 0.15, 0); poe(g, malha(cx(0.56, 0.3, 0.03), c), 0, 0.15, s * 0.22); } const a = poe(g, malha(cx(0.56, 0.02, 0.2), '#C8985A'), 0, 0.31, -0.3); a.rotation.x = 0.7; }
   /* a menina do banco: lê (padrão) ou come uma maçã (figura B) */
   const menBanco = pessoa('girl-bench', { pele: PQ.pele[1], cabelo: PQ.cabelo[2], estilo: 'longo', camisa: C.red, baixo: '#3C4A78' }, 5.55, 0.02, 3.42, -0.12);
@@ -1306,6 +1323,9 @@ async function criarParque(el, rotEl) {
   function meninaFaz(q) { const le = q !== 'come'; livroBanco.visible = le; maca.visible = !le; menBanco.fazendo = le ? 'le' : 'come';
     menBanco.pose(Object.assign({}, pBanco, le ? pLe : { bA: [-1.0, 0, 0.2], cA: -1.7, bB: [-0.3, 0, -0.2], cB: -1.0, cab: [0, 0, 0] })); }
   meninaFaz('le'); menBanco.centro.set(0, 0.6, 0.1);
+  /* quem pode esconder o lugar "behind the bench": o banco e a menina ficam translúcidos enquanto a criança leva algo para lá */
+  const VIDRO = { mats: [], op: 1 };
+  for (const g of [banco, menBanco.raiz]) g.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); VIDRO.mats.push(m.material); } });
 
   /* o gato */
   const gato = grupo(scene); const gc = '#F2A03D';
@@ -1377,20 +1397,35 @@ async function criarParque(el, rotEl) {
   const VISTAS = {
     capa: { alvo: [0.2, 0.5, -0.6], larg: 13.5, alt: 6.2, elev: 27, azim: -16 },
     largo: { alvo: [0, 0.15, -0.15], larg: 14.6, alt: 11.4, elev: 47, azim: 0 },
-    canto: { alvo: [3.0, 0.42, 3.3], larg: 7.0, alt: 4.9, elev: 27, azim: -7 },
+    canto: { alvo: [3.0, 0.42, 3.3], larg: 7.0, alt: 4.9, elev: 34, azim: -7 },
     dupla: { alvo: [3.2, 0.5, 3.45], larg: 6.7, alt: 2.5, elev: 22, azim: -5 },
   };
   let W = 2, H = 2, vistaNome = 'capa', vAtual = Object.assign({}, VISTAS.capa, { alvo: VISTAS.capa.alvo.slice() }), vAnim = null, tCena = 0, dupla = null;
   const rad = (g) => (g * Math.PI) / 180;
-  function colocarCam(c, v, aspecto) {
+  /* ---------- a criança gira a câmera: em volta do alvo da vista, com limites (nunca por baixo do chão, sem arrastar a cena de lugar) ----------
+     ORB guarda o DESVIO sobre a vista do momento: az e el em graus, zoom como fator da distância. a* = para onde vai (botões animam). */
+  const ORB = { az: 0, el: 0, zoom: 1, aAz: 0, aEl: 0, aZoom: 1, girou: false };
+  const LIM = { az: 70, elMin: 12, elMax: 84, zMin: 0.6, zMax: 1.5, cima: 78 };
+  const prende = (v, a, b) => Math.max(a, Math.min(b, v));
+  const livre = () => !folhaAtual && vistaNome !== 'capa' && vistaNome !== 'folha';
+  const baseOrb = () => VISTAS[dupla ? 'dupla' : vistaNome] || VISTAS.canto;
+  const elevEf = (el) => prende(baseOrb().elev + (el == null ? ORB.el : el), LIM.elMin, LIM.elMax);
+  function orbPara(az, el, zoom) {
+    const b = baseOrb();
+    ORB.aAz = prende(az, -LIM.az, LIM.az); ORB.aEl = prende(el, LIM.elMin - b.elev, LIM.elMax - b.elev); ORB.aZoom = prende(zoom, LIM.zMin, LIM.zMax);
+  }
+  const orbJa = () => { ORB.az = ORB.aAz; ORB.el = ORB.aEl; ORB.zoom = ORB.aZoom; };
+  const orbMudou = () => Math.abs(ORB.aAz) > 0.5 || Math.abs(ORB.aEl) > 0.5 || Math.abs(ORB.aZoom - 1) > 0.01;
+  function colocarCam(c, v, aspecto, comOrb) {
     c.aspect = aspecto; c.updateProjectionMatrix();
-    const ty = Math.tan(rad(c.fov / 2)), d = Math.max(v.larg / 2 / (ty * aspecto), v.alt / 2 / ty);
+    if (comOrb) v = Object.assign({}, v, { elev: prende(v.elev + ORB.el, LIM.elMin, LIM.elMax), azim: v.azim + ORB.az });
+    const ty = Math.tan(rad(c.fov / 2)), d = Math.max(v.larg / 2 / (ty * aspecto), v.alt / 2 / ty) * (comOrb ? ORB.zoom : 1);
     const e = rad(v.elev), a = rad(v.azim);
     c.position.set(v.alvo[0] + d * Math.cos(e) * Math.sin(a), v.alvo[1] + d * Math.sin(e), v.alvo[2] + d * Math.cos(e) * Math.cos(a));
     c.lookAt(v.alvo[0], v.alvo[1], v.alvo[2]); c.updateMatrixWorld();
   }
   function vista(nome, dur) {
-    vistaNome = nome; const para = VISTAS[nome];
+    vistaNome = nome; const para = VISTAS[nome]; orbPara(0, 0, 1); if (!dur || REDUZ) orbJa();
     if (!dur || REDUZ) { vAtual = Object.assign({}, para, { alvo: para.alvo.slice() }); vAnim = null; return; }
     vAnim = { de: Object.assign({}, vAtual, { alvo: vAtual.alvo.slice() }), para, t: 0, dur };
   }
@@ -1416,7 +1451,11 @@ async function criarParque(el, rotEl) {
   const tela = (a) => projetar(ancora(a));
   function raioTela(a, raioMundo) { const p = ancora(a), c = projetar(p), d = projetar(p.clone().add(new V3(0, raioMundo, 0))); return Math.abs(c.y - d.y); }
   function pessoaEm(x, y) { let melhor = null, dm = 1e9; for (const id in PESSOAS) { const c = tela('pc:' + id), r = Math.max(26, raioTela('pc:' + id, 0.62)); const d = Math.hypot(c.x - x, c.y - y); if (d < r && d < dm) { dm = d; melhor = id; } } return melhor; }
-  function slotEm(x, y, lim) { let melhor = null, dm = lim || 70; for (const id in MARCAS) { const c = tela('s:' + id); const d = Math.hypot(c.x - x, c.y - y); if (d < dm) { dm = d; melhor = id; } } return melhor; }
+  /* o lugar apontado: o mais perto do RAIO do toque, em unidades do mundo (vale em qualquer ângulo e zoom da câmera).
+     O que decide certo ou errado é o lugar em si (em relação à mesa, ao banco, à árvore), nunca a posição na tela. */
+  const raio = new THREE.Raycaster(), chao = new THREE.Plane(new V3(0, 1, 0), 0), _p = new V3();
+  function raioDe(x, y) { const r = el.getBoundingClientRect(); raio.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), cam); return raio.ray; }
+  function slotEm(x, y, folga) { const ray = raioDe(x, y); let melhor = null, dm = folga || 0.5; for (const id in MARCAS) { const d = ray.distanceToPoint(ancora('s:' + id)); if (d < dm) { dm = d; melhor = id; } } return melhor; }
   function objetoEm(x, y) { let melhor = null, dm = 1e9; for (const id in OBJ) { const o = OBJ[id]; if (!o.g.visible || !P.moveis.includes(id)) continue; const c = tela('o:' + id), r = Math.max(30, raioTela('o:' + id, 0.34)); const d = Math.hypot(c.x - x, c.y - y); if (d < r && d < dm) { dm = d; melhor = id; } } return melhor; }
   function bolaEm(x, y) { let melhor = null, dm = 1e9; BOLAS.forEach((b) => { const c = tela('b:' + b.i), r = Math.max(28, raioTela('b:' + b.i, 0.3)); const d = Math.hypot(c.x - x, c.y - y); if (d < r && d < dm) { dm = d; melhor = b.i; } }); return melhor; }
 
@@ -1431,32 +1470,67 @@ async function criarParque(el, rotEl) {
   let modo = null, pega = null, armado = null;
   const marcasOn = (v) => { for (const id in MARCAS) MARCAS[id].userData.alvo = v ? 0.75 : 0; };
   const cv = renderer.domElement;
+  const dedos = new Map(); let gira = null, pinca = null;
+  const dica = document.getElementById('dica-gire');
+  const girouAgora = () => { ORB.girou = true; if (dica) dica.classList.add('some'); };
   cv.addEventListener('pointerdown', (e) => {
-    if (!modo) return; SQ.mexeu && SQ.mexeu();
-    if (modo === 'pintar') { const i = bolaEm(e.clientX, e.clientY); if (i != null && P.aoTocarBola) P.aoTocarBola(i); return; }
+    SQ.mexeu && SQ.mexeu(); dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedos.size === 2 && !pega) { const [a, b] = [...dedos.values()]; gira = null; if (livre()) pinca = { d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), z0: ORB.aZoom }; return; }
+    if (dedos.size > 1) return;
+    if (modo === 'pintar') { const i = bolaEm(e.clientX, e.clientY); if (i != null) { P.aoTocarBola && P.aoTocarBola(i); return; } }
     if (modo === 'mover') {
-      if (armado) { const s = slotEm(e.clientX, e.clientY, 60); if (s) { const id = armado; armado = null; marcasOn(false); P.aoSoltar && P.aoSoltar(id, s); return; } }
-      const id = objetoEm(e.clientX, e.clientY); if (!id) { armado = null; marcasOn(false); return; }
-      pega = { id, x0: e.clientX, y0: e.clientY, moveu: false, slot: null }; armado = null; marcasOn(true); try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+      if (armado) { const s = slotEm(e.clientX, e.clientY); if (s) { const id = armado; armado = null; marcasOn(false); P.aoSoltar && P.aoSoltar(id, s); return; } }
+      const id = objetoEm(e.clientX, e.clientY);
+      if (id) { pega = { id, x0: e.clientX, y0: e.clientY, moveu: false, slot: null }; armado = null; marcasOn(true); try { cv.setPointerCapture(e.pointerId); } catch (er) {} return; }
+      armado = null; marcasOn(false);
     }
+    /* não pegou objeto nem bola: o arrasto no espaço vazio gira a câmera */
+    if (livre()) { gira = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moveu: false }; try { cv.setPointerCapture(e.pointerId); } catch (er) {} }
   });
-  const raio = new THREE.Raycaster(), chao = new THREE.Plane(new V3(0, 1, 0), 0), _p = new V3();
   cv.addEventListener('pointermove', (e) => {
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinca && dedos.size === 2) { const [a, b] = [...dedos.values()]; orbPara(ORB.aAz, ORB.aEl, pinca.z0 * pinca.d0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y))); ORB.zoom = ORB.aZoom; girouAgora(); return; }
+    if (gira) {
+      if (!gira.moveu && Math.hypot(e.clientX - gira.x0, e.clientY - gira.y0) < 6) return;
+      gira.moveu = true; cv.style.cursor = 'grabbing';
+      orbPara(ORB.aAz - (e.clientX - gira.x) * 0.32, ORB.aEl + (e.clientY - gira.y) * 0.28, ORB.aZoom); orbJa(); gira.x = e.clientX; gira.y = e.clientY; girouAgora(); return;
+    }
     if (!pega) return; const o = OBJ[pega.id];
     if (!pega.moveu && Math.hypot(e.clientX - pega.x0, e.clientY - pega.y0) < 7) return; pega.moveu = true; o.anim = null;
-    const s = slotEm(e.clientX, e.clientY, 64); pega.slot = s;
+    const s = slotEm(e.clientX, e.clientY); pega.slot = s;
     for (const id in MARCAS) MARCAS[id].userData.alvo = id === s ? 1 : 0.6;
     if (s) { o.g.position.copy(lugar(s)).add(new V3(0, 0.14, 0)); return; }
-    const r = el.getBoundingClientRect(); raio.setFromCamera({ x: ((e.clientX - r.left) / r.width) * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 }, cam);
-    if (raio.ray.intersectPlane(chao, _p)) o.g.position.set(Math.max(-0.2, Math.min(6.4, _p.x)), 0.3, Math.max(1.9, Math.min(5.4, _p.z)));
+    if (raioDe(e.clientX, e.clientY).intersectPlane(chao, _p)) o.g.position.set(Math.max(-0.2, Math.min(6.4, _p.x)), 0.3, Math.max(1.5, Math.min(5.4, _p.z)));
   });
-  const solta = () => {
+  cv.addEventListener('wheel', (e) => { if (!livre()) return; e.preventDefault(); orbPara(ORB.aAz, ORB.aEl, ORB.aZoom * Math.exp(prende(e.deltaY, -120, 120) * 0.0016)); girouAgora(); }, { passive: false });
+  const solta = (e) => {
+    if (e) dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null;
+    if (gira) { gira = null; cv.style.cursor = livre() ? 'grab' : ''; }
     if (!pega) return; const g = pega; pega = null;
     if (!g.moveu) { armado = g.id; OBJ[g.id].pulo = 0.45; return; }                 // toque simples: fica "na mão"; o próximo toque num lugar solta
     marcasOn(false);
     if (g.slot) { P.aoSoltar && P.aoSoltar(g.id, g.slot); } else objPara(g.id, OBJ[g.id].slot, 0.35);
   };
   cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', solta);
+
+  /* ---------- botões de ângulo (para quem não descobre o arrasto, e para voltar) ---------- */
+  const camBts = document.createElement('div'); camBts.className = 'cam-bts'; camBts.hidden = true;
+  camBts.innerHTML = `<div class="par"><button type="button" data-cam="esq" aria-label="Girar para a esquerda" title="Girar para a esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 6 17.5"/></svg></button><button type="button" data-cam="dir" aria-label="Girar para a direita" title="Girar para a direita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 18 17.5"/></svg></button></div><button type="button" data-cam="cima">De cima</button><button type="button" data-cam="ini" disabled>Vista inicial</button>`;
+  el.appendChild(camBts);
+  const btCima = camBts.querySelector('[data-cam=cima]'), btIni = camBts.querySelector('[data-cam=ini]');
+  const deCima = () => elevEf(ORB.aEl) > 60;
+  camBts.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !livre()) return; SQ.mexeu && SQ.mexeu(); const q = b.dataset.cam;
+    if (q === 'esq') orbPara(ORB.aAz - 25, ORB.aEl, ORB.aZoom); else if (q === 'dir') orbPara(ORB.aAz + 25, ORB.aEl, ORB.aZoom);
+    else if (q === 'cima') orbPara(ORB.aAz, deCima() ? 0 : LIM.cima - baseOrb().elev, ORB.aZoom); else orbPara(0, 0, 1);
+    girouAgora();
+  });
+  function pintarBts() {
+    const on = livre(); if (camBts.hidden === on) { camBts.hidden = !on; if (!gira) cv.style.cursor = on ? 'grab' : modo ? 'pointer' : ''; }
+    if (!on) return;
+    const t = deCima() ? 'De frente' : 'De cima'; if (btCima.textContent !== t) btCima.textContent = t;
+    btIni.disabled = !orbMudou();
+  }
 
   /* ---------- quadro a quadro (sempre por tempo) ---------- */
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -1465,6 +1539,13 @@ async function criarParque(el, rotEl) {
     tCena += dt;
     if (vAnim) { vAnim.t = Math.min(1, vAnim.t + dt / vAnim.dur); const k = SQ_CURVA.entraSai(vAnim.t), a = vAnim.de, b = vAnim.para;
       vAtual = { alvo: a.alvo.map((v, i) => lerp(v, b.alvo[i], k)), larg: lerp(a.larg, b.larg, k), alt: lerp(a.alt, b.alt, k), elev: lerp(a.elev, b.elev, k), azim: lerp(a.azim, b.azim, k) }; if (vAnim.t >= 1) vAnim = null; }
+    { const k = Math.min(1, dt * 9); ORB.az += (ORB.aAz - ORB.az) * k; ORB.el += (ORB.aEl - ORB.el) * k; ORB.zoom += (ORB.aZoom - ORB.zoom) * k; pintarBts(); }
+    /* banco e menina translúcidos: enquanto um objeto é levado para perto deles, ou se algo está atrás e a câmera está baixa */
+    { let alvo = 1; const perto = (q) => q.x > 4.1 && q.x < 6.3 && q.z > 1.5 && q.z < 3.8;
+      if (pega && pega.moveu && (perto(OBJ[pega.id].g.position) || /bench/.test(pega.slot || ''))) alvo = 0.32;
+      else if (!dupla && vistaNome === 'canto' && elevEf() < 26 && (estCanto.gato === 'behind-bench' || Object.values(estCanto.objs).includes('behind-bench'))) alvo = 0.45;
+      VIDRO.op += (alvo - VIDRO.op) * Math.min(1, dt * 10); if (Math.abs(alvo - VIDRO.op) < 0.01) VIDRO.op = alvo;
+      const tr = VIDRO.op < 0.995; for (const m of VIDRO.mats) { m.opacity = VIDRO.op; if (m.transparent !== tr) { m.transparent = tr; m.depthWrite = !tr; m.needsUpdate = true; } } }   // opaco × translúcido são programas diferentes na r160
     const t = tCena;
     /* pipa e linha */
     pipa.position.set(1.75 + Math.sin(t * 0.7) * 0.3, 3.2 + Math.sin(t * 1.1) * 0.16, -3.15 + Math.cos(t * 0.6) * 0.15); pipa.rotation.z = 0.2 + Math.sin(t * 1.3) * 0.12;
@@ -1508,13 +1589,13 @@ async function criarParque(el, rotEl) {
         aplicarCanto(st);
         const vw = lado ? W / 2 : W, vh = lado ? H : H / 2, vx = lado ? i * vw : 0, vy = lado ? 0 : (1 - i) * vh;
         renderer.setViewport(vx, vy, vw, vh); renderer.setScissor(vx, vy, vw, vh);
-        colocarCam(cam, VISTAS.dupla, vw / vh); renderer.render(scene, cam);
+        colocarCam(cam, VISTAS.dupla, vw / vh, true); renderer.render(scene, cam);
       });
       renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
       el.classList.toggle('dupla-lado', lado); return;
     }
     const v = Object.assign({}, vAtual); if (vistaNome === 'capa' && !vAnim) v.azim = VISTAS.capa.azim + Math.sin(tCena * 0.16) * 7;
-    colocarCam(cam, v, W / H); renderer.render(scene, cam);
+    colocarCam(cam, v, W / H, livre()); renderer.render(scene, cam);
     for (const r of rots) { const p = projetar(ancora(r.em)), b = el.getBoundingClientRect(); r.d.style.transform = `translate(${(p.x - b.left).toFixed(1)}px, ${(p.y - b.top).toFixed(1)}px) translate(-50%,-50%)`; }
   }
   redimensionar();
@@ -1528,10 +1609,14 @@ async function criarParque(el, rotEl) {
     aspecto: () => W / H,
     pessoas: () => Object.keys(PESSOAS),
     canto: aplicarCanto, gato: gatoPara, por: objPara, pintarBola: pintar,
-    modo(m, moveis) { modo = m; P.moveis = moveis || []; pega = null; armado = null; marcasOn(false); cv.style.cursor = m ? 'pointer' : ''; },
+    modo(m, moveis) { modo = m; P.moveis = moveis || []; pega = null; armado = null; marcasOn(false); cv.style.cursor = livre() ? 'grab' : m ? 'pointer' : ''; },
+    /* câmera da criança: desvio sobre a vista do momento (graus, fator de zoom); `ja` pula a animação */
+    girar(az, el, zoom, ja) { orbPara(az, el, zoom == null ? ORB.aZoom : zoom); if (ja) orbJa(); },
+    dicaGirar() { if (dica && livre() && !ORB.girou) dica.classList.remove('some'); },
     dupla(a, b) { dupla = a ? { a, b } : null; if (!a) el.classList.remove('dupla-lado'); el.classList.toggle('dupla', !!a); },
-    estado: () => ({ folha: folhaAtual ? Object.keys(FOLHAS).find((k) => FOLHAS[k] === folhaAtual) : null, vista: vistaNome, movendo: !!vAnim, gato: estCanto.gato, objs: Object.assign({}, estCanto.objs), bolas: BOLAS.map((b) => b.cor), dupla: !!dupla, modo, menina: estCanto.menina, armado }),
-    quieto: () => !vAnim && !gatoAnim && !Object.values(OBJ).some((o) => o.anim),
+    estado: () => ({ folha: folhaAtual ? Object.keys(FOLHAS).find((k) => FOLHAS[k] === folhaAtual) : null, vista: vistaNome, movendo: !!vAnim, gato: estCanto.gato, objs: Object.assign({}, estCanto.objs), bolas: BOLAS.map((b) => b.cor), dupla: !!dupla, modo, menina: estCanto.menina, armado,
+      cam: { az: +ORB.aAz.toFixed(1), el: +ORB.aEl.toFixed(1), elev: +elevEf(ORB.aEl).toFixed(1), zoom: +ORB.aZoom.toFixed(3), livre: livre(), mudou: orbMudou() }, vidro: +VIDRO.op.toFixed(2) }),
+    quieto: () => !vAnim && !gatoAnim && !Object.values(OBJ).some((o) => o.anim) && Math.abs(ORB.az - ORB.aAz) < 0.4 && Math.abs(ORB.el - ORB.aEl) < 0.4 && Math.abs(ORB.zoom - ORB.aZoom) < 0.01,
   };
   return P;
 }
@@ -1944,12 +2029,12 @@ const MOMENTOS = [
   { titulo: 'Listen and move', pts: 20, porque: 'ouvir uma ordem e executar com a mão: objeto certo, lugar certo',
     async fn() {
       semLerPrimeiro(); P.vista('canto', 1.2); P.canto(Object.assign({}, CANTO_LIMPO, { objs: { ball: 'ini-ball', book: 'ini-book', bag: 'ini-bag' } }));
-      await fala('j4');
+      await fala('j4'); P.dicaGirar();
       P.modo('mover', ['ball', 'book', 'bag']); P.aoSoltar = (id, slot) => emitir({ tipo: 'gesto', id, slot });
       for (let k = 0; k < MOVER.length; k++) {
         const it = MOVER[k];
         await itemEscuta({ id: it.id, pts: 4, n: k + 1, total: MOVER.length, explica: `<span class="en">${esc(textoDe(it.id))}</span>`,
-          pedido: 'Ouça e <b>arraste o objeto</b> para o lugar que a voz disser.',
+          pedido: 'Ouça e <b>arraste o objeto</b> para o lugar que a voz disser. Para ver melhor, gire o parque: arraste o chão ou use os botões.',
           julgar: (ev) => {
             if (ev.id === it.obj && ev.slot === it.slot) { P.por(ev.id, ev.slot, 0.25); return { ok: true }; }
             const antes = est().objs[ev.id]; P.por(ev.id, antes, 0.5);
@@ -2021,7 +2106,7 @@ const MOMENTOS = [
     async fn() {
       P.dupla(FIG_A, FIG_B); rotA.hidden = rotB.hidden = false;
       acao('<div class="pedido">Duas figuras quase iguais. Primeiro, o exemplo da Teacher Joy.</div>');
-      await fala('d0');
+      await fala('d0'); P.dicaGirar();
       await variasFalas(['d1', 'd2', 'd3']);
     } },
   { titulo: 'Speaking: ask and answer', pts: 20, porque: 'a ficha do Speaking Review da apostila: responder lendo a tabela e depois fazer as perguntas',
